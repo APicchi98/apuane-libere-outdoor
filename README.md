@@ -1,0 +1,76 @@
+# Apuane Libere Outdoor ASD – sito vetrina
+
+Sito in **React + Vite**, pronto per **Vercel**.
+Pagine: Home · Skyrunning · Trail Running · Arrampicata · Trekking · Ideali · Associati (+ pagina 404).
+
+## ⚠️ Prima di andare online
+Apri `src/data/site.js` e compila:
+- `email`: finché è vuota il modulo di iscrizione resta disattivato e la pagina lo dice
+- `whatsapp`, `instagram`, `facebook`, `youtube`, `strava`, `codiceFiscale`, `sede` (i campi vuoti restano nascosti)
+- `quota` e `adesioni`: ora 35 euro, con adesione agonistica o non agonistica
+
+Serve anche un'informativa privacy: il modulo chiede il consenso, ma la pagina non esiste ancora.
+In `index.html` conviene scrivere l'indirizzo completo in `og:image` quando il dominio è definito.
+
+## Pubblicazione automatica
+Il sito è su GitHub Pages. A ogni push sul ramo `main` il workflow `.github/workflows/pubblica.yml` lo ricostruisce e lo mette online in un paio di minuti.
+Se aggiungi una pagina nuova, scrivi il suo indirizzo anche nell'elenco in `vite.config.js`.
+
+## In alternativa: pubblicare su Vercel
+1. Carica la cartella `sito` su un repository GitHub (o usa `npx vercel` dalla cartella).
+2. Su vercel.com → **Add New → Project** → importa il repository.
+3. Se la cartella `sito` non è la radice del repository, imposta **Root Directory = sito**.
+4. Framework: **Vite** (rilevato in automatico). Build: `npm run build`, output: `dist`.
+5. Deploy. Il file `vercel.json` gestisce già i link diretti alle pagine (es. `/arrampicata`) e la cache delle immagini.
+
+## Lavorare in locale
+Su Windows basta un doppio clic su `Apri il sito.bat`. Dal terminale:
+
+```
+npm install
+npm run dev
+```
+Poi apri http://localhost:5173
+
+## Struttura
+```
+src/
+  data/site.js          dati dell'associazione, contatti, quota  ← da modificare
+  data/info.js          tessere UISP, assicurazione e merchandising  ← da modificare
+  data/disciplines.js   testi, profilo, attività e foto delle 4 discipline
+  data/eventi.js        gare ed eventi del calendario  ← da modificare
+  data/percorsi.js      tracce e profili usati dagli appuntamenti
+  data/rilievi.js       profili e vette calcolati dal modello del terreno
+  data/images.js        elenco immagini (generato dallo script)
+  pages/                Home, Attivita, Discipline, Calendario, Evento, Merchandising, Contatti, Ideali, Associati, NotFound
+  components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, carta, profili)
+  styles.css            tutta la grafica (colori in cima al file)
+public/grafica/         stemma, panorama della catena, carta a curve di livello
+public/img/             foto ottimizzate WebP (800/1600/2400 px)
+scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
+```
+
+## Calendario
+Gli appuntamenti sono in `src/data/eventi.js` e per ora sono **tutti inventati**.
+Quando ci sono quelli veri, sostituiscili e metti `esempio = false`: spariscono gli avvisi e, se `email` è compilata, compare il pulsante per iscriversi.
+Il sito li ordina per data e toglie da solo dagli elenchi quelli passati.
+`percorso` indica uno dei tracciati in `percorsi.js`. Per una gara con un tracciato nuovo serve prima calcolarlo dal GPX.
+
+## Grafiche altimetriche
+- **Panorama** (`catena.svg`): le Apuane viste dal mare, in proiezione parallela verso nord-est. Altezze raddoppiate rispetto alle distanze.
+- **Carta** (`carta.svg`): curve di livello ogni 100 m, in bianco le aree sopra i 1500 m.
+- **Profili**: cresta Tambura-Sumbra (linea di massima quota calcolata), Via Vandelli e sentiero 179 (tracciati OpenStreetMap), sezione rettilinea costa-Altissimo.
+
+Fonti: TINITALY 1.1 (INGV, CC BY 4.0), con Copernicus GLO-30 nella zona del Pizzo d'Uccello e per i profili dei percorsi su sentiero, dove è risultato più vicino alle quote dei passi.
+Le cime principali sono state allineate alle quote riportate su OpenStreetMap. Le licenze richiedono di citare le fonti: il testo è nel piè di pagina, non va tolto.
+I profili sono illustrativi e non vanno usati come tracce.
+
+## Nuove foto
+```
+python scripts/ottimizza-foto.py "C:/percorso/FotoHD.jpg" nome-breve --grande
+```
+
+## Note
+- Il modulo "Associati" non ha un server: apre il programma di posta dell'utente con la domanda già compilata.
+  Se in futuro volete ricevere le iscrizioni senza email, si può collegare un servizio come Formspree o un form Vercel.
+- Il font (Overpass) è incluso nel sito: nessuna chiamata a Google Fonts (ok GDPR).
