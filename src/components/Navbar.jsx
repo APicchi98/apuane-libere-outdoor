@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Logo } from './Graphics.jsx'
 import { disciplines } from '../data/disciplines.js'
 
-// Voce "Attività" con l'elenco numerato delle discipline.
+// Voce "Attività" con l'elenco delle discipline.
 function Tendina() {
   const [aperta, setAperta] = useState(false)
   const ref = useRef(null)
@@ -40,16 +40,15 @@ function Tendina() {
         </svg>
       </button>
       <div className="tendina__elenco" id="attivita">
-        <ol>
-          {disciplines.map((d, i) => (
+        <ul>
+          {disciplines.map((d) => (
             <li key={d.slug}>
               <NavLink to={`/${d.slug}`} onClick={() => setAperta(false)}>
-                <span>{i + 1}</span>
                 {d.name}
               </NavLink>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </div>
   )

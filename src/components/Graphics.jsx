@@ -1,6 +1,6 @@
 import { url } from '../url.js'
 import { useEffect, useRef } from 'react'
-import { carta, orizzonte, profili, vette } from '../data/rilievi.js'
+import { orizzonte, profili, vette } from '../data/rilievi.js'
 
 export function Logo() {
   return (
@@ -60,24 +60,6 @@ export function Orizzonte({ className = '' }) {
 
 const tracciato = (pts, x, y) => pts.map(([k, q], i) => `${i ? 'L' : 'M'}${x(k).toFixed(1)} ${y(q).toFixed(1)}`).join('')
 
-// Profilo in miniatura: tutte le discipline alla stessa scala (12,4 km x 1900 m).
-export function MiniProfilo({ slug }) {
-  const { pts, km } = profili[slug]
-  const x = (k) => (k / 12.4) * 1000
-  const y = (q) => 380 - q / 5
-  const d = tracciato(pts, x, y)
-  return (
-    <svg className="mini" viewBox="0 0 1000 382" aria-hidden="true">
-      <path d={`${d}V380H0Z`} className="mini__area" />
-      <path d={d} className="mini__linea" />
-      <path d="M0 380H1000" className="mini__base" />
-      <text x={x(km)} y="364" dx="-14" textAnchor="end">
-        {km.toLocaleString('it-IT', { maximumFractionDigits: 1 })} km
-      </text>
-    </svg>
-  )
-}
-
 const quotaA = (pts, km) => {
   const i = pts.findIndex(([k]) => k >= km)
   if (i < 0) return pts[pts.length - 1][1]
@@ -93,11 +75,15 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
   const x = (k) => (k / km) * 1000
   const y = (q) => ((max - q) / (max - min)) * 300
   const d = tracciato(pts, x, y)
+  // partenza e arrivo hanno il nome sotto la linea: conta il punto più basso in quel tratto
+  const bordo = (p) => p.km < km * 0.06 || p.km > km * 0.94
+  const base = (p) =>
+    bordo(p) ? Math.min(quotaA(pts, p.km), ...pts.filter(([k]) => Math.abs(k - p.km) < km * 0.17).map(([, q]) => q)) : quotaA(pts, p.km)
   const livelli = []
   for (let q = Math.ceil((min + (max - min) * 0.08) / passo) * passo; q < max; q += passo) {
     // salta le quote che coprirebbero il nome del punto di partenza
     const salto = q - pts[0][1]
-    if (salto < (min - max) * 0.15 || salto > (max - min) * 0.2) livelli.push(q)
+    if (salto < (min - max) * 0.2 || salto > (max - min) * 0.16) livelli.push(q)
   }
   return (
     <div className="profilo-scroll" tabIndex={0} role="region" aria-label={titolo}>
@@ -119,7 +105,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
             <li
               key={p.nome + p.km}
               className={`punto ${p.destra ? 'punto--destra' : ''} ${p.km < km * 0.06 ? 'punto--inizio' : ''} ${p.km > km * 0.94 ? 'punto--fine' : ''}`}
-              style={{ left: `${(p.km / km) * 100}%`, top: `${(y(quotaA(pts, p.km)) / 300) * 100}%`, '--alto': p.alto ? 1 : 0 }}
+              style={{ left: `${(p.km / km) * 100}%`, top: `${(y(base(p)) / 300) * 100}%`, '--alto': p.alto ? 1 : 0 }}
             >
               <span>
                 {p.nome}
@@ -144,42 +130,6 @@ const toponimi = [
   ['Freddone', 1479, 889, 885, 'start'],
   ['Roccandagia', 1717, 616, 329, 'start'],
 ]
-
-// Carta a curve di livello con i terreni delle quattro discipline.
-export function Carta() {
-  const [ax, ay] = carta.altissimo
-  return (
-    <svg
-      className="carta"
-      viewBox="90 40 960 910"
-      role="img"
-      aria-label="Carta delle Apuane centrali con la cresta Tambura-Sumbra, la Via Vandelli, il sentiero 179 e il Monte Altissimo"
-    >
-      <image href={url('/grafica/carta.svg')} width={carta.w} height={carta.h} />
-      {Object.entries(carta.percorsi).map(([slug, d]) => (
-        <g key={slug} fill="none" strokeLinejoin="round" strokeLinecap="round">
-          <path d={d} stroke="#fff" strokeWidth="8" />
-          <path d={d} className="carta__percorso" />
-        </g>
-      ))}
-      <path className="carta__parete" d={`M${ax - 62} ${ay + 12}L${ax - 18} ${ay + 8}L${ax + 34} ${ay + 16}L${ax + 78} ${ay + 10}`} />
-      {toponimi.map(([nome, quota, x, y, lato]) => (
-        <g key={nome}>
-          <path d={`M${x} ${y - 6}l6 10h-12z`} className="carta__vetta" />
-          <text x={x + (lato === 'end' ? -12 : 12)} y={y + 5} textAnchor={lato}>
-            {nome} <tspan>{quota}</tspan>
-          </text>
-        </g>
-      ))}
-      <g className="carta__nomi">
-        <text x="334" y="222" textAnchor="end">Trekking</text>
-        <text x="420" y="520" textAnchor="end">Trail running</text>
-        <text x="690" y="610">Skyrunning</text>
-        <text x="572" y="930" textAnchor="middle">Arrampicata</text>
-      </g>
-    </svg>
-  )
-}
 
 const icons = {
   close: <path d="M6 6l12 12M18 6L6 18" />,

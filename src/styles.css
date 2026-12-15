@@ -286,12 +286,6 @@ main:focus {
   text-decoration-thickness: 2px;
 }
 
-.tendina__elenco span {
-  width: 0.8em;
-  color: var(--marrone-2);
-  font-weight: 400;
-}
-
 .nav nav a:hover {
   border-color: var(--filo);
 }
@@ -604,8 +598,14 @@ main:focus {
   font-weight: 400;
 }
 
+/* partenza e arrivo: nome sotto la linea */
+.punto--inizio span,
+.punto--fine span {
+  top: 18px;
+  bottom: auto;
+}
+
 .punto--inizio span {
-  bottom: 44px;
   left: var(--pad);
   transform: none;
   text-align: left;
@@ -809,34 +809,6 @@ figcaption {
   color: var(--marrone-2);
 }
 
-.mini {
-  width: 100%;
-  overflow: visible;
-}
-
-.mini__area {
-  fill: var(--turchese);
-}
-
-.mini__linea,
-.mini__base {
-  fill: none;
-  stroke: var(--marrone);
-  vector-effect: non-scaling-stroke;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.mini__base {
-  stroke-width: 1;
-}
-
-.mini text {
-  fill: var(--marrone);
-  font-size: 38px;
-  font-weight: 600;
-}
-
 @media (max-width: 800px) {
   .riga {
     grid-template-columns: 1fr;
@@ -854,73 +826,9 @@ figcaption {
   align-items: start;
 }
 
-.carta {
-  width: 100%;
-  height: auto;
-  background: #dfe4dd;
-}
-
-.carta text {
-  fill: var(--marrone);
-  font-size: 17px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 5px;
-  stroke-linejoin: round;
-}
-
-.carta tspan {
-  font-weight: 400;
-}
-
-.carta__vetta {
-  fill: var(--marrone);
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-
-.carta__percorso,
-.carta__parete {
-  fill: none;
-  stroke: var(--rosso);
-  stroke-width: 4;
-}
-
-.carta__parete {
-  stroke-width: 7;
-  stroke-dasharray: 3 5;
-}
-
-.carta__nomi text {
-  fill: var(--rosso);
-  font-size: 23px;
-  font-weight: 800;
-}
-
 @media (max-width: 900px) {
   .terreno {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .carta {
-    width: calc(100% + 2 * var(--pad));
-    max-width: none;
-    margin-inline: calc(-1 * var(--pad));
-  }
-
-  .carta text {
-    font-size: 28px;
-  }
-
-  .carta tspan {
-    display: none;
-  }
-
-  .carta__nomi text {
-    font-size: 36px;
   }
 }
 

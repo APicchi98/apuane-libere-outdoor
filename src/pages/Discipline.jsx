@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import Gallery from '../components/Gallery.jsx'
 import Invito from '../components/Invito.jsx'
-import { MiniProfilo, Profilo } from '../components/Graphics.jsx'
+import { Profilo } from '../components/Graphics.jsx'
 import { Avviso, ListaEventi } from '../components/Calendario.jsx'
 import { prossimi } from '../data/eventi.js'
 import { disciplines, getDiscipline } from '../data/disciplines.js'
@@ -19,7 +19,7 @@ const captions = {
   'trail-sella-prati': 'Crinale erboso al Passo Sella',
   'trail-carchio-prati': 'Prati in quota sul Carchio',
   'trail-carchio-luce': 'Controluce dal Carchio',
-  'climb-tizzano': 'Pareti e guglie delle Apuane meridionali',
+  'climb-altissimo-pareti': 'La parete sud del Monte Altissimo',
   'climb-tambura-guglie': 'Lame di roccia sulla Tambura',
   'climb-grondilice-enrosadira': 'Il Grondilice al tramonto',
   'climb-altissimo-vette': 'Le pareti del Monte Altissimo',
@@ -34,18 +34,18 @@ const captions = {
 
 export default function Discipline({ slug }) {
   const d = getDiscipline(slug)
-  const { titolo, testo, ...disegno } = d.profilo
+  const { titolo, testo, ...disegno } = d.profilo || d.proposta
   const lista = prossimi().filter((e) => e.disciplina === slug)
   usePageTitle(d.name, `${d.name} sulle Alpi Apuane con Apuane Libere Outdoor ASD. ${d.short}`)
 
   return (
     <>
-      <section className="testa">
+      <section className={`testa ${d.profilo ? '' : 'testa--soci'}`}>
         <div className="container testa__testo">
           <h1>{d.name}</h1>
           <p>{d.claim}</p>
         </div>
-        <Profilo slug={slug} titolo={titolo} {...disegno} />
+        {d.profilo && <Profilo slug={slug} titolo={titolo} {...disegno} />}
       </section>
 
       <section className="didascalia container">
@@ -59,16 +59,10 @@ export default function Discipline({ slug }) {
       </figure>
 
       <section className="sezione">
-        <div className="container due">
-          <div className="testo testo--grande">
-            {d.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="nota">
-            <h2>Che livello serve</h2>
-            <p>{d.level}</p>
-          </div>
+        <div className="container testo testo--grande">
+          {d.intro.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
       </section>
 
@@ -82,48 +76,6 @@ export default function Discipline({ slug }) {
         </section>
       )}
 
-      <section className="sezione sezione--ghiaia">
-        <div className="container due">
-          <div className="testo">
-            <h2>Cosa vogliamo fare</h2>
-            <p>
-              L’associazione è appena nata. Queste sono le attività a cui stiamo lavorando.
-            </p>
-          </div>
-          <dl className="elenco">
-            {d.activities.map((a) => (
-              <div key={a.title}>
-                <dt>{a.title}</dt>
-                <dd>{a.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="sezione">
-        <div className="container due">
-          <div>
-            <h2>Cosa portare</h2>
-            <ul className="zaino">
-              {d.gear.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="testo">
-            <h2>Sicurezza</h2>
-            <p>
-              Sulle Apuane il meteo cambia in fretta, l’erba ripida è scivolosa e molti sentieri attraversano tratti
-              esposti. Controlla le previsioni, lascia detto a qualcuno dove vai e torna indietro se qualcosa non va.
-            </p>
-            <p>
-              Per le emergenze il numero è il <a href="tel:112">112</a>.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="sezione sezione--attaccata">
         <div className="container">
           <Gallery items={d.gallery.map((name) => ({ name, caption: captions[name] }))} />
@@ -135,7 +87,6 @@ export default function Discipline({ slug }) {
           .filter((x) => x.slug !== slug)
           .map((x) => (
             <Link key={x.slug} to={`/${x.slug}`}>
-              <MiniProfilo slug={x.slug} />
               {x.name}
             </Link>
           ))}

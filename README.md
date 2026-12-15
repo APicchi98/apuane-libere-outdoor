@@ -44,9 +44,9 @@ src/
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
   pages/                Home, Discipline, Calendario, Gara, Uscita, Merchandising, Contatti, Ideali, Associati, NotFound
-  components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, carta, profili)
+  components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, profili)
   styles.css            tutta la grafica (colori in cima al file)
-public/grafica/         stemma, panorama della catena, carta a curve di livello
+public/grafica/         stemma, panorama della catena, loghi e carte dei percorsi
 public/img/             foto ottimizzate WebP (800/1600/2400 px)
 scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
 ```
@@ -65,7 +65,6 @@ Ogni gara e ogni uscita ha la sua pagina in `/calendario/<slug>`. Il sito ordina
 
 ## Grafiche altimetriche
 - **Panorama** (`catena.svg`): le Apuane viste dal mare, in proiezione parallela verso nord-est. Altezze raddoppiate rispetto alle distanze.
-- **Carta** (`carta.svg`): curve di livello ogni 100 m, in bianco le aree sopra i 1500 m.
 - **Profili**: cresta Tambura-Sumbra (linea di massima quota calcolata), Via Vandelli e sentiero 179 (tracciati OpenStreetMap), sezione rettilinea costa-Altissimo.
 
 Fonti: TINITALY 1.1 (INGV, CC BY 4.0), con Copernicus GLO-30 nella zona del Pizzo d'Uccello e per i profili dei percorsi su sentiero, dove è risultato più vicino alle quote dei passi.
