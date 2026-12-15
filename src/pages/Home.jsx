@@ -18,9 +18,7 @@ export default function Home() {
         <div className="container testa__testo">
           <h1>Sport di montagna sulle Alpi Apuane</h1>
           <p>
-            Associazione sportiva dilettantistica affiliata UISP.
-            <br />
-            Corriamo, arrampichiamo e camminiamo sulle Apuane.
+            Associazione sportiva dilettantistica affiliata UISP. Corriamo, arrampichiamo e camminiamo sulle Apuane.
           </p>
         </div>
         <Catena />

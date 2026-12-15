@@ -182,6 +182,11 @@ main:focus {
   height: auto;
 }
 
+.nav .logo {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.02em;
+}
+
 .nav {
   position: sticky;
   top: 0;
@@ -320,6 +325,10 @@ main:focus {
 }
 
 @media (max-width: 1000px) {
+  .nav .logo {
+    font-size: clamp(16px, 5vw, 28px);
+  }
+
   .nav__riga {
     min-height: 68px;
   }
@@ -1830,6 +1839,19 @@ figcaption {
 
 .testa--home .testa__testo p {
   font-size: clamp(17px, 1.25vw, 19px);
+}
+
+/* Titolo e testo su una riga sola, tranne che su telefono */
+@media (min-width: 801px) {
+  .testa--home h1 {
+    font-size: min(5vw, 82px);
+    white-space: nowrap;
+  }
+
+  .testa--home .testa__testo p {
+    font-size: min(1.8vw, 19px);
+    white-space: nowrap;
+  }
 }
 
 .presenta {
