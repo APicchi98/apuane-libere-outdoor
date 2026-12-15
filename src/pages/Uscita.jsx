@@ -10,7 +10,7 @@ import { site } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
 
 // Scala del profilo: spazio sopra la cima per i nomi, base sotto il punto più basso.
-function scala(pts) {
+export function scala(pts) {
   const q = pts.map((p) => p[1])
   const alto = Math.max(...q)
   const basso = Math.min(...q)
@@ -18,14 +18,13 @@ function scala(pts) {
   return { min: Math.max(0, Math.round(basso - salto * 0.22)), max: Math.round(alto + salto * 0.42), passo: salto > 900 ? 500 : 250 }
 }
 
-export default function Evento({ e }) {
+export default function Uscita({ e }) {
   const p = percorsi[e.percorso]
-  const gara = e.tipo === 'gara'
   const parete = e.disciplina === 'arrampicata'
   const d = disciplines.find((x) => x.slug === e.disciplina)
   usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
 
-  // Finché gli appuntamenti sono inventati, queste pagine restano fuori dai motori di ricerca.
+  // Finché gli uscite sono inventate, queste pagine restano fuori dai motori di ricerca.
   useEffect(() => {
     if (!esempio) return
     const meta = document.createElement('meta')
@@ -37,16 +36,16 @@ export default function Evento({ e }) {
 
   const cima = p.pts.reduce((a, b) => (b[1] > a[1] ? b : a))
   const punti = e.punti.map((x) => ({ ...x, km: x.meta ? cima[0] : x.fine ? p.km : Math.min(x.km, p.km) }))
-  const altri = prossimi().filter((x) => x.slug !== e.slug && (x.disciplina === e.disciplina || x.tipo === e.tipo)).slice(0, 4)
+  const altri = prossimi().filter((x) => x.slug !== e.slug && x.tipo === 'evento').slice(0, 4)
 
   const dati = [
     ['Quando', dataEstesa(e)],
     ['Dove', e.luogo],
     ['Ritrovo', e.ritrovo],
-    ...(parete ? [['Quota massima', `${metri(p.max)} m`]] : gara ? [] : [['Percorso', `${km(p.km)} km, ${metri(p.su)} m di salita`]]),
+    ...(parete ? [['Quota massima', `${metri(p.max)} m`]] : [['Percorso', `${km(p.km)} km, ${metri(p.su)} m di salita`]]),
     ['Livello', e.livello],
     ['Posti', e.posti],
-    ...(gara ? [] : [['Partecipazione', 'Riservata ai soci']]),
+    ['Partecipazione', 'Riservata ai soci'],
   ]
 
   return (
@@ -55,8 +54,7 @@ export default function Evento({ e }) {
         <div className="container evento__testa">
           <div>
             <p className="evento__tipo">
-              {gara ? 'Gara di ' : ''}
-              {gara ? d.name.toLowerCase() : d.name}
+              Uscita sociale, {d.name.toLowerCase()}
             </p>
             <h1>{e.titolo}</h1>
             <p className="evento__data">{dataEstesa(e)}</p>
@@ -97,40 +95,6 @@ export default function Evento({ e }) {
         <Profilo percorso={p} titolo={`Profilo di ${e.titolo}`} punti={punti} {...scala(p.pts)} />
       </section>
 
-      {gara && (
-        <section className="sezione sezione--bassa">
-          <div className="container">
-            <h2>{e.distanze.length > 1 ? 'Le distanze' : 'La gara in breve'}</h2>
-            <div className="tabella">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Percorso</th>
-                    <th scope="col">Lunghezza</th>
-                    <th scope="col">Salita</th>
-                    <th scope="col">Partenza</th>
-                    <th scope="col">Tempo limite</th>
-                    <th scope="col">Iscrizione</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {e.distanze.map((x) => (
-                    <tr key={x.nome}>
-                      <th scope="row">{x.nome}</th>
-                      <td data-nome="Lunghezza">{km(percorsi[x.percorso].km)} km</td>
-                      <td data-nome="Salita">{metri(percorsi[x.percorso].su)} m</td>
-                      <td data-nome="Partenza">{x.partenza}</td>
-                      <td data-nome="Tempo limite">{x.limite}</td>
-                      <td data-nome="Iscrizione">{x.quota} €</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      )}
-
       <figure className="fotona">
         <Img name={e.foto} alt={`${d.name} sulle Alpi Apuane`} />
       </figure>
@@ -149,13 +113,12 @@ export default function Evento({ e }) {
             </ol>
           </div>
           <div>
-            <h2>{gara ? 'Materiale obbligatorio' : 'Cosa portare'}</h2>
+            <h2>Cosa portare</h2>
             <ul className="zaino">
               {e.portare.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
-            {e.ristori && <p className="evento__ristori">Ristori: {e.ristori.join(', ')}.</p>}
           </div>
         </div>
       </section>
@@ -163,13 +126,11 @@ export default function Evento({ e }) {
       <section className="invito">
         <div className="container invito__riga">
           <div>
-            <h2>{gara ? 'Iscrizione alla gara' : 'Vuoi venire?'}</h2>
+            <h2>Vuoi venire?</h2>
             <p>
               {esempio
-                ? 'Questo appuntamento è un esempio, quindi non ci si può iscrivere.'
-                : gara
-                  ? 'Serve il certificato medico agonistico in corso di validità. Scrivici indicando nome, distanza e società.'
-                  : 'Le uscite sono per i soci. Scrivici per prenotare il posto, o iscriviti all’associazione.'}
+                ? 'Questa uscita è un esempio, quindi non ci si può ancora iscrivere. Le uscite vere saranno riservate ai soci.'
+                : 'Le uscite sono per i soci. Scrivici per prenotare il posto, o iscriviti all’associazione.'}
             </p>
           </div>
           {!esempio && site.email ? (
@@ -187,7 +148,7 @@ export default function Evento({ e }) {
       <section className="sezione sezione--bassa">
         <div className="container">
           <div className="titolo">
-            <h2>Altri appuntamenti</h2>
+            <h2>Altre uscite sociali</h2>
             <Link to="/calendario">Tutto il calendario</Link>
           </div>
           <ListaEventi lista={altri} filtro={false} />

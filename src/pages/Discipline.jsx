@@ -74,7 +74,7 @@ export default function Discipline({ slug }) {
 
       {lista.length > 0 && (
         <section className="sezione sezione--attaccata">
-          <Avviso />
+          {lista.some((e) => e.tipo === 'evento') && <Avviso />}
           <div className="container appuntamenti">
             <h2>In calendario</h2>
             <ListaEventi lista={lista} filtro={false} />

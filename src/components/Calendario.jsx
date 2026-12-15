@@ -3,17 +3,21 @@ import { Link } from 'react-router-dom'
 import { disciplines } from '../data/disciplines.js'
 import { esempio, giorno, mese, anno, settimana } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
+import { controllo } from '../data/gare.js'
+import Tabella from './Tabella.jsx'
 import { url } from '../url.js'
 
 export const km = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
 export const metri = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' })
-export const nomeDisciplina = (slug) => disciplines.find((d) => d.slug === slug).name
+export const nomeDisciplina = (slug) => (slug === 'strada' ? 'Corsa su strada' : disciplines.find((d) => d.slug === slug).name)
+export const presenze = (e) => e.presenze ?? 'Da comunicare'
+export const lunghezze = (e) => `${e.distanze.map((x) => km(x.km)).join(', ')} km`
 
 export function Avviso() {
   if (!esempio) return null
   return (
     <p className="avviso">
-      <strong>Calendario di esempio.</strong> Gare, date, orari e prezzi sono inventati. I percorsi sono tracciati su sentieri veri.
+      <strong>Le uscite sociali sono esempi.</strong> Date, orari e posti sono inventati, i percorsi sono su sentieri veri.
     </p>
   )
 }
@@ -52,12 +56,55 @@ function ProfiloPiccolo({ nome, max = 1950 }) {
   )
 }
 
-// Locandina di una gara: carta, traccia, data e profilo.
+export function LogoGara({ e, className = '' }) {
+  return (
+    <span className={`logogara ${e.logoScuro ? 'logogara--scuro' : ''} ${className}`}>
+      <img src={url(`/grafica/gare/${e.logo}`)} alt={`Logo ${e.titolo}`} loading="lazy" />
+    </span>
+  )
+}
+
+// Tabella delle gare con logo, distanze, presenze e sito ufficiale.
+export function TabellaGare({ lista }) {
+  return (
+    <>
+      <Tabella
+        titolo="Gare a cui partecipiamo"
+        className="tab--gare"
+        colonne={['Gara', 'Data', 'Distanze', 'Nostre presenze', 'Sito ufficiale']}
+        righe={lista.map((e) => ({
+          id: e.slug,
+          celle: [
+            <Link key="l" to={`/calendario/${e.slug}`} className="tab__gara">
+              <LogoGara e={e} />
+              {e.titolo}
+            </Link>,
+            <span key="d">
+              {giorno(e)} {mese(e)} {anno(e)}
+              {e.daConfermare && <small>da confermare</small>}
+            </span>,
+            lunghezze(e),
+            presenze(e),
+            <a key="s" href={e.sito} target="_blank" rel="noopener noreferrer">
+              {new URL(e.sito).hostname.replace('www.', '')}
+            </a>,
+          ],
+        }))}
+      />
+      <p className="postilla">
+        Le gare sono organizzate da altre società. Dati dai siti ufficiali, controllati il {controllo}. Prima di iscriverti verifica sempre lì.
+      </p>
+    </>
+  )
+}
+
+// Locandina di un'uscita sociale: carta, traccia, data e profilo.
 export function Locandina({ e }) {
   const p = percorsi[e.percorso]
+  const parete = e.disciplina === 'arrampicata'
   return (
-    <Link to={`/calendario/${e.slug}`} className="locandina">
-      <CartaPercorso nome={e.percorso} />
+    <Link to={`/calendario/${e.slug}`} className="locandina locandina--uscita">
+      <CartaPercorso nome={e.percorso} cima={parete ? e.punti[0].km / p.km : undefined} />
       <span className="locandina__data">
         <b>{giorno(e)}</b>
         {mese(e)}
@@ -67,7 +114,7 @@ export function Locandina({ e }) {
         <span className="locandina__testo">
           <strong>{e.titolo}</strong>
           <span>
-            {nomeDisciplina(e.disciplina)}, {km(p.km)} km, {metri(p.su)} m di salita
+            {nomeDisciplina(e.disciplina)}, {parete ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, ${metri(p.su)} m di salita`}
           </span>
         </span>
       </span>
@@ -87,7 +134,7 @@ export function ListaEventi({ lista, filtro = true }) {
           {[
             ['tutti', 'Tutti'],
             ['gara', 'Gare'],
-            ['evento', 'Uscite ed eventi'],
+            ['evento', 'Uscite sociali'],
           ].map(([id, nome]) => (
             <button key={id} aria-pressed={tipo === id} onClick={() => setTipo(id)}>
               {nome}
@@ -97,6 +144,7 @@ export function ListaEventi({ lista, filtro = true }) {
       )}
       <ol className="lista">
         {visibili.map((e) => {
+          const gara = e.tipo === 'gara'
           const p = percorsi[e.percorso]
           return (
             <li key={e.slug} className={`voce voce--${e.tipo}`}>
@@ -112,14 +160,14 @@ export function ListaEventi({ lista, filtro = true }) {
               </div>
               <p className="voce__dove">
                 <b>
-                  {e.tipo === 'gara' ? 'Gara di ' : ''}
-                  {e.tipo === 'gara' ? nomeDisciplina(e.disciplina).toLowerCase() : nomeDisciplina(e.disciplina)}
+                  {gara ? 'Gara' : 'Uscita'}, {nomeDisciplina(e.disciplina).toLowerCase()}
                 </b>
                 {e.luogo}, {settimana(e)}
+                {e.daConfermare && ', data da confermare'}
               </p>
               <div className="voce__profilo">
-                <ProfiloPiccolo nome={e.percorso} />
-                <span>{e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`}</span>
+                {gara ? <LogoGara e={e} /> : <ProfiloPiccolo nome={e.percorso} />}
+                <span>{gara ? lunghezze(e) : e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`}</span>
               </div>
             </li>
           )

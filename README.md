@@ -38,11 +38,13 @@ src/
   data/site.js          dati dell'associazione, contatti, quota  ← da modificare
   data/info.js          tessere UISP, assicurazione e merchandising  ← da modificare
   data/disciplines.js   testi, profilo, attività e foto delle 4 discipline
-  data/eventi.js        gare ed eventi del calendario  ← da modificare
-  data/percorsi.js      tracce e profili usati dagli appuntamenti
+  data/gare.js          gare a cui partecipiamo, con le presenze  ← da modificare
+  data/eventi.js        uscite sociali del calendario  ← da modificare
+  data/percorsi.js      tracce e profili usati dalle uscite
+  data/profiliGare.js   profili delle gare, dalle tracce GPX ufficiali
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
-  pages/                Home, Discipline, Calendario, Evento, Merchandising, Contatti, Ideali, Associati, NotFound
+  pages/                Home, Discipline, Calendario, Gara, Uscita, Merchandising, Contatti, Ideali, Associati, NotFound
   components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, carta, profili)
   styles.css            tutta la grafica (colori in cima al file)
 public/grafica/         stemma, panorama della catena, carta a curve di livello
@@ -51,10 +53,15 @@ scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
 ```
 
 ## Calendario
-Gli appuntamenti sono in `src/data/eventi.js` e per ora sono **tutti inventati**.
-Quando ci sono quelli veri, sostituiscili e metti `esempio = false`: spariscono gli avvisi e, se `email` è compilata, compare il pulsante per iscriversi.
-Il sito li ordina per data e toglie da solo dagli elenchi quelli passati.
-`percorso` indica uno dei tracciati in `percorsi.js`. Per una gara con un tracciato nuovo serve prima calcolarlo dal GPX.
+**Gare** (`src/data/gare.js`): sono vere, con i dati presi dai siti ufficiali alla data scritta in `controllo`.
+Per indicare quanti soci partecipano scrivi il numero in `presenze`, es. `presenze: 7`. Con `null` compare "Da comunicare".
+Quando una data viene confermata togli `daConfermare`. I loghi sono in `public/grafica/gare/` e appartengono agli organizzatori.
+
+**Uscite sociali** (`src/data/eventi.js`): per ora sono **tutte inventate**.
+Quando ci sono quelle vere, sostituiscile e metti `esempio = false`: spariscono gli avvisi e, se `email` è compilata, compare il pulsante per iscriversi.
+`percorso` indica uno dei tracciati in `percorsi.js`.
+
+Ogni gara e ogni uscita ha la sua pagina in `/calendario/<slug>`. Il sito ordina tutto per data e toglie da solo dagli elenchi gli appuntamenti passati.
 
 ## Grafiche altimetriche
 - **Panorama** (`catena.svg`): le Apuane viste dal mare, in proiezione parallela verso nord-est. Altezze raddoppiate rispetto alle distanze.

@@ -94,7 +94,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
   const y = (q) => ((max - q) / (max - min)) * 300
   const d = tracciato(pts, x, y)
   const livelli = []
-  for (let q = Math.ceil((min + 1) / passo) * passo; q < max; q += passo) {
+  for (let q = Math.ceil((min + (max - min) * 0.08) / passo) * passo; q < max; q += passo) {
     // salta le quote che coprirebbero il nome del punto di partenza
     const salto = q - pts[0][1]
     if (salto < (min - max) * 0.15 || salto > (max - min) * 0.2) livelli.push(q)

@@ -7,7 +7,8 @@ import Discipline from './pages/Discipline.jsx'
 import Ideali from './pages/Ideali.jsx'
 import Associati from './pages/Associati.jsx'
 import Calendario from './pages/Calendario.jsx'
-import Evento from './pages/Evento.jsx'
+import Gara from './pages/Gara.jsx'
+import Uscita from './pages/Uscita.jsx'
 import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -45,7 +46,7 @@ export default function App() {
           ))}
           <Route path="/calendario" element={<Calendario />} />
           {eventi.map((e) => (
-            <Route key={e.slug} path={`/calendario/${e.slug}`} element={<Evento key={e.slug} e={e} />} />
+            <Route key={e.slug} path={`/calendario/${e.slug}`} element={e.tipo === 'gara' ? <Gara key={e.slug} e={e} /> : <Uscita key={e.slug} e={e} />} />
           ))}
           <Route path="/merchandising" element={<Merchandising />} />
           <Route path="/contatti" element={<Contatti />} />

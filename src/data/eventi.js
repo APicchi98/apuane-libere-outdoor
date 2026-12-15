@@ -1,22 +1,23 @@
 // ─────────────────────────────────────────────────────────────
-//  CALENDARIO DI GARE ED EVENTI
-//  ⚠️ Gli appuntamenti qui sotto sono INVENTATI, servono da esempio.
-//  Quando ci sono quelli veri: sostituiscili e metti `esempio = false`
+//  USCITE SOCIALI
+//  ⚠️ Le uscite qui sotto sono INVENTATE, servono da esempio.
+//  Quando ci sono quelle vere: sostituiscile e metti `esempio = false`
 //  per togliere gli avvisi dal sito.
+//  Le gare invece sono vere e stanno in gare.js.
 //
-//  L'ordine nel file non conta: il sito li mette in ordine di data
-//  e nasconde da solo quelli già passati.
-//  tipo: 'gara' oppure 'evento'
+//  L'ordine nel file non conta: il sito mette tutto in ordine di data
+//  e nasconde da solo gli appuntamenti già passati.
 //  disciplina: lo slug usato in disciplines.js
 //  percorso: un nome presente in percorsi.js
 // ─────────────────────────────────────────────────────────────
 
+import { gare } from './gare.js'
+
 export const esempio = true
 
-const elenco = [
+const uscite = [
   {
     slug: 'corsa-al-pasquilio',
-    tipo: 'evento',
     disciplina: 'trail-running',
     titolo: 'Corsa al Pasquilio',
     data: '2027-01-24',
@@ -37,7 +38,6 @@ const elenco = [
   },
   {
     slug: 'da-levigliani-a-mosceta',
-    tipo: 'evento',
     disciplina: 'trekking',
     titolo: 'Da Levigliani a Mosceta',
     data: '2027-02-21',
@@ -58,7 +58,6 @@ const elenco = [
   },
   {
     slug: 'giornata-al-procinto',
-    tipo: 'evento',
     disciplina: 'arrampicata',
     titolo: 'Giornata al Procinto',
     data: '2027-03-13',
@@ -78,34 +77,7 @@ const elenco = [
     punti: [{ nome: 'Procinto', km: 1.5, quota: 1173 }, { nome: 'Foce delle Porchette', km: 2.28, quota: 982 }],
   },
   {
-    slug: 'trail-del-matanna',
-    tipo: 'gara',
-    disciplina: 'trail-running',
-    titolo: 'Trail del Matanna',
-    data: '2027-04-18',
-    luogo: 'Stazzema',
-    percorso: 'matanna',
-    livello: 'Percorso lungo impegnativo, corto per tutti',
-    ritrovo: 'Dalle 7:00, Stazzema',
-    posti: 250,
-    foto: 'trail-matanna',
-    sommario: 'Due percorsi tra castagneti e foci, attorno al Procinto e al Matanna.',
-    testo: [
-      'Si parte e si arriva a Stazzema. Il percorso lungo passa dal Rifugio Forte dei Marmi, sale al Callare di Matanna e torna per la Foce delle Porchette. Il corto gira nei castagneti più in basso.',
-      'Sono quasi tutti sentieri nel bosco, con alcuni tratti sassosi sotto le pareti. In discesa conta più la tecnica della velocità.',
-    ],
-    distanze: [
-      { nome: 'Lungo', percorso: 'matanna', partenza: '8:30', limite: '5 ore', quota: 30 },
-      { nome: 'Corto', percorso: 'matanna-corto', partenza: '9:15', limite: '3 ore', quota: 20 },
-    ],
-    programma: [['7:00', 'Apertura ritiro pettorali'], ['8:15', 'Riunione tecnica'], ['8:30', 'Partenza del lungo'], ['9:15', 'Partenza del corto'], ['13:30', 'Premiazioni e pranzo']],
-    portare: ['Riserva d’acqua da mezzo litro', 'Bicchiere personale', 'Giacca antivento', 'Telo termico e fischietto', 'Telefono carico'],
-    ristori: ['Rifugio Forte dei Marmi', 'Callare di Matanna', 'Arrivo'],
-    punti: [{ nome: 'Stazzema', km: 0 }, { nome: 'Callare di Matanna', km: 8.84, quota: 1138 }, { nome: 'Foce delle Porchette', km: 15.2, quota: 982 }, { nome: 'Stazzema', km: 19 }],
-  },
-  {
     slug: 'anello-del-forato',
-    tipo: 'evento',
     disciplina: 'trekking',
     titolo: 'Anello del Monte Forato',
     data: '2027-05-09',
@@ -125,54 +97,7 @@ const elenco = [
     punti: [{ nome: 'Cardoso', km: 0 }, { nome: 'Monte Forato', km: 2.94, quota: 1230 }, { nome: 'Foce di Petrosciana', km: 4.84, quota: 961 }, { nome: 'Cardoso', km: 8.7 }],
   },
   {
-    slug: 'vandelli-di-corsa',
-    tipo: 'gara',
-    disciplina: 'trail-running',
-    titolo: 'Vandelli di corsa',
-    data: '2027-05-30',
-    luogo: 'Resceto – Arnetola',
-    percorso: 'vandelli',
-    livello: 'Medio, fondo a tratti sconnesso',
-    ritrovo: 'Dalle 7:30, Resceto',
-    posti: 200,
-    foto: 'trail-arnetola-sentiero',
-    sommario: 'In linea da Resceto ad Arnetola, sui tornanti della strada del Settecento.',
-    testo: [
-      'Una gara in linea: si parte dal versante del mare, si passa dal Passo della Tambura e si arriva in Garfagnana. La Via Vandelli è larga e regolare, si sale quasi sempre correndo o camminando forte.',
-      'Dopo il passo la discesa è veloce ma il selciato è sconnesso. Una navetta riporta gli atleti alla partenza.',
-    ],
-    distanze: [{ nome: 'Unica', percorso: 'vandelli', partenza: '9:00', limite: '3 ore e mezza', quota: 28 }],
-    programma: [['7:30', 'Apertura ritiro pettorali'], ['8:45', 'Riunione tecnica'], ['9:00', 'Partenza da Resceto'], ['12:30', 'Chiusura arrivo e premiazioni'], ['14:00', 'Navetta per Resceto']],
-    portare: ['Riserva d’acqua da mezzo litro', 'Bicchiere personale', 'Giacca antivento', 'Telo termico e fischietto'],
-    ristori: ['Rifugio Nello Conti', 'Passo della Tambura', 'Arrivo'],
-    punti: [{ nome: 'Resceto', km: 0 }, { nome: 'Passo della Tambura', km: 5.625, quota: 1622 }, { nome: 'Arnetola', km: 10.5 }],
-  },
-  {
-    slug: 'vertical-della-pania',
-    tipo: 'gara',
-    disciplina: 'skyrunning',
-    titolo: 'Vertical della Pania',
-    data: '2027-06-20',
-    luogo: 'Levigliani',
-    percorso: 'pania',
-    livello: 'Salita dura, ultimo tratto su pietraia',
-    ritrovo: 'Dalle 7:30, Levigliani',
-    posti: 150,
-    foto: 'sky-pania-cresta',
-    sommario: 'Solo salita, da Levigliani al Callare della Pania.',
-    testo: [
-      'Milleduecento metri di dislivello e nessuna discesa cronometrata. Fino alla Foce di Mosceta si sale nel bosco, poi il terreno si apre e l’ultimo tratto è su pietraia.',
-      'L’arrivo è al Callare, poco sotto la vetta della Pania della Croce. Si scende insieme, senza fretta.',
-    ],
-    distanze: [{ nome: 'Vertical', percorso: 'pania', partenza: '9:00, a cronometro', limite: '2 ore e mezza', quota: 22 }],
-    programma: [['7:30', 'Apertura ritiro pettorali'], ['8:40', 'Riunione tecnica'], ['9:00', 'Partenza del primo atleta, poi uno ogni 30 secondi'], ['12:00', 'Discesa di gruppo'], ['14:30', 'Premiazioni a Levigliani']],
-    portare: ['Giacca antivento', 'Telo termico e fischietto', 'Guanti leggeri', 'Bastoncini, ammessi per tutta la gara'],
-    ristori: ['Foce di Mosceta', 'Arrivo'],
-    punti: [{ nome: 'Levigliani', km: 0 }, { nome: 'Foce di Mosceta', km: 3.38, quota: 1189 }, { nome: 'Callare della Pania', km: 5.98, quota: 1843 }],
-  },
-  {
     slug: 'notte-all-aronte',
-    tipo: 'evento',
     disciplina: 'trekking',
     titolo: 'Notte all’Aronte',
     data: '2027-07-10',
@@ -193,31 +118,7 @@ const elenco = [
     punti: [{ nome: 'Vagli Sopra', km: 0 }, { nome: 'Passo della Tombaccia', km: 3.04, quota: 1360 }, { nome: 'Passo della Focolaccia', km: 6, quota: 1642 }],
   },
   {
-    slug: 'skyrace-della-tambura',
-    tipo: 'gara',
-    disciplina: 'skyrunning',
-    titolo: 'Skyrace della Tambura',
-    data: '2027-09-12',
-    luogo: 'Vagli Sopra – Arnetola',
-    percorso: 'tambura',
-    livello: 'Solo per chi ha esperienza su terreno esposto',
-    ritrovo: 'Dalle 6:30, Vagli Sopra',
-    posti: 120,
-    foto: 'sky-tambura-neve',
-    sommario: 'Dal paese alla vetta della Tambura, poi giù per la Via Vandelli.',
-    testo: [
-      'La gara più tecnica del calendario. Da Vagli Sopra si sale alla Focolaccia, si prende la cresta fino ai 1890 metri della Tambura e si scende al passo. Da lì la Via Vandelli porta ad Arnetola.',
-      'Il tratto in cresta è esposto. Per iscriversi servono esperienza documentata e certificato agonistico. In caso di maltempo si usa un percorso più basso.',
-    ],
-    distanze: [{ nome: 'Skyrace', percorso: 'tambura', partenza: '8:00', limite: '4 ore', quota: 35 }],
-    programma: [['6:30', 'Apertura ritiro pettorali e controllo materiale'], ['7:40', 'Riunione tecnica'], ['8:00', 'Partenza'], ['12:00', 'Chiusura arrivo'], ['13:30', 'Premiazioni e pranzo']],
-    portare: ['Casco nel tratto di cresta', 'Riserva d’acqua da un litro', 'Giacca impermeabile', 'Telo termico e fischietto', 'Telefono carico'],
-    ristori: ['Passo della Focolaccia', 'Passo della Tambura', 'Arrivo'],
-    punti: [{ nome: 'Vagli Sopra', km: 0 }, { nome: 'Passo della Tombaccia', km: 3.04, quota: 1360 }, { nome: 'Tambura', km: 7, quota: 1890 }, { nome: 'Passo della Tambura', km: 7.88, quota: 1622, destra: true }, { nome: 'Arnetola', km: 12.2 }],
-  },
-  {
     slug: 'vie-lunghe-sull-altissimo',
-    tipo: 'evento',
     disciplina: 'arrampicata',
     titolo: 'Vie lunghe sull’Altissimo',
     data: '2027-10-10',
@@ -238,7 +139,7 @@ const elenco = [
   },
 ]
 
-export const eventi = [...elenco].sort((a, b) => a.data.localeCompare(b.data))
+export const eventi = [...gare.map((g) => ({ ...g, tipo: 'gara' })), ...uscite.map((u) => ({ ...u, tipo: 'evento' }))].sort((a, b) => a.data.localeCompare(b.data))
 
 const oggi = () => new Date().toLocaleDateString('sv-SE') // aaaa-mm-gg
 export const prossimi = () => eventi.filter((e) => (e.fine || e.data) >= oggi())

@@ -26,7 +26,7 @@ function pagineStatiche() {
         'ideali',
         'associati',
         ...slug('src/data/disciplines.js'),
-        ...slug('src/data/eventi.js').map((s) => `calendario/${s}`),
+        ...[...slug('src/data/gare.js'), ...slug('src/data/eventi.js')].map((s) => `calendario/${s}`),
       ]
       for (const file of [...pagine.map((p) => `${p}/index.html`), '404.html']) {
         const dove = resolve(uscita, file)

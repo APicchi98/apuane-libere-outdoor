@@ -2108,6 +2108,162 @@ figcaption {
   }
 }
 
+/* Gare: loghi, tabella con le presenze, pagina di dettaglio */
+
+.logogara {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 132px;
+  height: 76px;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.logogara img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.logogara--scuro {
+  background: var(--marrone);
+}
+
+.logogara--grande {
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  min-height: 420px;
+  padding: clamp(36px, 6vw, 92px);
+}
+
+.logogara--grande img {
+  height: auto;
+  max-width: 460px;
+  max-height: 300px;
+}
+
+.voce__profilo .logogara {
+  margin-bottom: 8px;
+}
+
+.voce__profilo span.logogara {
+  display: grid;
+  padding: 8px 12px;
+  border: 0;
+}
+
+.tab--gare tbody :is(th, td) {
+  vertical-align: middle;
+}
+
+.tab--gare tbody th {
+  padding-block: 10px;
+}
+
+.tab__gara {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tab__gara:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.sezione--ghiaia .tab :is(th, td) {
+  border-color: #c3c8bf;
+}
+
+.tab small,
+.data-cella small {
+  display: block;
+  margin-top: 4px;
+  color: var(--marrone-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.locandine--uscite {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.locandina--uscita {
+  background: var(--turchese);
+}
+
+.evento__materiale {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.evento__materiale .zaino {
+  columns: 2;
+  column-gap: clamp(32px, 5vw, 80px);
+}
+
+.evento__materiale .zaino li {
+  break-inside: avoid;
+}
+
+.dati .sito {
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .evento__materiale .zaino {
+    columns: 1;
+  }
+
+  .tab--date td:last-child::before {
+    content: 'Soci: ';
+  }
+}
+
+.postilla--fonte {
+  margin: 0 0 clamp(44px, 5vw, 72px);
+  color: var(--marrone-2);
+}
+
+@media (max-width: 1000px) {
+  .locandine--uscite {
+    grid-template-columns: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .logogara--grande {
+    min-height: 0;
+    height: 240px;
+    margin-bottom: 36px;
+    padding: 36px;
+  }
+
+  .logogara--grande img {
+    height: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .logogara {
+    width: 104px;
+    height: 64px;
+  }
+
+  .logogara--grande {
+    width: 100%;
+    height: 220px;
+  }
+
+  .tab__gara {
+    gap: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

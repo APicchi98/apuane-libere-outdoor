@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import Tabella from '../components/Tabella.jsx'
 import { Catena } from '../components/Graphics.jsx'
-import { Avviso, km, metri, nomeDisciplina } from '../components/Calendario.jsx'
+import { Avviso, km, lunghezze, metri, nomeDisciplina, presenze } from '../components/Calendario.jsx'
 import { anno, giorno, mese, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { disciplines } from '../data/disciplines.js'
@@ -20,7 +20,7 @@ const sezioni = [
 
 export default function Home() {
   usePageTitle('', 'Apuane Libere Outdoor ASD: skyrunning, trail running, arrampicata e trekking sulle Alpi Apuane. Affiliata UISP.')
-  const lista = prossimi().slice(0, 6)
+  const lista = prossimi()
 
   return (
     <>
@@ -63,28 +63,32 @@ export default function Home() {
       <section className="blocco">
         <div className="container">
           <div className="titolo">
-            <h2>Prossime gare ed eventi</h2>
+            <h2>Gare e uscite in programma</h2>
             <Link to="/calendario">Tutto il calendario</Link>
           </div>
           {lista.length ? (
             <Tabella
-              titolo="Prossime gare ed eventi in ordine di data"
+              titolo="Gare e uscite sociali in ordine di data"
               className="tab--link tab--date"
-              colonne={['Data', 'Appuntamento', 'Tipo', 'Dove', 'Percorso']}
+              colonne={['Data', 'Appuntamento', 'Tipo', 'Dove', 'Percorso', 'Soci']}
               righe={lista.map((e) => {
                 const p = percorsi[e.percorso]
                 return {
                   id: e.slug,
                   celle: [
-                    <span key="d" className={`data data--${e.tipo}`}>
+                    <span key="d" className="data-cella">
+                      <span className={`data data--${e.tipo}`}>
                       {giorno(e)} {mese(e).slice(0, 3)} {anno(e)}
+                      </span>
+                      {e.daConfermare && <small>da confermare</small>}
                     </span>,
                     <Link key="l" to={`/calendario/${e.slug}`}>
                       {e.titolo}
                     </Link>,
                     `${e.tipo === 'gara' ? 'Gara' : 'Uscita'}, ${nomeDisciplina(e.disciplina).toLowerCase()}`,
                     e.luogo,
-                    e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`,
+                    e.tipo === 'gara' ? lunghezze(e) : e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`,
+                    e.tipo === 'gara' ? presenze(e) : `${e.posti} posti`,
                   ],
                 }
               })}

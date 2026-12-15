@@ -1,17 +1,18 @@
-import { Avviso, ListaEventi, Locandina } from '../components/Calendario.jsx'
+import { Avviso, ListaEventi, Locandina, TabellaGare } from '../components/Calendario.jsx'
 import { prossimi } from '../data/eventi.js'
 import usePageTitle from '../usePageTitle.js'
 
 export default function Calendario() {
-  usePageTitle('Calendario', 'Gare di skyrunning e trail running, uscite di arrampicata e trekking sulle Alpi Apuane, in ordine di data.')
+  usePageTitle('Calendario', 'Le gare a cui partecipiamo e le uscite sociali sulle Alpi Apuane, in ordine di data.')
   const lista = prossimi()
   const gare = lista.filter((e) => e.tipo === 'gara')
+  const uscite = lista.filter((e) => e.tipo === 'evento')
   return (
     <>
       <section className="testa testa--soci">
         <div className="container testa__testo">
           <h1>Calendario</h1>
-          <p>Gare di skyrunning e trail running, uscite di arrampicata e trekking, in ordine di data.</p>
+          <p>Le gare a cui partecipiamo e le nostre uscite sociali, in ordine di data.</p>
         </div>
       </section>
       <Avviso />
@@ -21,13 +22,23 @@ export default function Calendario() {
         </div>
       </section>
       {gare.length > 0 && (
-        <section className="sezione sezione--ghiaia">
+        <section className="sezione sezione--ghiaia" id="gare">
           <div className="container">
             <div className="titolo">
               <h2>Le gare</h2>
             </div>
-            <div className="locandine">
-              {gare.map((e) => (
+            <TabellaGare lista={gare} />
+          </div>
+        </section>
+      )}
+      {uscite.length > 0 && (
+        <section className="sezione" id="uscite">
+          <div className="container">
+            <div className="titolo">
+              <h2>Le uscite sociali</h2>
+            </div>
+            <div className="locandine locandine--uscite">
+              {uscite.map((e) => (
                 <Locandina key={e.slug} e={e} />
               ))}
             </div>
