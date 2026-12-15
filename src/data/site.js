@@ -11,6 +11,7 @@ export const site = {
   // ⚠️ DA COMPILARE. Finché `email` è vuota il modulo di iscrizione non si può inviare.
   email: '',
   whatsapp: '', // es. '393331234567' (prefisso internazionale, senza + e spazi)
+  gruppoWhatsapp: '', // link di invito, es. 'https://chat.whatsapp.com/...'
   instagram: '', // es. 'https://www.instagram.com/...'
   facebook: '',
   youtube: '',

@@ -10,7 +10,17 @@ import { url } from '../url.js'
 export const km = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
 export const metri = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' })
 export const nomeDisciplina = (slug) => (slug === 'strada' ? 'Corsa su strada' : disciplines.find((d) => d.slug === slug).name)
-export const presenze = (e) => e.presenze ?? 'Da comunicare'
+const iscritti = (n) => `${n} ${n === 1 ? 'iscritto' : 'iscritti'}`
+// Partecipazione della squadra a una distanza: numero, true, false o null.
+export const squadra = ({ squadra: s }) => (s == null ? 'Da comunicare' : s === true ? 'Sì' : s ? `Sì, ${iscritti(s)}` : 'No')
+// Totale della gara, sommando le distanze.
+export const presenze = (e) => {
+  const valori = e.distanze.map((x) => x.squadra)
+  const totale = valori.reduce((n, s) => n + (typeof s === 'number' ? s : 0), 0)
+  if (totale) return iscritti(totale)
+  if (valori.includes(true)) return 'Sì'
+  return valori.some((s) => s == null) ? 'Da comunicare' : 'Nessuno'
+}
 export const lunghezze = (e) => `${e.distanze.map((x) => km(x.km)).join(', ')} km`
 
 export function Avviso() {

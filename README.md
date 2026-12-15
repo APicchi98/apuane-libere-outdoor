@@ -41,7 +41,6 @@ src/
   data/gare.js          gare a cui partecipiamo, con le presenze  ← da modificare
   data/eventi.js        uscite sociali del calendario  ← da modificare
   data/percorsi.js      tracce e profili usati dalle uscite
-  data/profiliGare.js   profili delle gare, dalle tracce GPX ufficiali
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
   pages/                Home, Discipline, Calendario, Gara, Uscita, Merchandising, Contatti, Ideali, Associati, NotFound
@@ -54,7 +53,8 @@ scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
 
 ## Calendario
 **Gare** (`src/data/gare.js`): sono vere, con i dati presi dai siti ufficiali alla data scritta in `controllo`.
-Per indicare quanti soci partecipano scrivi il numero in `presenze`, es. `presenze: 7`. Con `null` compare "Da comunicare".
+Per ogni distanza `squadra` dice se partecipiamo: un numero (`squadra: 7`), `true`, `false` oppure `null` ("Da comunicare"). Il totale si calcola da solo.
+I pulsanti per scriverci compaiono quando `email` e `gruppoWhatsapp` sono compilati in `site.js`.
 Quando una data viene confermata togli `daConfermare`. I loghi sono in `public/grafica/gare/` e appartengono agli organizzatori.
 
 **Uscite sociali** (`src/data/eventi.js`): per ora sono **tutte inventate**.

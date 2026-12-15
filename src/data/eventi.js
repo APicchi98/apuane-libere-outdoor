@@ -80,7 +80,7 @@ const uscite = [
     slug: 'anello-del-forato',
     disciplina: 'trekking',
     titolo: 'Anello del Monte Forato',
-    data: '2027-05-09',
+    data: '2027-05-16',
     luogo: 'Cardoso',
     percorso: 'forato',
     livello: 'Per escursionisti allenati',

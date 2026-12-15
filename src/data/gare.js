@@ -2,11 +2,15 @@
 //  GARE A CUI PARTECIPIAMO
 //  Dati presi dai siti ufficiali (controllati il giorno indicato in `controllo`).
 //
-//  presenze: quanti dei nostri sono in gara. Scrivi il numero, es. presenze: 7
-//            Con null sul sito compare "Da comunicare".
+//  squadra (per ogni distanza): quanti dei nostri partecipano.
+//    squadra: 7      → "Sì, 7 iscritti"
+//    squadra: true   → "Sì"
+//    squadra: false  → "No"
+//    squadra: null   → "Da comunicare"
+//  Il totale delle presenze si calcola da solo.
+//
 //  daConfermare: true se l'organizzatore non ha ancora confermato la data.
 //  disciplina: uno slug di disciplines.js, oppure 'strada'
-//  profilo: un nome presente in profiliGare.js (facoltativo)
 //  logo: file in public/grafica/gare/. `logoScuro: true` se è chiaro e va su fondo scuro.
 // ─────────────────────────────────────────────────────────────
 
@@ -22,50 +26,17 @@ export const gare = [
     luogo: 'Molina di Quosa (PI)',
     organizza: 'Gruppo Podistico Rossini',
     sito: 'https://www.pennatrailrun.com/',
-    iscrizioni: 'https://www.endu.net/it/events/trail-del-monte-penna/',
     logo: 'penna.webp',
-    presenze: null,
     sommario: 'Trail sui Monti Pisani, fino in vetta al Moriglion di Penna.',
     testo: [
       'La tredicesima edizione ha percorsi nuovi. Long e Short partono insieme da Molina di Quosa e salgono entrambi in vetta al Moriglion di Penna, a 539 metri, da dove si vede la piana di Lucca.',
       'Negli ultimi tre chilometri si scende di 430 metri per via dei Molini. Nel 2027 c’è per la prima volta anche una non competitiva.',
     ],
     distanze: [
-      { nome: 'Long Trail', km: 34, su: 2100, partenza: '9:30', limite: '8 ore', quota: '35–50 €' },
-      { nome: 'Short Trail', km: 21, su: 1250, partenza: '9:30', limite: '5 ore', quota: '20–35 €' },
-      { nome: 'Non competitiva', km: 14, su: 550 },
+      { nome: 'Long Trail', km: 34, su: 2100, squadra: null },
+      { nome: 'Short Trail', km: 21, su: 1250, squadra: null },
+      { nome: 'Non competitiva', km: 14, su: 550, squadra: null },
     ],
-    note: 'La quota più bassa vale fino al 31 dicembre 2026, la più alta nel fine settimana della gara. Il massimo è di 300 partecipanti.',
-    requisiti: 'Maggiore età e certificato medico agonistico per l’atletica leggera.',
-    portare: ['Almeno un litro d’acqua', 'Telo termico e fischietto', 'Giacca antivento o impermeabile', 'Scorta alimentare', 'Tazza o borraccia per i ristori', 'Telefono carico con l’app della gara', 'Frontale, solo per il Long'],
-    profilo: 'penna',
-    profiloDi: 'Long Trail',
-    tratta: 'con partenza e arrivo a Molina di Quosa',
-    punti: [{ nome: 'Moriglion di Penna', km: 24.4, quota: 539 }],
-  },
-  {
-    slug: 'chianti-marathon-trail',
-    disciplina: 'trail-running',
-    titolo: 'Chianti Marathon Trail',
-    data: '2027-03-19',
-    luogo: 'Castellina in Chianti (SI)',
-    organizza: 'Chianti Ultra Trail by UTMB',
-    sito: 'https://chianti.utmb.world/races/cmt',
-    iscrizioni: 'https://chianti.utmb.world/races/cmt',
-    logo: 'chianti.webp',
-    presenze: null,
-    sommario: 'Quarantasei chilometri tra i vigneti, da Castellina a Radda.',
-    testo: [
-      'È una delle distanze del Chianti Ultra Trail, tappa toscana delle UTMB World Series. Si parte dalla piazza di Castellina in Chianti e si arriva a Radda in Chianti.',
-      'Non ci sono grandi salite: il dislivello si accumula con continui saliscendi tra vigneti e boschi. Si corre di venerdì, dentro un fine settimana di gare dal 18 al 21 marzo.',
-    ],
-    distanze: [{ nome: 'CMT', km: 46, su: 1650, partenza: '9:00', limite: '9 ore' }],
-    note: 'Chi arriva al traguardo ottiene 2 Running Stones, valide per il sorteggio delle finali UTMB.',
-    requisiti: 'Certificato medico, verificato dall’organizzazione prima di confermare l’iscrizione.',
-    profilo: 'chianti',
-    profiloDi: 'CMT',
-    tratta: 'da Castellina a Radda',
-    punti: [{ nome: 'Punto più alto', km: 2.9, quota: 584 }],
   },
   {
     slug: 'lucca-half-marathon',
@@ -75,17 +46,34 @@ export const gare = [
     luogo: 'Lucca',
     organizza: 'ASD Lucca Marathon',
     sito: 'https://www.luccamarathon.it/lucca-half-marathon/',
-    iscrizioni: 'https://www.endu.net/it/events/lucca-half-marathon/',
     logo: 'lucca.webp',
-    presenze: null,
     sommario: 'Mezza maratona FIDAL sulle Mura e nel centro di Lucca.',
     testo: [
       'L’appuntamento su strada del nostro calendario. Si parte dal Baluardo San Paolino e si arriva in Piazza Napoleone, passando due volte sulle Mura e due volte sulla ciclabile esterna.',
-      'Il percorso è omologato e quasi tutto in piano, adatto a chi cerca il tempo. Sono previsti pacer da 1h24 a 2h00.',
+      'Il percorso è omologato e quasi tutto in piano, adatto a chi cerca il tempo.',
     ],
-    distanze: [{ nome: 'Mezza maratona', km: 21.097, salita: 'Quasi in piano', partenza: '9:00', limite: '2 ore e 30', quota: '30–50 €' }],
-    note: 'Trenta euro fino al 31 gennaio, 35 fino al 15 aprile, 45 fino al 29 aprile, 50 all’expo il giorno prima. Il massimo è di 2.000 iscritti.',
-    requisiti: 'Tessera FIDAL oppure Runcard, con certificato medico agonistico per l’atletica leggera.',
+    distanze: [{ nome: 'Mezza maratona', km: 21.097, salita: 'Quasi in piano', squadra: null }],
+  },
+  {
+    slug: 'chianti-classico-marathon',
+    disciplina: 'trail-running',
+    titolo: 'Chianti Classico Marathon',
+    data: '2027-05-08',
+    fine: '2027-05-09',
+    luogo: 'Mercatale in Val di Pesa (FI)',
+    organizza: 'ASD Podistica Valdipesa',
+    sito: 'https://www.chianticlassicomarathon.com/',
+    logo: 'chianti.webp',
+    sommario: 'Trail tra vigne, borghi e castelli del Chianti fiorentino.',
+    testo: [
+      'Si parte e si arriva a Mercatale in Val di Pesa. Lungo i percorsi si incontrano Badia a Passignano, Greve in Chianti, Montefioralle e i castelli di Verrazzano e Gabbiano.',
+      'La 10 km si corre il sabato sera ed è una novità del 2027. Ultra e Trail sono la domenica mattina.',
+    ],
+    distanze: [
+      { nome: 'Ultra Trail', km: 47, su: 1700, squadra: null },
+      { nome: 'Trail', km: 22, su: 650, squadra: null },
+      { nome: 'Short Trail', km: 10, su: 250, squadra: null },
+    ],
   },
   {
     slug: 'valmalenco-ultradistance-trail',
@@ -96,27 +84,17 @@ export const gare = [
     luogo: 'Chiesa in Valmalenco (SO)',
     organizza: 'VUT ASD',
     sito: 'https://www.ultravalmalenco.com/',
-    iscrizioni: 'https://www.ultravalmalenco.com/it/iscrizioni',
     logo: 'valmalenco.svg',
-    presenze: null,
     sommario: 'Novanta chilometri in quota lungo l’Alta Via della Valmalenco.',
     testo: [
       'La VUT segue l’Alta Via della Valmalenco, tra Bernina e Disgrazia. La 90K parte di notte da Chiesa in Valmalenco e arriva a Caspoggio, superando due volte i 2.800 metri.',
-      'Ci sono anche una 35K da Lanzada e una 13K da Torre di Santa Maria, più la Mini VUT per i ragazzi. Nel 2026 i tracciati sono stati modificati per ragioni di sicurezza, quindi conviene controllare quelli definitivi.',
+      'Ci sono anche una 35K da Lanzada e una 13K da Torre di Santa Maria, più la Mini VUT per i ragazzi.',
     ],
     distanze: [
-      { nome: 'VUT 90K', km: 90, su: 6000, partenza: 'Ven 22:00', limite: '25 ore', quota: '120 €' },
-      { nome: 'VUT 35K', km: 35, su: 2450, partenza: 'Sab 9:00', limite: '14 ore' },
-      { nome: 'VUT 13K', km: 13, su: 1000, partenza: 'Sab 14:00', limite: '5 ore' },
+      { nome: 'VUT 90K', km: 90, su: 6000, squadra: null },
+      { nome: 'VUT 35K', km: 35, su: 2450, squadra: null },
+      { nome: 'VUT 13K', km: 13, su: 1000, squadra: null },
     ],
-    note: 'Orari, tempi limite e quota sono dell’edizione 2026. Quelli del 2027 non sono ancora pubblicati.',
-    requisiti: 'Certificato medico agonistico per l’atletica leggera. La 90K ha un massimo di 300 iscritti individuali.',
-    portare: ['Almeno un litro di liquidi', 'Telo di sopravvivenza e fischietto', 'Giacca impermeabile con cappuccio', 'Maglia a maniche lunghe e micropile', 'Pantaloni sotto il ginocchio', 'Cappello e guanti', 'Frontale con 12 ore di autonomia'],
-    portareDi: 'VUT 90K',
-    profilo: 'valmalenco',
-    profiloDi: 'VUT 90K sul tracciato originale',
-    tratta: 'da Chiesa a Caspoggio',
-    punti: [{ nome: 'Punto più alto', km: 64.5, quota: 2820 }],
   },
   {
     slug: 'lunigiana-skyrace',
@@ -129,15 +107,12 @@ export const gare = [
     sito: 'https://lunigianaskyrace.it/',
     logo: 'lunigiana.webp',
     logoScuro: true,
-    presenze: null,
     sommario: 'Blitz Apuano: ventun chilometri tecnici per i cento anni della nord del Pizzo d’Uccello.',
     testo: [
       'Nel 2027 la gara cambia formula. Il Blitz Apuano è una prova corta e tecnica, pensata per il centenario della salita alla parete nord del Pizzo d’Uccello.',
-      'È una tappa del Tuscany Skytrail Tour, il circuito toscano di skyrunning. Nelle edizioni precedenti si correva da Fivizzano verso l’Appennino, su 24 e 45 chilometri.',
+      'È una tappa del Tuscany Skytrail Tour, che la mette in calendario il 9 ottobre. Sul sito della gara compare ancora il periodo dal 23 al 25 settembre.',
     ],
-    distanze: [{ nome: 'Blitz Apuano', km: 21, su: 2000 }],
-    note: 'Il calendario del Tuscany Skytrail Tour indica il 9 ottobre. Sul sito della gara compare ancora il periodo dal 23 al 25 settembre.',
-    fonte: { nome: 'calendario del Tuscany Skytrail Tour', a: 'https://www.sportdimontagna.com/skyrunning/tuscany-skytrail-tour-2027-otto-tappe-da-marzo-novembre' },
+    distanze: [{ nome: 'Blitz Apuano', km: 21, su: 2000, squadra: null }],
   },
   {
     slug: 'piglione-trail',
@@ -147,25 +122,16 @@ export const gare = [
     luogo: 'San Rocco in Turrite (LU)',
     organizza: 'Piglione Trail',
     sito: 'https://www.piglionetrail.it/',
-    iscrizioni: 'https://www.endu.net/it/events/piglione-trail/',
     logo: 'piglione.webp',
-    presenze: null,
     sommario: 'Tre distanze nelle Apuane meridionali, tutte in vetta al Monte Piglione.',
     testo: [
       'Si corre nelle Apuane meridionali. Si parte e si arriva al campo sportivo di San Rocco in Turrite, nel comune di Pescaglia, e tutte e tre le distanze passano dalla vetta del Piglione.',
-      'L’Ultra sale prima sul Monte Prana e poi attraversa 14 paesi. La Long segue il percorso della prima edizione. Il 3 ottobre c’è anche il Piglione Vertical: 6,5 km e 930 metri di salita.',
+      'L’Ultra sale prima sul Monte Prana e poi attraversa 14 paesi. La Long segue il percorso della prima edizione.',
     ],
     distanze: [
-      { nome: 'Ultra', km: 56, su: 3200, partenza: '7:00', limite: '12 ore', quota: '35–55 €' },
-      { nome: 'Long', km: 36, su: 2000, partenza: '8:30', limite: '9 ore', quota: '25–40 €' },
-      { nome: 'Short', km: 19, su: 1100, partenza: '9:30', limite: '7 ore', quota: '15–25 €' },
+      { nome: 'Ultra', km: 56, su: 3200, squadra: null },
+      { nome: 'Long', km: 36, su: 2000, squadra: null },
+      { nome: 'Short', km: 19, su: 1100, squadra: null },
     ],
-    note: 'Orari, tempi limite e quote sono dell’edizione 2026. Quelli del 2027 non sono ancora pubblicati.',
-    requisiti: 'Maggiore età e certificato medico agonistico per l’atletica leggera.',
-    portare: ['Almeno un litro d’acqua', 'Telo di sopravvivenza e fischietto', 'Giacca antivento', 'Riserva alimentare', 'Tazza o borraccia per i ristori', 'Telefono carico', 'Scarpe da trail', 'Frontale, solo per la Ultra'],
-    profilo: 'piglione',
-    profiloDi: 'Ultra, edizione 2026',
-    tratta: 'con partenza e arrivo a San Rocco',
-    punti: [{ nome: 'Monte Prana', km: 10.6, quota: 1221 }, { nome: 'Monte Piglione', km: 19.6, destra: true }],
   },
 ]
