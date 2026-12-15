@@ -37,7 +37,7 @@ Poi apri http://localhost:5173
 src/
   data/site.js          dati dell'associazione, contatti, quota  ← da modificare
   data/info.js          tessere UISP, assicurazione e merchandising  ← da modificare
-  data/disciplines.js   testi, profilo, attività e foto delle 4 discipline
+  data/disciplines.js   testi, percorso o proposta e foto delle 4 discipline
   data/gare.js          gare a cui partecipiamo, con le presenze  ← da modificare
   data/eventi.js        uscite sociali del calendario  ← da modificare
   data/percorsi.js      tracce e profili usati dalle uscite
