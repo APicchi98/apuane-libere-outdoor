@@ -8,7 +8,6 @@ import Ideali from './pages/Ideali.jsx'
 import Associati from './pages/Associati.jsx'
 import Calendario from './pages/Calendario.jsx'
 import Evento from './pages/Evento.jsx'
-import Attivita from './pages/Attivita.jsx'
 import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -48,7 +47,6 @@ export default function App() {
           {eventi.map((e) => (
             <Route key={e.slug} path={`/calendario/${e.slug}`} element={<Evento key={e.slug} e={e} />} />
           ))}
-          <Route path="/attivita" element={<Attivita />} />
           <Route path="/merchandising" element={<Merchandising />} />
           <Route path="/contatti" element={<Contatti />} />
           <Route path="/ideali" element={<Ideali />} />

@@ -127,6 +127,20 @@ export default function Contatti() {
           <p className="postilla">Questa è una sintesi. Valgono sempre le condizioni di polizza pubblicate dalla UISP.</p>
         </div>
       </section>
+
+      <section className="blocco blocco--crediti" id="crediti">
+        <div className="container">
+          <h2>Fonti di mappe e profili</h2>
+          <p>
+            Panorama, carte e profili sono elaborati dal modello altimetrico{' '}
+            <Esterno href="https://tinitaly.pi.ingv.it/">TINITALY 1.1</Esterno> (INGV, CC BY 4.0) e da Copernicus GLO-30 (©
+            DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, forniti nell’ambito di Copernicus da Unione
+            Europea ed ESA). Vette e sentieri: ©{' '}
+            <Esterno href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Esterno>, licenza ODbL. Foto:
+            archivio soci.
+          </p>
+        </div>
+      </section>
     </>
   )
 }

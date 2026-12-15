@@ -39,10 +39,7 @@ export default function Home() {
 
       <section className="blocco">
         <div className="container">
-          <div className="titolo">
-            <h2>Attività</h2>
-            <Link to="/attivita">Tutte le attività</Link>
-          </div>
+          <h2>Attività</h2>
           <Tabella
             titolo="Le attività dell’associazione"
             className="tab--link tab--attivita"

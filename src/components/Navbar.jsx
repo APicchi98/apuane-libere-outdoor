@@ -8,7 +8,7 @@ function Tendina() {
   const [aperta, setAperta] = useState(false)
   const ref = useRef(null)
   const { pathname } = useLocation()
-  const qui = pathname === '/attivita' || disciplines.some((d) => pathname === `/${d.slug}`)
+  const qui = disciplines.some((d) => pathname === `/${d.slug}`)
 
   useEffect(() => setAperta(false), [pathname])
   useEffect(() => {
@@ -50,9 +50,6 @@ function Tendina() {
             </li>
           ))}
         </ol>
-        <NavLink to="/attivita" onClick={() => setAperta(false)}>
-          Tutte le attività
-        </NavLink>
       </div>
     </div>
   )

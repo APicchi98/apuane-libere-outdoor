@@ -42,7 +42,7 @@ src/
   data/percorsi.js      tracce e profili usati dagli appuntamenti
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
-  pages/                Home, Attivita, Discipline, Calendario, Evento, Merchandising, Contatti, Ideali, Associati, NotFound
+  pages/                Home, Discipline, Calendario, Evento, Merchandising, Contatti, Ideali, Associati, NotFound
   components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, carta, profili)
   styles.css            tutta la grafica (colori in cima al file)
 public/grafica/         stemma, panorama della catena, carta a curve di livello
@@ -62,7 +62,7 @@ Il sito li ordina per data e toglie da solo dagli elenchi quelli passati.
 - **Profili**: cresta Tambura-Sumbra (linea di massima quota calcolata), Via Vandelli e sentiero 179 (tracciati OpenStreetMap), sezione rettilinea costa-Altissimo.
 
 Fonti: TINITALY 1.1 (INGV, CC BY 4.0), con Copernicus GLO-30 nella zona del Pizzo d'Uccello e per i profili dei percorsi su sentiero, dove è risultato più vicino alle quote dei passi.
-Le cime principali sono state allineate alle quote riportate su OpenStreetMap. Le licenze richiedono di citare le fonti: il testo è nel piè di pagina, non va tolto.
+Le cime principali sono state allineate alle quote riportate su OpenStreetMap. Le licenze richiedono di citare le fonti: il testo è in fondo alla pagina Contatti e in breve nel piè di pagina, non va tolto.
 I profili sono illustrativi e non vanno usati come tracce.
 
 ## Nuove foto

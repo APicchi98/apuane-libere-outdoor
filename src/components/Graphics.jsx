@@ -5,12 +5,8 @@ import { carta, orizzonte, profili, vette } from '../data/rilievi.js'
 export function Logo() {
   return (
     <span className="logo">
-      <img src={url('/grafica/stemma.webp')} alt="" width="435" height="480" />
-      <span>
-        Apuane Libere
-        <br />
-        Outdoor
-      </span>
+      <img src={url('/grafica/stemma.webp')} alt="" width="586" height="640" />
+      <span>Apuane Libere Outdoor</span>
     </span>
   )
 }

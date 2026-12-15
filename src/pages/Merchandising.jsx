@@ -24,7 +24,7 @@ const disegni = {
     <>
       <path d={corpoMaglia} fill="#342414" />
       <path d="M112 52C124 80 236 80 248 52" fill="none" stroke="#66574a" strokeWidth="5" />
-      <path d={`${skyline(104, 152, 150, 40)}V206H104Z`} fill="#3abfc3" />
+      <path d={`${skyline(104, 152, 150, 40)}V206H104Z`} fill="#12c4c8" />
       <text x="180" y="232" textAnchor="middle" fill="#f7f8f5" fontSize="15" fontWeight="800">
         Apuane Libere Outdoor
       </text>
@@ -36,9 +36,9 @@ const disegni = {
         <path d={corpoCanotta} />
       </clipPath>
       <g clipPath="url(#canotta)">
-        <path d="M0 0H360V380H0Z" fill="#3abfc3" />
+        <path d="M0 0H360V380H0Z" fill="#12c4c8" />
         <path d={`${skyline(70, 220, 226, 46)}V380H70Z`} fill="#342414" />
-        <path d={skyline(70, 220, 218, 46)} fill="none" stroke="#ffde1f" strokeWidth="5" />
+        <path d={skyline(70, 220, 218, 46)} fill="none" stroke="#f6d60b" strokeWidth="5" />
       </g>
       <image href={url('/grafica/stemma.webp')} x="152" y="132" width="56" height="62" />
     </>
@@ -49,7 +49,7 @@ const disegni = {
         <path d="M86 60C130 46 230 46 274 60L290 330C240 350 120 350 70 330Z" />
       </clipPath>
       <g clipPath="url(#foulard)">
-        <path d="M0 0H360V380H0Z" fill="#ffde1f" />
+        <path d="M0 0H360V380H0Z" fill="#f6d60b" />
         <image href={url('/grafica/percorsi/forato.svg')} x="20" y="30" width="330" height="330" />
       </g>
       <ellipse cx="180" cy="60" rx="94" ry="13" fill="#342414" />

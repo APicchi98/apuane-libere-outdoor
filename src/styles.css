@@ -3,10 +3,10 @@
    Il rosso è quello dei segnavia e si usa solo per i percorsi sulle carte. */
 
 :root {
-  --turchese: #3abfc3;
+  --turchese: #12c4c8;
   --marrone: #342414;
   --marrone-2: #66574a;
-  --giallo: #ffde1f;
+  --giallo: #f6d60b;
   --marmo: #f7f8f5;
   --ghiaia: #e8ebe6;
   --filo: #cdd1c9;
@@ -173,6 +173,10 @@ main:focus {
   letter-spacing: -0.01em;
 }
 
+.logo > span {
+  white-space: nowrap;
+}
+
 .logo img {
   width: 62px;
   height: auto;
@@ -268,7 +272,7 @@ main:focus {
   font-size: 18px;
 }
 
-.nav .tendina__elenco > a {
+.nav .tendina__elenco li:last-child a {
   border: 0;
 }
 
@@ -300,7 +304,7 @@ main:focus {
 }
 
 .nav nav a.nav__soci:hover {
-  background: #f2cf00;
+  background: #e3c300;
 }
 
 .nav__menu {
@@ -1264,54 +1268,62 @@ figcaption {
   color: #e6e1d8;
 }
 
-.footer__griglia {
-  display: grid;
-  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding-block: 28px 44px;
+.footer__riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  padding-block: 24px 32px;
 }
 
-.footer__griglia img {
-  width: 130px;
+.footer__riga img {
+  width: 84px;
   height: auto;
-  margin-bottom: 18px;
 }
 
-.footer h2 {
-  margin-bottom: 12px;
-  font-size: 18px;
-  letter-spacing: 0;
+.footer__riga p {
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-.footer__griglia a {
-  display: block;
-  padding-block: 5px;
-  color: inherit;
+.footer__riga strong {
+  color: #fff;
+  font-size: 20px;
+}
+
+.footer__riga nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-left: auto;
+}
+
+.footer__riga a {
+  padding-block: 8px;
+  color: #fff;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.footer__griglia a:hover {
+.footer__riga a:hover {
   text-decoration: underline;
 }
 
 .footer__fonti {
-  padding-block: 20px 32px;
+  padding-bottom: 26px;
   color: #b9ae9f;
   font-size: 14px;
-  line-height: 1.5;
-}
-
-.footer__fonti a {
-  color: inherit;
 }
 
 @media (max-width: 800px) {
-  .footer__griglia {
-    grid-template-columns: 1fr 1fr;
+  .footer__riga p {
+    flex: 1;
   }
 
-  .footer__griglia > :first-child {
-    grid-column: 1 / -1;
+  .footer__riga nav {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
   }
 }
 
@@ -1864,6 +1876,20 @@ figcaption {
 .blocco h3 {
   margin: 34px 0 10px;
   font-size: 22px;
+}
+
+.blocco--crediti {
+  padding-top: 0;
+}
+
+.blocco--crediti h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.blocco--crediti p {
+  max-width: 90ch;
+  font-size: 16px;
 }
 
 .blocco__due {
