@@ -31,4 +31,8 @@ export const prodotti = [
   { id: 'canotta', nome: 'Canotta da gara', testo: 'Leggera, per skyrunning e trail, con i colori dello stemma.', taglie: 'Uomo e donna', prezzo: null },
   { id: 'foulard', nome: 'Scaldacollo', testo: 'Le curve di livello attorno al Monte Forato.', taglie: 'Taglia unica', prezzo: null },
   { id: 'adesivo', nome: 'Adesivo', testo: 'Lo stemma dell’associazione, per casco, borraccia o auto.', taglie: 'Formato unico', prezzo: null },
+  { id: 'magnesite', nome: 'Portamagnesite', testo: 'Sacchetto da arrampicata con la skyline della catena e cintura.', taglie: 'Taglia unica', prezzo: null },
+  { id: 'moschettone', nome: 'Moschettone personalizzato', testo: 'Portachiavi con il nome dell’associazione. Non è adatto per arrampicare.', taglie: 'Formato unico', prezzo: null },
+  { id: 'borraccia', nome: 'Borraccia', testo: 'Con la skyline delle Apuane, per uscite e trekking.', taglie: 'Formato unico', prezzo: null },
+  { id: 'cappellino', nome: 'Cappellino', testo: 'Leggero, con visiera e stemma, per correre e camminare.', taglie: 'Taglia unica', prezzo: null },
 ]

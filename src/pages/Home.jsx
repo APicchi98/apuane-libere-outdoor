@@ -5,18 +5,8 @@ import { Catena } from '../components/Graphics.jsx'
 import { Avviso, km, lunghezze, metri, nomeDisciplina, presenze } from '../components/Calendario.jsx'
 import { anno, giorno, mese, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
-import { disciplines } from '../data/disciplines.js'
 import { adesioni, quota } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
-
-const sezioni = [
-  { a: '/associati', nome: 'Diventa socio', testo: 'Come iscriversi e modulo di adesione' },
-  { a: '/contatti', nome: 'Contatti', testo: 'Recapiti e dati dell’associazione' },
-  { a: '/contatti#tessere', nome: 'Tessere', testo: 'Agonistica, non agonistica e tipi di tessera UISP' },
-  { a: '/contatti#assicurazione', nome: 'Assicurazione', testo: 'Cosa copre la tessera e da quando' },
-  { a: '/merchandising', nome: 'Merchandising', testo: 'Maglie, scaldacollo e adesivi' },
-  { a: '/ideali', nome: 'Ideali', testo: 'Perché lo sport e la tutela delle Apuane stanno insieme' },
-]
 
 export default function Home() {
   usePageTitle('', 'Apuane Libere Outdoor ASD: skyrunning, trail running, arrampicata e trekking sulle Alpi Apuane. Affiliata UISP.')
@@ -27,35 +17,33 @@ export default function Home() {
       <section className="testa testa--home">
         <div className="container testa__testo">
           <h1>Sport di montagna sulle Alpi Apuane</h1>
-          <div>
-            <p>Associazione sportiva dilettantistica affiliata UISP. Corriamo, arrampichiamo e camminiamo sulle Apuane.</p>
-            <Link to="/associati" className="btn">
-              Diventa socio
-            </Link>
-          </div>
+          <p>
+            Associazione sportiva dilettantistica affiliata UISP.
+            <br />
+            Corriamo, arrampichiamo e camminiamo sulle Apuane.
+          </p>
         </div>
         <Catena />
       </section>
 
       <section className="blocco">
-        <div className="container">
-          <h2>Attività</h2>
-          <Tabella
-            titolo="Le attività dell’associazione"
-            className="tab--link tab--attivita"
-            colonne={['Attività', 'Di cosa si tratta', 'Un percorso tipo']}
-            righe={disciplines.map((d, i) => ({
-              id: d.slug,
-              celle: [
-                <Link key="l" to={`/${d.slug}`}>
-                  <span className="tab__numero">{i + 1}</span>
-                  {d.name}
-                </Link>,
-                d.short,
-                d.profilo.titolo,
-              ],
-            }))}
-          />
+        <div className="container presenta">
+          <h2>L’associazione</h2>
+          <div>
+            <p>
+              Siamo nati a dicembre 2026 per portare più gente possibile in montagna, con gare, uscite sociali e giornate in
+              falesia. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
+              difenderle.
+            </p>
+            <p className="presenta__link">
+              <Link to="/ideali" className="btn">
+                I nostri ideali
+              </Link>
+              <Link to="/contatti" className="btn">
+                Informazioni
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -104,36 +92,17 @@ export default function Home() {
       </figure>
 
       <section className="blocco">
-        <div className="container blocco__due">
-          <div>
-            <h2>Associarsi</h2>
-            <Tabella
-              titolo="Modalità di adesione"
-              className="tab--stretta"
-              colonne={['Adesione', 'Per chi', 'Quota']}
-              righe={adesioni.map((a) => ({ id: a.id, celle: [a.nome, a.breve, `${quota.importo} €`] }))}
-            />
-            <p className="postilla">
-              <Link to="/contatti#tessere">Tutte le tessere</Link>
-            </p>
-          </div>
-          <div>
-            <h2>Vai a</h2>
-            <Tabella
-              titolo="Le altre sezioni del sito"
-              className="tab--link tab--stretta"
-              colonne={['Sezione', 'Cosa trovi']}
-              righe={sezioni.map((s) => ({
-                id: s.a,
-                celle: [
-                  <Link key="l" to={s.a}>
-                    {s.nome}
-                  </Link>,
-                  s.testo,
-                ],
-              }))}
-            />
-          </div>
+        <div className="container">
+          <h2>Associarsi</h2>
+          <Tabella
+            titolo="Modalità di adesione"
+            className="tab--stretta"
+            colonne={['Adesione', 'Per chi', 'Quota']}
+            righe={adesioni.map((a) => ({ id: a.id, celle: [a.nome, a.breve, `${quota.importo} €`] }))}
+          />
+          <p className="postilla">
+            <Link to="/contatti#tessere">Tutte le tessere</Link>
+          </p>
         </div>
       </section>
     </>

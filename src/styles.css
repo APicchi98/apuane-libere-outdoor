@@ -1823,6 +1823,40 @@ figcaption {
   margin-bottom: 18px;
 }
 
+.testa--home .testa__testo {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.testa--home .testa__testo p {
+  font-size: clamp(17px, 1.25vw, 19px);
+}
+
+.presenta {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 18px clamp(32px, 6vw, 110px);
+}
+
+.presenta p {
+  max-width: 60ch;
+  font-size: clamp(18px, 1.4vw, 21px);
+}
+
+.presenta .presenta__link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: inherit;
+}
+
+@media (max-width: 800px) {
+  .presenta {
+    grid-template-columns: 1fr;
+  }
+}
+
 .postilla {
   margin-top: 18px;
   max-width: 64ch;
@@ -1892,20 +1926,6 @@ figcaption {
 .tab--link tr:hover a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
-}
-
-.tab--attivita tbody th {
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.tab__numero {
-  display: inline-block;
-  width: 1.5em;
-  color: var(--marrone-2);
-  font-weight: 400;
 }
 
 .data {
