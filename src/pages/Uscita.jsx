@@ -24,7 +24,7 @@ export default function Uscita({ e }) {
   const d = disciplines.find((x) => x.slug === e.disciplina)
   usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
 
-  // Finché gli uscite sono inventate, queste pagine restano fuori dai motori di ricerca.
+  // Finché le uscite sono inventate, queste pagine restano fuori dai motori di ricerca.
   useEffect(() => {
     if (!esempio) return
     const meta = document.createElement('meta')

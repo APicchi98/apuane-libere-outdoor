@@ -11,6 +11,8 @@ import Gara from './pages/Gara.jsx'
 import Uscita from './pages/Uscita.jsx'
 import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
+import { Privacy, Cookie, NoteLegali } from './pages/Legale.jsx'
+import Statistiche from './components/Statistiche.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { disciplines } from './data/disciplines.js'
 import { eventi } from './data/eventi.js'
@@ -21,7 +23,8 @@ function ScrollToTop() {
     if (hash) {
       const el = document.getElementById(hash.slice(1))
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        const piano = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: piano ? 'auto' : 'smooth' })
         return
       }
     }
@@ -52,10 +55,14 @@ export default function App() {
           <Route path="/contatti" element={<Contatti />} />
           <Route path="/ideali" element={<Ideali />} />
           <Route path="/associati" element={<Associati />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/cookie" element={<Cookie />} />
+          <Route path="/note-legali" element={<NoteLegali />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
+      <Statistiche />
     </>
   )
 }

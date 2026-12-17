@@ -16,8 +16,15 @@ export const site = {
   facebook: '',
   youtube: '',
   strava: '',
-  codiceFiscale: '', // es. 'C.F. 9xxxxxxxxxx'
+  codiceFiscale: '91068080463',
   sede: '', // es. 'Via ..., 54100 Massa (MS)'
+
+  // Statistiche anonime con Umami (gratuito, senza cookie). Finché websiteId è vuoto lo script NON viene caricato.
+  // Cloud: scriptUrl 'https://cloud.umami.is/script.js' e websiteId = ID del sito che trovi su umami.is.
+  umami: { scriptUrl: 'https://cloud.umami.is/script.js', websiteId: '' },
+
+  // Ultimo aggiornamento delle pagine legali.
+  aggiornamentoLegale: '17 dicembre 2026',
 
   partner: { name: 'Apuane Libere', url: 'https://apuanelibere.org/' },
 }

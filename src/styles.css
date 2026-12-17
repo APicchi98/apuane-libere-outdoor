@@ -2144,3 +2144,77 @@ figcaption {
     transition: none !important;
   }
 }
+
+/* Pagine legali, avviso statistiche */
+.legale {
+  max-width: 78ch;
+}
+
+.legale > * + * {
+  margin-top: 14px;
+}
+
+.legale h2 {
+  margin-top: 34px;
+}
+
+.legale h3 {
+  margin-top: 22px;
+}
+
+.legale ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.legale li + li {
+  margin-top: 8px;
+}
+
+.btn--piccolo {
+  padding: 8px 16px;
+  font-size: 15px;
+}
+
+.footer__legale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding-bottom: 6px;
+}
+
+.footer__legale a {
+  padding-block: 6px;
+  color: #e6e1d8;
+  font-size: 14px;
+}
+
+.avviso-stat {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px 20px;
+  color: #fff;
+  background: var(--marrone);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%);
+}
+
+.avviso-stat p {
+  flex: 1 1 320px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.avviso-stat a {
+  color: #fff;
+  text-decoration: underline;
+}

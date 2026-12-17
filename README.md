@@ -9,7 +9,9 @@ Apri `src/data/site.js` e compila:
 - `whatsapp`, `instagram`, `facebook`, `youtube`, `strava`, `codiceFiscale`, `sede` (i campi vuoti restano nascosti)
 - `quota` e `adesioni`: ora 35 euro, con adesione agonistica o non agonistica
 
-Serve anche un'informativa privacy: il modulo chiede il consenso, ma la pagina non esiste ancora.
+Pagine legali già presenti: `/privacy`, `/cookie`, `/note-legali` (testi in `src/pages/Legale.jsx`). Compila `email` e `sede` in `site.js`: compaiono da soli.
+**Statistiche Umami**: crea il sito su umami.is, copia il Website ID in `umami.websiteId` di `site.js`. Finché è vuoto lo script non viene caricato e l'avviso non appare. Se usi un altro server Umami cambia anche `scriptUrl` (la politica di sicurezza si aggiorna da sola al build; su Vercel aggiorna anche `vercel.json`).
+Non mettere mai password, token o chiavi nel codice o nel repository: il sito è pubblico e tutto ciò che c'è nei file è leggibile da chiunque.
 In `index.html` conviene scrivere l'indirizzo completo in `og:image` quando il dominio è definito.
 
 ## Pubblicazione automatica

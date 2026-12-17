@@ -77,8 +77,17 @@ export default function Gara({ e }) {
         <div className="container invito__riga">
           <div>
             <h2>Vuoi correre con noi?</h2>
-            <p>Scrivici alla nostra mail oppure sul gruppo WhatsApp.</p>
+            <p>
+              {site.email || site.gruppoWhatsapp
+                ? 'Scrivici alla nostra mail oppure sul gruppo WhatsApp.'
+                : 'Iscriviti all’associazione: ti diremo come partecipare insieme alla squadra.'}
+            </p>
           </div>
+          {!site.email && !site.gruppoWhatsapp && (
+            <Link to="/associati" className="btn">
+              Diventa socio
+            </Link>
+          )}
           {(site.email || site.gruppoWhatsapp) && (
             <div className="invito__contatti">
               {site.email && (

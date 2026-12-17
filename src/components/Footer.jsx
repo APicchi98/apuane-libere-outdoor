@@ -33,8 +33,14 @@ export default function Footer() {
             </a>
           </nav>
         </div>
+        <nav className="container footer__legale" aria-label="Informazioni legali">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/cookie">Cookie</Link>
+          <Link to="/note-legali">Note legali</Link>
+        </nav>
         <p className="container footer__fonti">
-          © {new Date().getFullYear()} {site.legalName}. Mappe e profili: INGV, Copernicus, © OpenStreetMap contributors.
+          © {new Date().getFullYear()} {site.legalName}
+          {site.codiceFiscale && <>, C.F. {site.codiceFiscale}</>}. Mappe e profili: INGV, Copernicus, © OpenStreetMap contributors.
         </p>
       </div>
     </footer>
