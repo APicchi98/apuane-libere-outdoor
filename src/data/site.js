@@ -21,7 +21,7 @@ export const site = {
 
   // Statistiche anonime con Umami (gratuito, senza cookie). Finché websiteId è vuoto lo script NON viene caricato.
   // Cloud: scriptUrl 'https://cloud.umami.is/script.js' e websiteId = ID del sito che trovi su umami.is.
-  umami: { scriptUrl: 'https://cloud.umami.is/script.js', websiteId: '' },
+  umami: { scriptUrl: 'https://cloud.umami.is/script.js', websiteId: '57ed73fa-3d3c-4f8c-b505-65ee370dd703' },
 
   // Ultimo aggiornamento delle pagine legali.
   aggiornamentoLegale: '17 dicembre 2026',
