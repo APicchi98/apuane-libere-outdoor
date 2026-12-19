@@ -1,12 +1,12 @@
 /* Apuane Libere Outdoor
-   I colori vengono dallo stemma: turchese, marrone, giallo, bianco.
+   I colori sono quelli della guida logo (dicembre 2026): turchese, marrone, giallo, bianco.
    Il rosso è quello dei segnavia e si usa solo per i percorsi sulle carte. */
 
 :root {
-  --turchese: #12c4c8;
-  --marrone: #342414;
+  --turchese: #11c5c6;
+  --marrone: #37290c;
   --marrone-2: #66574a;
-  --giallo: #f6d60b;
+  --giallo: #f7d608;
   --marmo: #f7f8f5;
   --ghiaia: #e8ebe6;
   --filo: #cdd1c9;
@@ -146,7 +146,7 @@ main:focus {
 }
 
 .btn:hover {
-  background: #553c22;
+  background: #584215;
 }
 
 .btn:disabled {
@@ -261,7 +261,7 @@ main:focus {
   padding: 8px 22px 12px;
   background: var(--marmo);
   border-top: 3px solid var(--turchese);
-  box-shadow: 0 14px 30px rgb(52 36 20 / 0.18);
+  box-shadow: 0 14px 30px rgb(55 41 12 / 0.18);
 }
 
 .tendina--aperta .tendina__elenco {
@@ -303,7 +303,7 @@ main:focus {
 }
 
 .nav nav a.nav__soci:hover {
-  background: #e3c300;
+  background: #e4c300;
 }
 
 .nav__menu {
@@ -995,7 +995,7 @@ figcaption {
   max-height: none;
   padding: 0;
   border: 0;
-  background: #17100a;
+  background: #191305;
   color: #f3f1ec;
 }
 
@@ -1005,7 +1005,7 @@ figcaption {
 }
 
 .visore::backdrop {
-  background: #17100a;
+  background: #191305;
 }
 
 .visore .img {
