@@ -40,7 +40,8 @@ export default function Footer() {
         </nav>
         <p className="container footer__fonti">
           © {new Date().getFullYear()} {site.legalName}
-          {site.codiceFiscale && <>, C.F. {site.codiceFiscale}</>}. Mappe e profili: INGV, Copernicus, © OpenStreetMap contributors.
+          {site.codiceFiscale && <>, C.F. {site.codiceFiscale}</>}. Foto: {site.fotografo ? `© ${site.fotografo}` : 'archivio dei soci'}. Mappe e
+          profili: INGV, Copernicus, © OpenStreetMap contributors. <Link to="/contatti#crediti">Crediti</Link>
         </p>
       </div>
     </footer>

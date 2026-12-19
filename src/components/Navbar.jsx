@@ -78,7 +78,7 @@ export default function Navbar() {
         <nav id="menu" aria-label="Principale">
           <Tendina />
           <NavLink to="/calendario">Calendario</NavLink>
-          <NavLink to="/merchandising">Merchandising</NavLink>
+          {/* <NavLink to="/merchandising">Merchandising</NavLink>  nascosto per ora */}
           <NavLink to="/contatti">Contatti</NavLink>
           <NavLink to="/ideali">Ideali</NavLink>
           <NavLink to="/associati" className="nav__soci">

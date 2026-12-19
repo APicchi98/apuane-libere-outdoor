@@ -17,6 +17,8 @@ export const site = {
   youtube: '',
   strava: '',
   codiceFiscale: '91068080463',
+  // Autore delle foto del sito, mostrato nel piè di pagina e nei crediti. Vuoto = "archivio dei soci".
+  fotografo: 'Andrea Picchi',
   sede: '', // es. 'Via ..., 54100 Massa (MS)'
 
   // Statistiche anonime con Umami (gratuito, senza cookie). Finché websiteId è vuoto lo script NON viene caricato.

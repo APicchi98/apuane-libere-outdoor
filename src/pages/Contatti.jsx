@@ -130,14 +130,17 @@ export default function Contatti() {
 
       <section className="blocco blocco--crediti" id="crediti">
         <div className="container">
-          <h2>Fonti di mappe e profili</h2>
+          <h2>Crediti</h2>
+          <p>
+            Foto: {site.fotografo ? `© ${site.fotografo}, tutti i diritti riservati` : 'archivio dei soci di Apuane Libere Outdoor'}.
+            Non si possono riprodurre senza autorizzazione.
+          </p>
           <p>
             Panorama, carte e profili sono elaborati dal modello altimetrico{' '}
             <Esterno href="https://tinitaly.pi.ingv.it/">TINITALY 1.1</Esterno> (INGV, CC BY 4.0) e da Copernicus GLO-30 (©
             DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, forniti nell’ambito di Copernicus da Unione
             Europea ed ESA). Vette e sentieri: ©{' '}
-            <Esterno href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Esterno>, licenza ODbL. Foto:
-            archivio soci.
+            <Esterno href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Esterno>, licenza ODbL.
           </p>
         </div>
       </section>

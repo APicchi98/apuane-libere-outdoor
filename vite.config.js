@@ -48,7 +48,7 @@ function pagineStatiche() {
       const slug = (file) => [...readFileSync(file, 'utf8').matchAll(/^\s+slug: '([^']+)'/gm)].map((m) => m[1])
       const pagine = [
         'calendario',
-        'merchandising',
+        // 'merchandising', nascosto per ora
         'contatti',
         'ideali',
         'associati',

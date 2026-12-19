@@ -2388,3 +2388,7 @@ figcaption {
   flex-direction: column;
   gap: 2px;
 }
+
+.footer__fonti a {
+  color: inherit;
+}

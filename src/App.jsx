@@ -9,7 +9,9 @@ import Associati from './pages/Associati.jsx'
 import Calendario from './pages/Calendario.jsx'
 import Gara from './pages/Gara.jsx'
 import Uscita from './pages/Uscita.jsx'
-import Merchandising from './pages/Merchandising.jsx'
+// Merchandising: pagina pronta ma nascosta. Per mostrarla, rimetti l'import, la Route qui sotto,
+// la voce nel menu (components/Navbar.jsx) e 'merchandising' in vite.config.js.
+// import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
 import { Privacy, Cookie, NoteLegali } from './pages/Legale.jsx'
 import Statistiche from './components/Statistiche.jsx'
@@ -52,7 +54,7 @@ export default function App() {
           {eventi.map((e) => (
             <Route key={e.slug} path={`/calendario/${e.slug}`} element={e.tipo === 'gara' ? <Gara key={e.slug} e={e} /> : <Uscita key={e.slug} e={e} />} />
           ))}
-          <Route path="/merchandising" element={<Merchandising />} />
+          {/* <Route path="/merchandising" element={<Merchandising />} /> */}
           <Route path="/contatti" element={<Contatti />} />
           <Route path="/ideali" element={<Ideali />} />
           <Route path="/associati" element={<Associati />} />
