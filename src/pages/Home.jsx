@@ -17,14 +17,23 @@ export default function Home() {
     <>
       <section className="testa testa--home">
         <div className="container testa__testo">
-          <p className="testa__famiglia">Apuane Libere Outdoor · ASD affiliata UISP</p>
           <h1>
             Corsa, trekking e alpinismo
-            <br /> sulle Alpi Apuane.
+            <br /> sulle <mark className="evidenzia">Alpi Apuane</mark>.
           </h1>
+        </div>
+        <Catena />
+      </section>
+
+      <section className="apertura">
+        <div className="container apertura__testo">
           <p>
-            Un gruppo che va in montagna tutto l’anno: sentieri, creste, vie lunghe, anche d’inverno.
-            <br /> Con la tessera UISP corriamo le gare.
+            Siamo un gruppo di appassionati di sport e di montagna. Dalle corse su asfalto alle pareti nord e, quando
+            capita, una passeggiata fino al rifugio.
+          </p>
+          <p>
+            La nostra casa sono le Alpi Apuane: dal mare alle prime vette c’è una decina di chilometri. Montagne vicine e
+            ancora poco conosciute. Organizziamo uscite per ogni passo, per scoprirle insieme.
           </p>
           <p className="testa__azioni">
             <a href="#appuntamenti" className="btn">
@@ -36,7 +45,6 @@ export default function Home() {
             <span className="firma">Da quota zero.</span>
           </p>
         </div>
-        <Catena />
       </section>
 
       <section className="blocco">

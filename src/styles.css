@@ -1761,10 +1761,32 @@ figcaption {
     white-space: nowrap;
   }
 
-  .testa--home .testa__testo p {
-    font-size: min(1.8vw, 19px);
-    white-space: nowrap;
-  }
+}
+
+.evidenzia {
+  padding: 0 0.12em;
+  background: var(--giallo);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Presentazione sotto il panorama della home */
+.apertura {
+  padding-top: clamp(28px, 3.4vw, 52px);
+}
+
+.apertura__testo p {
+  max-width: 62ch;
+  margin: 0 0 14px;
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+.apertura__testo .testa__azioni {
+  margin-top: 26px;
+  max-width: none;
 }
 
 .presenta {
