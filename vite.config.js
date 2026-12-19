@@ -17,7 +17,7 @@ const umami = (() => {
   }
 })()
 // Umami Cloud invia i dati a un indirizzo diverso da quello dello script.
-const umamiInvio = umami === 'https://cloud.umami.is' ? ' https://api-gateway.umami.dev' : ''
+const umamiInvio = umami === 'https://cloud.umami.is' ? ' https://gateway.umami.is https://api-gateway.umami.dev' : ''
 const csp = [
   "default-src 'self'",
   `script-src 'self' ${umami}`.trim(),
