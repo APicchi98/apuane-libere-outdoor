@@ -187,6 +187,23 @@ export default function Associati() {
         </div>
       </section>
 
+      <section className="sezione" id="sostienici">
+        <div className="container due">
+          <h2>Sostienici</h2>
+          <div className="testo">
+            <p>
+              Non vuoi iscriverti ma vuoi darci una mano? Puoi fare una donazione libera all’associazione. Anche 10 € ci
+              aiutano a pagare tessere, materiale e uscite.
+            </p>
+            <p>
+              Bonifico intestato a <strong>{site.legalName}</strong>, causale “Donazione liberale”.
+              <br />
+              IBAN: {site.iban ? <strong>{site.iban}</strong> : <>da aggiungere. Nel frattempo scrivici a <a href={`mailto:${site.email}`}>{site.email}</a>.</>}
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="sezione">
         <div className="container due">
           <h2>Domande frequenti</h2>
