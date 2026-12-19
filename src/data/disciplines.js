@@ -31,31 +31,31 @@ export const sezioni = [
     discipline: ['strada', 'trail-running', 'skyrunning'],
     vecchi: ['trail-running', 'skyrunning'],
     cover: 'sky-sella-cresta',
-    photo: { name: 'trail-sella-traverso', caption: 'Il traverso sotto il Passo Sella' },
+    photo: { name: 'trek-sella-panorama', caption: 'Le Apuane dal Monte Sella' },
     proposta: {
       titolo: 'Corriamo dall’asfalto alle creste vertiginose delle Apuane.',
     },
     intro: [
-      'Sulle Apuane il dislivello arriva subito: dalla costa alle prime vette ci sono circa dieci chilometri in linea d’aria. Si parte dal mare e si arriva in cresta.',
-      'Organizziamo uscite per ritmi diversi, così chi comincia non resta indietro e chi è allenato può spingere. Studiamo i percorsi prima di partire e torniamo indietro quando le condizioni non sono buone.',
+      'Le Apuane offrono molte opportunità: da sentieri dolci e corribili a salite ripide e tratti vertiginosi.',
+      'Organizziamo uscite per ritmi e necessità diverse, così chi comincia non resta indietro e chi è allenato può spingere. Studiamo i percorsi prima di partire in modo da fornire il massimo supporto prima, durante e dopo la corsa.',
     ],
     attivita: [
       {
         nome: 'Strada',
-        testo: 'Gare e allenamenti su asfalto, tra la costa e i paesi ai piedi delle Apuane. Tengono il ritmo anche quando in quota c’è neve.',
+        testo: 'Gare e allenamenti su asfalto: iscriviti e unisciti al nostro gruppo WhatsApp per maggiori dettagli.',
       },
       {
         nome: 'Trail running',
-        testo: 'Castagneti, mulattiere, vie di lizza, crinali erbosi. Il modo più semplice per cominciare a correre fuori dall’asfalto.',
+        testo: 'Castagneti, mulattiere, crinali erbosi. Il modo più semplice per cominciare a correre fuori dall’asfalto.',
       },
       {
         nome: 'Skyrunning',
-        testo: 'Salite ripide, creste strette e tratti in cui servono anche le mani. Per chi corre già in montagna.',
+        testo: 'Salite ripide, creste strette e tratti in cui servono anche le mani. Per chi corre già in montagna ed è abituato all’esposizione.',
       },
     ],
     gare: {
       titolo: 'Le gare',
-      testo: 'Siamo affiliati UISP. Con la tessera agonistica e il certificato medico puoi correre le gare con i colori dell’associazione: su strada, trail e skyrunning. Le gare a cui partecipiamo sono in calendario.',
+      testo: 'Siamo affiliati UISP. Con la tessera agonistica e il certificato medico puoi correre le gare con i colori dell’associazione. Le gare a cui partecipiamo sono in calendario. Vieni a trovarci.',
     },
     gallery: ['sky-tambura-neve', 'trail-arnetola-sentiero', 'sky-carchio-cresta', 'trail-sella-prati', 'sky-pania-cresta', 'trail-carchio-luce', 'sky-sagro-alba'],
   },
@@ -69,17 +69,9 @@ export const sezioni = [
     discipline: ['trekking'],
     vecchi: ['trekking'],
     cover: 'trek-bivacco-aronte',
-    photo: { name: 'trek-sella-panorama', caption: 'Le Apuane dal Passo Sella' },
-    profilo: {
-      rilievo: 'trekking',
-      titolo: 'Il sentiero 179, da Foce di Giovo alla Focolaccia',
-      testo: 'Circa 4,7 km in quota sopra Orto di Donna e Val Serenaia, fino al passo dove si trova il Bivacco Aronte, a 1.642 metri.',
-      min: 1300, max: 1900, passo: 200,
-      punti: [
-        { nome: 'Foce di Giovo', km: 0, quota: 1500 },
-        { nome: 'Foce di Cardeto', km: 3.25, quota: 1642 },
-        { nome: 'Passo della Focolaccia', km: 4.725, quota: 1642 },
-      ],
+    photo: { name: 'trail-sella-traverso', caption: 'Il traverso sotto il Passo Sella' },
+    proposta: {
+      titolo: 'Camminiamo dai castagneti ai bivacchi in quota delle Apuane.',
     },
     intro: [
       'Camminare è il modo migliore per conoscere queste montagne: i boschi bassi, gli alpeggi, poi la roccia. Dai sentieri facili del versante sud alle traversate con notte in rifugio.',
@@ -113,8 +105,7 @@ export const sezioni = [
     cover: 'climb-altissimo-vette',
     photo: { name: 'climb-tizzano', caption: 'Pareti e guglie delle Apuane meridionali' },
     proposta: {
-      titolo: 'Giornata in falesia sotto il Procinto',
-      testo: 'Il Procinto è una torre isolata sopra Stazzema, con pareti quasi verticali su ogni lato. È un bel posto per arrampicare in giornata.',
+      titolo: 'Saliamo dalla falesia alle pareti e ai canali innevati delle Apuane.',
     },
     intro: [
       'Placche, spigoli e guglie su calcare e marmo, spesso a pochi chilometri dal mare. D’inverno le stesse montagne cambiano: canali e creste con neve e ghiaccio, con il mare sullo sfondo.',
