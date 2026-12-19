@@ -57,7 +57,7 @@ export function CartaPercorso({ nome, cima }) {
   )
 }
 
-function ProfiloPiccolo({ nome, max = 1950 }) {
+export function ProfiloPiccolo({ nome, max = 1950 }) {
   const { pts, km: lunghezza } = percorsi[nome]
   const d = pts.map(([k, q], i) => `${i ? 'L' : 'M'}${((k / lunghezza) * 300).toFixed(1)} ${(80 - (q / max) * 78).toFixed(1)}`).join('')
   return (

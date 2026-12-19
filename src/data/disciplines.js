@@ -39,7 +39,7 @@ export const sezioni = [
     attivita: [
       {
         nome: 'Strada',
-        testo: 'Gare e allenamenti su asfalto: iscriviti e unisciti al nostro gruppo WhatsApp per maggiori dettagli.',
+        testo: 'Gare e allenamenti su asfalto. Il fondo che serve anche in salita.',
       },
       {
         nome: 'Trail running',

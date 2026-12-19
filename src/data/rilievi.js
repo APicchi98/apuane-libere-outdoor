@@ -6,14 +6,14 @@
 export const vette = [
   {"nome":"Pizzo d’Uccello","quota":1781,"x":504.6,"y":75.9,"fila":0,"lato":"l"},
   {"nome":"Sagro","quota":1753,"x":587.2,"y":92.9,"fila":1,"lato":"l"},
-  {"nome":"Pisanino","quota":1947,"x":657.2,"y":42.6,"fila":2,"lato":"l"},
+  {"nome":"Pisanino","quota":1946,"x":657.2,"y":42.6,"fila":2,"lato":"l"},
   {"nome":"Cavallo","quota":1888,"x":781.3,"y":56.2,"fila":1,"lato":"r"},
   {"nome":"Tambura","quota":1890,"x":920.0,"y":53.6,"fila":0,"lato":"r"},
   {"nome":"Sella","quota":1736,"x":1082.6,"y":81.2,"fila":1,"lato":"r"},
   {"nome":"Sumbra","quota":1765,"x":1291.5,"y":70.6,"fila":0,"lato":"l"},
   {"nome":"Altissimo","quota":1589,"x":1321.6,"y":116.0,"fila":0,"lato":"r"},
   {"nome":"Corchia","quota":1678,"x":1665.9,"y":90.7,"fila":0,"lato":"l"},
-  {"nome":"Pania della Croce","quota":1859,"x":1789.3,"y":54.3,"fila":1,"lato":"r"},
+  {"nome":"Pania della Croce","quota":1858,"x":1789.3,"y":54.3,"fila":1,"lato":"r"},
   {"nome":"Forato","quota":1230,"x":1975.3,"y":157.2,"fila":0,"lato":"r"},
   {"nome":"Matanna","quota":1318,"x":2200.2,"y":151.0,"fila":0,"lato":"r"},
 ]

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Logo } from './Graphics.jsx'
 import { sezioni } from '../data/disciplines.js'
+import { quota } from '../data/site.js'
+import Img from './Img.jsx'
 
 // Voce "Attività" con le tre sezioni.
 function Tendina() {
@@ -72,16 +74,35 @@ export default function Navbar() {
           <Logo />
         </Link>
         <button className="nav__menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
-          {open ? 'Chiudi' : 'Menu'}
+          <span className="nav__burger" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="visually-hidden">{open ? 'Chiudi il menu' : 'Apri il menu'}</span>
         </button>
         <nav id="menu" aria-label="Principale">
           <Tendina />
+          {/* Su telefono le tre famiglie si vedono subito, con la foto. */}
+          <ul className="nav__famiglie">
+            {sezioni.map((d) => (
+              <li key={d.slug}>
+                <NavLink to={`/${d.slug}`}>
+                  <Img name={d.cover} alt="" sizes="64px" />
+                  <span>
+                    <strong>{d.name}.</strong>
+                    <small>{d.elenco.join(', ')}</small>
+                  </span>
+                </NavLink>
+              </li>
+            ))}
+          </ul>
           <NavLink to="/calendario">Calendario</NavLink>
           {/* <NavLink to="/merchandising">Merchandising</NavLink>  nascosto per ora */}
           <NavLink to="/contatti">Contatti</NavLink>
-          <NavLink to="/ideali">Ideali</NavLink>
+          <NavLink to="/ideali">Chi siamo</NavLink>
           <NavLink to="/associati" className="nav__soci">
-            Diventa socio
+            Diventa socio · {quota.importo}&nbsp;€
           </NavLink>
         </nav>
       </div>

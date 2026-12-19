@@ -44,12 +44,10 @@ export default function Statistiche() {
   return (
     <aside className="avviso-stat" role="region" aria-label="Informativa sulle statistiche">
       <p>
-        Questo sito conta le visite con <strong>Umami</strong>, in forma anonima: <strong>nessun cookie</strong>, nessun
-        profilo, nessuna pubblicità. Dettagli nella <Link to="/privacy">informativa privacy</Link>, dove puoi anche
-        disattivare il conteggio.
+        Contiamo le visite in forma anonima, <strong>senza cookie</strong>. <Link to="/privacy">Privacy</Link>
       </p>
-      <button type="button" className="btn" onClick={chiudi}>
-        Ho capito
+      <button type="button" onClick={chiudi}>
+        Ok
       </button>
     </aside>
   )

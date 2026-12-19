@@ -2,6 +2,9 @@ import { url } from '../url.js'
 import { useEffect, useRef } from 'react'
 import { orizzonte, profili, vette } from '../data/rilievi.js'
 
+// Quota nel formato dell'identità verbale: punto delle migliaia e spazio prima di "m".
+export const quotaM = (n) => `${n.toLocaleString('it-IT', { useGrouping: 'always' })}\u00a0m`
+
 export function Logo() {
   return (
     <span className="logo">
@@ -12,12 +15,16 @@ export function Logo() {
 }
 
 // La catena vista dal mare, da Pizzo d'Uccello al Matanna. Il disegno è in /grafica/catena.svg.
+const cima = Math.max(...vette.map((v) => v.quota))
 export function Catena() {
   const ref = useRef(null)
   // Sugli schermi stretti il panorama si scorre: si parte dal gruppo centrale.
   useEffect(() => {
     const el = ref.current
-    if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) * 0.16
+    if (!el || el.scrollWidth <= el.clientWidth) return
+    // Si parte con la vetta più alta vicino al bordo sinistro, così la sua etichetta si legge intera.
+    const vetta = el.querySelector('.vetta--cima')
+    el.scrollLeft = vetta ? vetta.getBoundingClientRect().left - el.getBoundingClientRect().left - 110 : (el.scrollWidth - el.clientWidth) * 0.16
   }, [])
   return (
     <div className="catena" ref={ref} tabIndex={0} role="region" aria-label="Panorama delle Alpi Apuane viste dal mare">
@@ -33,11 +40,11 @@ export function Catena() {
           {vette.map((v) => (
             <li
               key={v.nome}
-              className={`vetta vetta--${v.lato}`}
+              className={`vetta vetta--${v.lato}${v.quota === cima ? ' vetta--cima' : ''}`}
               style={{ left: `${(v.x / 2400) * 100}%`, '--y': v.y / 408, '--fila': v.fila }}
             >
               <span>
-                {v.nome} <b>{v.quota}</b>
+                {v.nome} <b>{quotaM(v.quota)}</b>
               </span>
             </li>
           ))}
@@ -109,7 +116,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
             >
               <span>
                 {p.nome}
-                {p.quota && <b>{p.quota}</b>}
+                {p.quota && <b>{quotaM(p.quota)}</b>}
               </span>
             </li>
           ))}
@@ -121,7 +128,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
 
 const toponimi = [
   ['Pizzo d’Uccello', 1781, 230, 121, 'start'],
-  ['Pisanino', 1947, 429, 162, 'start'],
+  ['Pisanino', 1946, 429, 162, 'start'],
   ['Cavallo', 1888, 438, 311, 'end'],
   ['Tambura', 1890, 558, 394, 'start'],
   ['Sella', 1736, 608, 560, 'end'],
