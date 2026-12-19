@@ -17,11 +17,13 @@ export default function Contatti() {
   const recapiti = [
     ...(site.email ? [['Email', <a key="e" href={`mailto:${site.email}`}>{site.email}</a>]] : []),
     ...socialLinks().map((s) => [s.label, <Esterno key={s.label} href={s.href}>Apri {s.label}</Esterno>]),
+    ...(site.gruppoWhatsapp ? [['Gruppo', <Esterno key="g" href={site.gruppoWhatsapp}>Entra nel gruppo WhatsApp</Esterno>]] : []),
+    ...(site.newsletter ? [['Newsletter', <Esterno key="n" href={site.newsletter}>Iscriviti: uscite, gare e iscrizioni via email</Esterno>]] : []),
   ]
   const dati = [
     ['Nome', site.legalName],
     ['Forma', 'Associazione sportiva dilettantistica'],
-    ['Fondazione', '13 dicembre 2026'],
+    ['Fondazione', '13 dicembre 2026, nove soci fondatori'],
     ['Affiliazione', 'UISP, Unione Italiana Sport Per tutti'],
     ...(site.sede ? [['Sede', site.sede]] : []),
     ...(site.codiceFiscale ? [['Codice fiscale', site.codiceFiscale]] : []),

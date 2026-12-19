@@ -69,6 +69,18 @@ export function Privacy() {
         medico): saranno trattati per obbligo di legge e per il tesseramento sportivo. I dati sulla salute (certificato
         medico) sono visti solo da chi gestisce il tesseramento.
       </p>
+      {site.newsletter && (
+        <>
+          <h3>Newsletter</h3>
+          <p>
+            Se ti iscrivi alla newsletter trattiamo il tuo indirizzo email (ed eventualmente il nome) solo per mandarti
+            notizie su uscite, gare e iscrizioni. Base giuridica: il tuo consenso (art. 6.1.a GDPR), che puoi ritirare in
+            qualunque momento con il link di disiscrizione presente in ogni email. L’elenco degli iscritti è gestito dal
+            servizio {site.newsletterServizio ? <strong>{site.newsletterServizio}</strong> : 'di invio newsletter'}, come
+            responsabile del trattamento. Conserviamo l’indirizzo finché non ti cancelli.
+          </p>
+        </>
+      )}
       <h3>Dati tecnici</h3>
       <p>
         Il sito è ospitato da un fornitore di hosting che, per sicurezza e funzionamento, può conservare per breve tempo i
@@ -79,7 +91,7 @@ export function Privacy() {
       <h2>3. Con chi li condividiamo</h2>
       <p>
         Non vendiamo i dati e non li usiamo per pubblicità. Possono essere trattati dai fornitori che ci servono per
-        far funzionare il sito (hosting, statistiche Umami), come responsabili del trattamento, e, per gli iscritti, dalla
+        far funzionare il sito (hosting, statistiche Umami{site.newsletter && ', invio della newsletter'}), come responsabili del trattamento, e, per gli iscritti, dalla
         UISP per il tesseramento e l’assicurazione. Il sito contiene link a siti di altri (UISP, organizzatori delle gare,
         social, Apuane Libere ODV): quando li apri valgono le loro informative.
       </p>

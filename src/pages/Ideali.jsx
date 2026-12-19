@@ -4,6 +4,13 @@ import Invito from '../components/Invito.jsx'
 import { site } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
 
+// I nove fondatori, nelle tre famiglie (sempre in questo ordine).
+const fondatori = [
+  { title: 'Corsa in montagna', text: 'Chi le Apuane le attraversa tutte di corsa, in gare di ultra endurance.' },
+  { title: 'Trekking', text: 'Chi ci cammina, d’estate e d’inverno, una traversata dopo l’altra.' },
+  { title: 'Roccia e alpinismo', text: 'Chi le sale con le mani, in falesia e sulle vie lunghe.' },
+]
+
 const impegni = [
   { title: 'Lasciare pulito', text: 'I rifiuti tornano a valle con noi, anche quelli che troviamo. Restiamo sui sentieri e non tagliamo i versanti.' },
   { title: 'Documentare', text: 'Foto, tracce e segnalazioni di frane, sentieri danneggiati e abusi che incontriamo durante le uscite.' },
@@ -64,6 +71,30 @@ export default function Ideali() {
             <p>«Senza impegno non ci sarà futuro per le Alpi Apuane!»</p>
             <cite>Apuane Libere</cite>
           </blockquote>
+        </div>
+      </section>
+
+      <section className="sezione sezione--fondatori" id="fondatori">
+        <div className="container due">
+          <div className="testo">
+            <h2>Nove soci fondatori</h2>
+            <p className="fondatori__data">13 dicembre 2026</p>
+            <p>
+              Quel giorno abbiamo fondato Apuane Libere Outdoor. Siamo in nove, e ci tiene insieme la stessa catena.
+            </p>
+            <p>
+              Per tesserare i soci e correre le gare serve un’associazione sportiva. Per questo siamo un ente separato da
+              Apuane Libere, con le stesse finalità.
+            </p>
+          </div>
+          <dl className="elenco">
+            {fondatori.map((p) => (
+              <div key={p.title}>
+                <dt>{p.title}</dt>
+                <dd>{p.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

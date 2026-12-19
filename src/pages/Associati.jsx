@@ -1,17 +1,59 @@
 import { useState } from 'react'
 import Img from '../components/Img.jsx'
 import { socialLinks } from '../components/Footer.jsx'
-import { adesioni, quota, site } from '../data/site.js'
+import { adesioni, causale, quota, site } from '../data/site.js'
+import { Comprende, Copia } from '../components/Tesseramento.jsx'
 import { discipline } from '../data/disciplines.js'
 import usePageTitle from '../usePageTitle.js'
 
+// Coordinate per il bonifico. Senza IBAN rimanda all'email.
+function Bonifico({ causaleTesto, etichettaCausale = 'causale' }) {
+  return (
+    <dl className="dati dati--tab bonifico">
+      <div>
+        <dt>Intestato a</dt>
+        <dd>{site.legalName}</dd>
+      </div>
+      <div>
+        <dt>IBAN</dt>
+        <dd>
+          {site.iban ? (
+            <Copia testo={site.iban} etichetta="IBAN" />
+          ) : (
+            <>
+              in arrivo. Nel frattempo scrivici a <a href={`mailto:${site.email}`}>{site.email}</a>.
+            </>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>Causale</dt>
+        <dd>
+          <Copia testo={causaleTesto} etichetta={etichettaCausale} />
+        </dd>
+      </div>
+    </dl>
+  )
+}
+
 const passi = [
-  { title: 'Manda la richiesta', text: 'Compila il modulo qui sotto. Ti rispondiamo con le indicazioni per completare l’iscrizione.' },
-  { title: 'Prepara il certificato medico', text: 'Per le gare serve quello agonistico. Per le altre attività ti diciamo noi quale presentare.' },
-  { title: 'Versa la quota', text: `${quota.importo} euro, con le coordinate che ricevi nella risposta.` },
+  { title: 'Manda la richiesta', text: 'Compila il modulo qui sotto. Ti rispondiamo per confermare il tipo di tessera.' },
+  {
+    title: 'Versa la quota',
+    text: `${quota.importo} euro con bonifico. Nella causale scrivi “${causale}” seguito da nome e cognome.`,
+    bonifico: true,
+  },
+  {
+    title: 'Mandaci ricevuta e certificato',
+    text: `Via email a ${site.email}: la ricevuta del bonifico e il certificato medico. Per le gare serve quello agonistico; per le altre attività ti diciamo noi quale.`,
+  },
 ]
 
 const domande = [
+  {
+    q: 'Fino a quando vale la tessera?',
+    a: `Fino al ${quota.fino}. La stagione UISP va da settembre ad agosto: chi si iscrive adesso è coperto per inverno, primavera ed estate. A settembre si rinnova.`,
+  },
   {
     q: 'Devo essere già allenato?',
     a: 'No. Le attività sono pensate per livelli diversi, e per ogni uscita indicheremo distanza, dislivello e difficoltà.',
@@ -140,8 +182,13 @@ export default function Associati() {
         <div className="container testa__testo">
           <h1>Diventa socio</h1>
           <p className="prezzo">
-            <strong>{quota.importo} €</strong> quota associativa
+            <strong>{quota.importo} €</strong> quota associativa {quota.stagione}
           </p>
+          {quota.aperto && (
+            <p className="testa__nota">
+              Tesseramento aperto. La tessera UISP vale fino al {quota.fino}.
+            </p>
+          )}
         </div>
       </section>
 
@@ -154,6 +201,7 @@ export default function Associati() {
                 <li key={s.title}>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
+                  {s.bonifico && <Bonifico causaleTesto={`${causale} Nome Cognome`} />}
                 </li>
               ))}
             </ol>
@@ -165,7 +213,19 @@ export default function Associati() {
         </div>
       </section>
 
-      <section className="sezione sezione--ghiaia" id="modulo">
+      <section className="sezione sezione--ghiaia" id="quota">
+        <div className="container due">
+          <div className="testo">
+            <h2>Cosa comprende la quota</h2>
+            <p>
+              {quota.importo} € per tutti, agonisti e non. Prima volta o centesima. Stessa partenza.
+            </p>
+          </div>
+          <Comprende />
+        </div>
+      </section>
+
+      <section className="sezione" id="modulo">
         <div className="container due">
           <div className="testo">
             <h2>Richiesta di adesione</h2>
@@ -187,7 +247,7 @@ export default function Associati() {
         </div>
       </section>
 
-      <section className="sezione" id="sostienici">
+      <section className="sezione sezione--ghiaia" id="sostienici">
         <div className="container due">
           <h2>Sostienici</h2>
           <div className="testo">
@@ -195,11 +255,7 @@ export default function Associati() {
               Non vuoi iscriverti ma vuoi darci una mano? Puoi fare una donazione libera all’associazione. Anche 10 € ci
               aiutano a pagare tessere, materiale e uscite.
             </p>
-            <p>
-              Bonifico intestato a <strong>{site.legalName}</strong>, causale “Donazione liberale”.
-              <br />
-              IBAN: {site.iban ? <strong>{site.iban}</strong> : <>da aggiungere. Nel frattempo scrivici a <a href={`mailto:${site.email}`}>{site.email}</a>.</>}
-            </p>
+            <Bonifico causaleTesto="Donazione liberale" />
           </div>
         </div>
       </section>

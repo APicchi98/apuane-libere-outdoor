@@ -12,10 +12,14 @@ export const site = {
   email: 'apuanelibereoutdoor@gmail.com',
   whatsapp: '', // es. '393331234567' (prefisso internazionale, senza + e spazi)
   gruppoWhatsapp: '', // link di invito, es. 'https://chat.whatsapp.com/...'
-  instagram: '', // es. 'https://www.instagram.com/...'
-  facebook: '',
+  instagram: '', // es. 'https://www.instagram.com/apuanelibereoutdoor/'
+  facebook: '', // es. 'https://www.facebook.com/apuanelibereoutdoor'
   youtube: '',
   strava: '',
+  // Newsletter: link alla pagina di iscrizione creata sul servizio (Brevo, MailerLite…).
+  // Finché è vuoto il sito non mostra nulla. `newsletterServizio` compare nell'informativa privacy.
+  newsletter: '',
+  newsletterServizio: '', // es. 'Brevo (Sendinblue SAS, Francia)'
   codiceFiscale: '91068080463',
   // Autore delle foto del sito, mostrato nel piè di pagina e nei crediti. Vuoto = "archivio dei soci".
   fotografo: 'Andrea Picchi',
@@ -33,8 +37,25 @@ export const site = {
   partner: { name: 'Apuane Libere', url: 'https://apuanelibere.org/' },
 }
 
-// Quota associativa.
-export const quota = { importo: 35 }
+// Quota associativa e tesseramento.
+// La tessera UISP vale per la stagione sportiva: dal 1° settembre al 31 agosto.
+// A settembre aggiorna `stagione` e `fino`.
+export const quota = {
+  importo: 35,
+  aperto: true, // false = la striscia in home e l'avviso spariscono
+  stagione: '2026-2027',
+  fino: '31 agosto 2027',
+  // ⚠️ DA CONFERMARE con il direttivo: cosa copre esattamente la quota.
+  comprende: [
+    ['Tessera UISP', 'Agonistica o non agonistica, a tua scelta, valida fino a fine stagione.'],
+    ['Assicurazione infortuni', 'Abbinata alla tessera UISP, per le attività dell’associazione.'],
+    ['Uscite sociali', 'Corsa, trekking e roccia, tutto l’anno.'],
+    ['Gare con i nostri colori', 'Con la tessera agonistica e il certificato medico.'],
+  ],
+}
+
+// Causale del bonifico per la quota (il sito aggiunge nome e cognome).
+export const causale = `Quota associativa ${quota.stagione}`
 
 // Modalità di adesione proposte nel modulo.
 export const adesioni = [

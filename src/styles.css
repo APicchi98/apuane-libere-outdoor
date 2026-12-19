@@ -2414,3 +2414,116 @@ figcaption {
 .footer__fonti a {
   color: inherit;
 }
+
+/* ─── Tesseramento: striscia in home, quota, bonifico ─── */
+
+.striscia {
+  padding: 11px var(--pad) 9px;
+  background: var(--giallo);
+  color: var(--marrone);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.striscia a {
+  margin-left: 6px;
+  color: var(--marrone);
+  font-weight: 800;
+}
+
+.testa__nota {
+  margin-top: 14px;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+.passi .bonifico {
+  grid-column: 2;
+  margin-top: 14px;
+}
+
+.bonifico > div {
+  padding-block: 8px;
+}
+
+.copia {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.copia code {
+  font: 700 16px/1.4 'Overpass Variable', 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.copia button {
+  padding: 4px 11px 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: var(--link);
+  font: 700 13px/1.4 'Overpass Variable', 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.copia button:hover {
+  background: var(--link);
+  border-color: var(--link);
+  color: #fff;
+}
+
+/* ─── Fondatori ─── */
+
+.sezione--fondatori {
+  background: var(--turchese);
+  color: var(--marrone);
+}
+
+.fondatori__data {
+  margin-top: 6px;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sezione--fondatori .elenco > div {
+  border-color: rgb(55 41 12 / 35%);
+}
+
+/* ─── Canali: email, social, newsletter ─── */
+
+.canali {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canali a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 6px;
+  border: 1.5px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.canali a:hover {
+  border-color: var(--giallo);
+  color: var(--giallo);
+}
+
+.footer__canali {
+  padding-bottom: 22px;
+}

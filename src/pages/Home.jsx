@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import Tabella from '../components/Tabella.jsx'
 import { Catena } from '../components/Graphics.jsx'
+import { Striscia } from '../components/Tesseramento.jsx'
 import { Avviso, km, lunghezze, metri, nomeDisciplina, presenze } from '../components/Calendario.jsx'
 import { anno, giorno, mese, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <>
+      <Striscia />
       <section className="testa testa--home">
         <div className="container testa__testo">
           <h1>
@@ -82,13 +84,14 @@ export default function Home() {
           <h2>L’associazione</h2>
           <div>
             <p>
-              Siamo nati a dicembre 2026 per portare più gente possibile in montagna: gare, uscite sociali, giornate in
-              falesia, vie lunghe e salite invernali. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
+              Siamo nati il 13 dicembre 2026, in nove. C’è chi le Apuane le corre tutte in gare di ultra endurance, chi
+              ci cammina da una vita, chi le sale in parete. Vogliamo portare più gente possibile in montagna: gare,
+              uscite sociali, giornate in falesia, vie lunghe e salite invernali. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
               difenderle.
             </p>
             <p className="presenta__link">
-              <Link to="/ideali" className="btn">
-                I nostri ideali
+              <Link to="/ideali#fondatori" className="btn">
+                Chi siamo
               </Link>
               <Link to="/contatti" className="btn">
                 Informazioni
