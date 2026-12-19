@@ -26,6 +26,11 @@ export const site = {
   // ⚠️ DA AGGIUNGERE: IBAN dell'associazione per quote e donazioni. Finché è vuoto il sito scrive "IBAN da aggiungere".
   iban: '',
   sede: '', // es. 'Via ..., 54100 Massa (MS)'
+  // Statuto: metti il PDF in public/documenti/ e scrivi qui il nome, es. 'statuto.pdf'. Vuoto = nascosto.
+  statuto: '',
+  // Consiglio direttivo, mostrato in Contatti. Vuoto = nascosto. Nomi solo con il consenso di ognuno.
+  // { ruolo: 'Presidente', nome: 'Nome Cognome', cura: 'Rapporti con UISP e con gli enti' }
+  direttivo: [],
 
   // Statistiche anonime con Umami (gratuito, senza cookie). Finché websiteId è vuoto lo script NON viene caricato.
   // Cloud: scriptUrl 'https://cloud.umami.is/script.js' e websiteId = ID del sito che trovi su umami.is.

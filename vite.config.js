@@ -50,6 +50,7 @@ function pagineStatiche() {
         'calendario',
         // 'merchandising', nascosto per ora
         'contatti',
+        'record',
         'ideali',
         'associati',
         'privacy',

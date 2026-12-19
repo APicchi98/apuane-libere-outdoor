@@ -9,6 +9,12 @@
 //  e nasconde da solo gli appuntamenti già passati.
 //  disciplina: uno slug di `discipline` in disciplines.js
 //  percorso: un nome presente in percorsi.js
+//  tecnica: grado CAI del terreno (T, E, EE, EEA); per l'arrampicata `grado` (es. '4a–6a')
+//  fatica: da 1 a 5, facoltativa: se manca si calcola da km e dislivello
+//  mappa: indirizzo o 'lat,lon' del ritrovo, per il pulsante "Ritrovo su Maps"
+//  gpx: nome del file in public/gpx/ (es. 'pasquilio.gpx'), per il pulsante "Scarica il GPX"
+//  racconto: dopo l'uscita, { testo: ['...'], foto: ['nome-foto'], partecipanti: 12 }
+//  Guida completa: 0_Contesto/09_pubblicare_uscite.md
 // ─────────────────────────────────────────────────────────────
 
 import { gare } from './gare.js'
@@ -24,7 +30,9 @@ const uscite = [
     luogo: 'Seravezza',
     percorso: 'pasquilio',
     livello: 'Per chi corre già un’ora in salita',
+    tecnica: 'E',
     ritrovo: 'Ore 8:30, Seravezza',
+    mappa: 'Seravezza LU',
     posti: 25,
     foto: 'trail-carchio-luce',
     sommario: 'Uscita invernale a bassa quota, sul crinale che guarda la costa.',
@@ -44,7 +52,9 @@ const uscite = [
     luogo: 'Levigliani',
     percorso: 'mosceta',
     livello: 'Escursionistico, adatto a chi comincia',
+    tecnica: 'E',
     ritrovo: 'Ore 9:00, Levigliani',
+    mappa: 'Levigliani, Stazzema LU',
     posti: 30,
     foto: 'gal-pania-catena',
     sommario: 'Escursione tra la Pania della Croce e il Corchia, fino alla foce.',
@@ -64,7 +74,9 @@ const uscite = [
     luogo: 'Stazzema',
     percorso: 'procinto',
     livello: 'Aperto anche a chi non ha mai arrampicato',
+    grado: 'dal 4a al 6a',
     ritrovo: 'Ore 9:00, Stazzema',
+    mappa: 'Stazzema LU',
     posti: 16,
     foto: 'climb-tizzano',
     sommario: 'Monotiri e manovre di base sotto la torre più famosa delle Apuane meridionali.',
@@ -84,7 +96,9 @@ const uscite = [
     luogo: 'Cardoso',
     percorso: 'forato',
     livello: 'Per escursionisti allenati',
+    tecnica: 'E',
     ritrovo: 'Ore 8:30, Cardoso',
+    mappa: 'Cardoso, Stazzema LU',
     posti: 20,
     foto: 'trek-capre',
     sommario: 'Salita all’arco di roccia che sta anche nel nostro stemma.',
@@ -105,7 +119,9 @@ const uscite = [
     luogo: 'Vagli Sopra',
     percorso: 'aronte',
     livello: 'Per escursionisti esperti',
+    tecnica: 'EE',
     ritrovo: 'Sabato ore 14:00, Vagli Sopra',
+    mappa: 'Vagli Sopra LU',
     posti: 8,
     foto: 'trek-bivacco-aronte',
     sommario: 'Due giorni con notte in quota, al bivacco della Focolaccia.',
@@ -125,7 +141,9 @@ const uscite = [
     luogo: 'Azzano',
     percorso: 'altissimo',
     livello: 'Per cordate autonome',
+    grado: 'IV–VI',
     ritrovo: 'Ore 7:00, Azzano',
+    mappa: 'Azzano, Seravezza LU',
     posti: 12,
     foto: 'climb-altissimo-pareti',
     sommario: 'Una giornata sulla parete sud, a cordate di due o tre.',
@@ -143,6 +161,9 @@ export const eventi = [...gare.map((g) => ({ ...g, tipo: 'gara' })), ...uscite.m
 
 const oggi = () => new Date().toLocaleDateString('sv-SE') // aaaa-mm-gg
 export const prossimi = () => eventi.filter((e) => (e.fine || e.data) >= oggi())
+// Uscite sociali già fatte, dalla più recente: restano nel calendario come archivio.
+export const passate = () => eventi.filter((e) => e.tipo === 'evento' && (e.fine || e.data) < oggi()).reverse()
+export const svolta = (e) => (e.fine || e.data) < oggi()
 export const getEvento = (slug) => eventi.find((e) => e.slug === slug)
 
 const formato = (iso, opzioni) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-IT', opzioni)

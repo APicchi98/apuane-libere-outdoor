@@ -17,6 +17,7 @@ export default function Gara({ e }) {
     ['Tipo di gara', nomeDisciplina(e.disciplina)],
     ['Organizza', e.organizza],
     ['Nostre presenze', presenze(e)],
+    ...(e.scontoSoci ? [['Sconto soci', e.scontoSoci]] : []),
     [
       'Per maggiori info',
       <a key="s" className="sito" href={e.sito} {...fuori}>

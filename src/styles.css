@@ -2733,3 +2733,157 @@ figcaption {
   max-width: 32ch;
   font-size: clamp(32px, 4vw, 58px);
 }
+
+/* Uscire con noi: difficoltà, pulsanti, regole */
+
+.difficolta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.grado {
+  display: inline-block;
+  padding: 3px 8px 1px;
+  border-radius: 3px;
+  background: var(--marrone);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.grado span {
+  font-weight: 600;
+}
+
+.fatica {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fatica__punti {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.fatica__punti i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--marrone);
+  border-radius: 50%;
+}
+
+.fatica__punti i.pieno {
+  background: var(--turchese);
+  border-color: var(--turchese);
+}
+
+.voce__profilo .difficolta {
+  display: flex;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.voce__profilo .difficolta span {
+  display: inline-flex;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.voce__profilo .difficolta .grado {
+  display: inline-block;
+  padding: 2px 7px 0;
+  color: #fff;
+  font-size: 13px;
+}
+
+.voce__profilo .difficolta .visually-hidden {
+  display: block;
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.regole > div {
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--filo);
+}
+
+.regole dt {
+  font-weight: 700;
+}
+
+.regole dd {
+  max-width: 60ch;
+}
+
+.domande details[open] {
+  padding-bottom: 22px;
+}
+
+.domande details > p {
+  padding-bottom: 12px;
+}
+
+.domande__sotto {
+  margin: 18px 0 4px;
+  font-size: 17px;
+}
+
+.domande .zaino {
+  margin-top: 4px;
+}
+
+.vuoto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--filo);
+  border-bottom: 1px solid var(--filo);
+}
+
+.vuoto p {
+  max-width: 60ch;
+}
+
+.etichetta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px 0;
+  border-radius: 3px;
+  background: var(--giallo);
+  color: var(--marrone);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.racconto__foto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.record__testa {
+  margin-bottom: 28px;
+}
+
+.record__soci {
+  margin: 32px 0 8px;
+}
+
+.gare-uisp__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

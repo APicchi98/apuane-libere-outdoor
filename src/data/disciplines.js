@@ -28,6 +28,7 @@ export const sezioni = [
     short: 'Dall’asfalto alle creste. Uscite per ritmi diversi e gare con i colori dell’associazione.',
     elenco: ['Strada', 'Trail running', 'Skyrunning', 'Gare'],
     discipline: ['strada', 'trail-running', 'skyrunning'],
+    record: true, // pulsante verso la pagina /record (FKT e record dei soci)
     vecchi: ['trail-running', 'skyrunning'],
     cover: 'sky-sella-cresta',
     photo: { name: 'trek-sella-panorama', caption: 'Le Apuane dal Monte Sella' },

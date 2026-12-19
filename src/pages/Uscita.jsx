@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import { Profilo } from '../components/Graphics.jsx'
 import { Avviso, CartaPercorso, ListaEventi, km, metri, nomeDisciplina } from '../components/Calendario.jsx'
-import { dataEstesa, esempio, prossimi } from '../data/eventi.js'
+import { Azioni, Difficolta, PrimaDiPartire } from '../components/Uscire.jsx'
+import { fatica } from '../data/uscire.js'
+import { dataEstesa, esempio, prossimi, svolta } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { site } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
@@ -20,6 +22,7 @@ export function scala(pts) {
 export default function Uscita({ e }) {
   const p = percorsi[e.percorso]
   const parete = e.disciplina === 'arrampicata'
+  const fatta = svolta(e)
   const nome = nomeDisciplina(e.disciplina)
   usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
 
@@ -43,8 +46,8 @@ export default function Uscita({ e }) {
     ['Ritrovo', e.ritrovo],
     ...(parete ? [['Quota massima', `${metri(p.max)} m`]] : [['Percorso', `${km(p.km)} km, ${metri(p.su)} m di salita`]]),
     ['Livello', e.livello],
-    ['Posti', e.posti],
-    ['Partecipazione', 'Riservata ai soci'],
+    ...(e.tecnica || e.grado || fatica(e, p) ? [['Difficoltà', <Difficolta key="d" e={e} p={p} />]] : []),
+    ...(fatta ? (e.racconto?.partecipanti ? [['Partecipanti', e.racconto.partecipanti]] : []) : [['Posti', e.posti], ['Partecipazione', 'Riservata ai soci']]),
   ]
 
   return (
@@ -53,11 +56,12 @@ export default function Uscita({ e }) {
         <div className="container evento__testa">
           <div>
             <p className="evento__tipo">
-              Uscita sociale, {nome.toLowerCase()}
+              {fatta ? 'Uscita sociale svolta' : 'Uscita sociale'}, {nome.toLowerCase()}
             </p>
             <h1>{e.titolo}</h1>
             <p className="evento__data">{dataEstesa(e)}</p>
             <p>{e.sommario}</p>
+            {!fatta && <Azioni e={e} />}
           </div>
           <CartaPercorso nome={e.percorso} cima={parete ? e.punti[0].km / p.km : undefined} />
         </div>
@@ -122,6 +126,29 @@ export default function Uscita({ e }) {
         </div>
       </section>
 
+      {fatta && e.racconto && (
+        <section className="sezione">
+          <div className="container due">
+            <h2>Com’è andata</h2>
+            <div className="testo testo--grande">
+              {e.racconto.testo.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+          </div>
+          {e.racconto.foto?.length > 0 && (
+            <div className="container racconto__foto">
+              {e.racconto.foto.map((f) => (
+                <Img key={f} name={f} alt={`${e.titolo}, foto dell’uscita`} sizes="(max-width: 800px) 100vw, 33vw" />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {!fatta && <PrimaDiPartire e={e} />}
+
+      {!fatta && (
       <section className="invito">
         <div className="container invito__riga">
           <div>
@@ -143,6 +170,7 @@ export default function Uscita({ e }) {
           )}
         </div>
       </section>
+      )}
 
       <section className="sezione sezione--bassa">
         <div className="container">

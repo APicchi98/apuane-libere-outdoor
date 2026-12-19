@@ -75,9 +75,16 @@ export default function Sezione({ slug }) {
                 <h3>{d.gare.titolo}</h3>
                 <p>{d.gare.testo}</p>
               </div>
-              <Link to="/calendario" className="btn">
-                Gare in calendario
-              </Link>
+              <p className="gare-uisp__azioni">
+                <Link to="/calendario" className="btn">
+                  Gare in calendario
+                </Link>
+                {d.record && (
+                  <Link to="/record" className="btn btn--chiaro">
+                    FKT e record
+                  </Link>
+                )}
+              </p>
             </div>
           )}
         </div>

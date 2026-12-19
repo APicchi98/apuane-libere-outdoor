@@ -12,6 +12,8 @@
 //  daConfermare: true se l'organizzatore non ha ancora confermato la data.
 //  disciplina: uno slug di `discipline` in disciplines.js (strada, trail-running, skyrunning…)
 //  logo: file in public/grafica/gare/. `logoScuro: true` se è chiaro e va su fondo scuro.
+//  scontoSoci: facoltativo, testo della convenzione (es. '−20% con il codice chiesto via email').
+//    Mostra l'etichetta "Sconto soci" in calendario e la riga nella pagina della gara.
 // ─────────────────────────────────────────────────────────────
 
 export const controllo = '15 dicembre 2026'

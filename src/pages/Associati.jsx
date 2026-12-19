@@ -4,6 +4,7 @@ import { socialLinks } from '../components/Footer.jsx'
 import { adesioni, causale, quota, site } from '../data/site.js'
 import { Comprende, Copia } from '../components/Tesseramento.jsx'
 import { discipline } from '../data/disciplines.js'
+import { convenzioni } from '../data/info.js'
 import usePageTitle from '../usePageTitle.js'
 
 // Coordinate per il bonifico. Senza IBAN rimanda all'email.
@@ -223,6 +224,25 @@ export default function Associati() {
           <Comprende />
         </div>
       </section>
+
+      {convenzioni.length > 0 && (
+        <section className="sezione" id="convenzioni">
+          <div className="container due">
+            <h2>Convenzioni</h2>
+            <dl className="elenco">
+              {convenzioni.map((c) => (
+                <div key={c.nome}>
+                  <dt>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.nome}</a> : c.nome}</dt>
+                  <dd>
+                    {c.vantaggio}
+                    {c.dove && `, ${c.dove}`}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       <section className="sezione" id="modulo">
         <div className="container due">

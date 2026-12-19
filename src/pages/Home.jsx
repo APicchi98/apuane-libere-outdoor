@@ -3,11 +3,12 @@ import Img from '../components/Img.jsx'
 import Tabella from '../components/Tabella.jsx'
 import { Catena } from '../components/Graphics.jsx'
 import { Striscia } from '../components/Tesseramento.jsx'
-import { Avviso, km, lunghezze, metri, nomeDisciplina, presenze } from '../components/Calendario.jsx'
+import { Avviso, Vuoto, km, lunghezze, metri, nomeDisciplina, presenze } from '../components/Calendario.jsx'
 import { anno, giorno, mese, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { adesioni, quota } from '../data/site.js'
 import { sezioni } from '../data/disciplines.js'
+import Invito from '../components/Invito.jsx'
 import usePageTitle from '../usePageTitle.js'
 
 export default function Home() {
@@ -140,7 +141,7 @@ export default function Home() {
               })}
             />
           ) : (
-            <p>Non ci sono appuntamenti in programma.</p>
+            <Vuoto />
           )}
         </div>
       </section>
@@ -170,6 +171,7 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <Invito titolo="Si sale insieme e si torna insieme." />
     </>
   )
 }

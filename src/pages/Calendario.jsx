@@ -1,5 +1,5 @@
 import { Avviso, ListaEventi, Locandina, TabellaGare } from '../components/Calendario.jsx'
-import { prossimi } from '../data/eventi.js'
+import { passate, prossimi } from '../data/eventi.js'
 import usePageTitle from '../usePageTitle.js'
 
 export default function Calendario() {
@@ -7,6 +7,7 @@ export default function Calendario() {
   const lista = prossimi()
   const gare = lista.filter((e) => e.tipo === 'gara')
   const uscite = lista.filter((e) => e.tipo === 'evento')
+  const fatte = passate()
   return (
     <>
       <section className="testa testa--soci">
@@ -43,6 +44,17 @@ export default function Calendario() {
                 <Locandina key={e.slug} e={e} />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+      {fatte.length > 0 && (
+        <section className="sezione sezione--ghiaia" id="fatte">
+          <div className="container">
+            <div className="titolo">
+              <h2>Già fatte</h2>
+              <p>Le uscite sociali passate, con traccia e racconto.</p>
+            </div>
+            <ListaEventi lista={fatte} filtro={false} />
           </div>
         </section>
       )}

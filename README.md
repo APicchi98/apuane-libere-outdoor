@@ -43,6 +43,8 @@ src/
   data/gare.js          gare a cui partecipiamo, con le presenze  ← da modificare
   data/eventi.js        uscite sociali del calendario  ← da modificare
   data/percorsi.js      tracce e profili usati dalle uscite
+  data/uscire.js        difficoltà, regole, materiale e sicurezza delle uscite  ← da confermare
+  data/record.js        FKT delle Apuane e record dei soci (pagina /record)
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
   pages/                Home, Discipline, Calendario, Gara, Uscita, Merchandising, Contatti, Ideali, Associati, NotFound
@@ -54,6 +56,8 @@ scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
 ```
 
 ## Calendario
+Come pubblicare un'uscita (difficoltà, GPX, ritrovo, racconto dopo l'uscita): `0_Contesto/09_pubblicare_uscite.md`.
+
 **Gare** (`src/data/gare.js`): sono vere, con i dati presi dai siti ufficiali alla data scritta in `controllo`.
 Per ogni distanza `squadra` dice se partecipiamo: un numero (`squadra: 7`), `true`, `false` oppure `null` ("Da comunicare"). Il totale si calcola da solo.
 I pulsanti per scriverci compaiono quando `email` e `gruppoWhatsapp` sono compilati in `site.js`.

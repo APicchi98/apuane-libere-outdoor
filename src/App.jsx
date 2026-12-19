@@ -13,6 +13,7 @@ import Uscita from './pages/Uscita.jsx'
 // la voce nel menu (components/Navbar.jsx) e 'merchandising' in vite.config.js.
 // import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
+import Record from './pages/Record.jsx'
 import { Privacy, Cookie, NoteLegali } from './pages/Legale.jsx'
 import Statistiche from './components/Statistiche.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -56,6 +57,7 @@ export default function App() {
           ))}
           {/* <Route path="/merchandising" element={<Merchandising />} /> */}
           <Route path="/contatti" element={<Contatti />} />
+          <Route path="/record" element={<Record />} />
           <Route path="/ideali" element={<Ideali />} />
           <Route path="/associati" element={<Associati />} />
           <Route path="/privacy" element={<Privacy />} />

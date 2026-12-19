@@ -5,6 +5,8 @@ import { esempio, giorno, mese, anno, settimana } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { controllo } from '../data/gare.js'
 import Tabella from './Tabella.jsx'
+import { Difficolta } from './Uscire.jsx'
+import { site } from '../data/site.js'
 import { url } from '../url.js'
 
 export const km = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
@@ -132,11 +134,27 @@ export function Locandina({ e }) {
   )
 }
 
+// Calendario vuoto: invece di "nessun appuntamento", l'invito a proporne uno.
+export function Vuoto() {
+  return (
+    <div className="vuoto">
+      <p>
+        <strong>Per ora nessun appuntamento in programma.</strong> Hai un giro in mente? Proponilo: lo prepariamo insieme.
+      </p>
+      {site.email && (
+        <a className="btn btn--piccolo" href={`mailto:${site.email}?subject=${encodeURIComponent('Proposta di uscita')}`}>
+          Proponi un’uscita
+        </a>
+      )}
+    </div>
+  )
+}
+
 // Elenco in ordine di data, con filtro gare / eventi.
 export function ListaEventi({ lista, filtro = true }) {
   const [tipo, setTipo] = useState('tutti')
   const visibili = tipo === 'tutti' ? lista : lista.filter((e) => e.tipo === tipo)
-  if (!lista.length) return <p>Non ci sono appuntamenti in programma. Il calendario si aggiorna qui.</p>
+  if (!lista.length) return <Vuoto />
   return (
     <>
       {filtro && (
@@ -174,10 +192,12 @@ export function ListaEventi({ lista, filtro = true }) {
                 </b>
                 {e.luogo}, {settimana(e)}
                 {e.daConfermare && ', data da confermare'}
+                {e.scontoSoci && <span className="etichetta">Sconto soci</span>}
               </p>
               <div className="voce__profilo">
                 {gara ? <LogoGara e={e} /> : <ProfiloPiccolo nome={e.percorso} />}
                 <span>{gara ? lunghezze(e) : e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`}</span>
+                {!gara && <Difficolta e={e} p={p} breve />}
               </div>
             </li>
           )

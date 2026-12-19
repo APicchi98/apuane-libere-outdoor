@@ -3,6 +3,7 @@ import Tabella from '../components/Tabella.jsx'
 import { socialLinks } from '../components/Footer.jsx'
 import { adesioni, quota, site } from '../data/site.js'
 import { assicurazione, linkUisp, tessereUisp } from '../data/info.js'
+import { url } from '../url.js'
 import usePageTitle from '../usePageTitle.js'
 
 const Esterno = ({ href, children }) => (
@@ -27,6 +28,7 @@ export default function Contatti() {
     ['Affiliazione', 'UISP, Unione Italiana Sport Per tutti'],
     ...(site.sede ? [['Sede', site.sede]] : []),
     ...(site.codiceFiscale ? [['Codice fiscale', site.codiceFiscale]] : []),
+    ...(site.statuto ? [['Statuto', <a key="st" href={url(`/documenti/${site.statuto}`)} target="_blank" rel="noreferrer">Scarica lo statuto (PDF)</a>]] : []),
     [
       'Apuane Libere ODV',
       <span key="p">
@@ -78,6 +80,20 @@ export default function Contatti() {
           </div>
         </div>
       </section>
+
+      {site.direttivo.length > 0 && (
+        <section className="blocco" id="direttivo">
+          <div className="container">
+            <h2>Consiglio direttivo</h2>
+            <Tabella
+              titolo="Consiglio direttivo"
+              colonne={['Ruolo', 'Nome', 'Di cosa si occupa']}
+              righe={site.direttivo.map((d) => ({ id: d.ruolo + d.nome, celle: [d.ruolo, d.nome, d.cura || ''] }))}
+            />
+            <p className="postilla">Il Consiglio direttivo approva le richieste di adesione. Se una richiesta è respinta, la quota viene restituita.</p>
+          </div>
+        </section>
+      )}
 
       <section className="blocco blocco--ghiaia" id="tessere">
         <div className="container">

@@ -23,6 +23,11 @@ export const linkUisp = [
   { nome: 'Sito UISP', url: 'https://www.uisp.it/' },
 ]
 
+// Convenzioni per i soci: compaiono in "Diventa socio" solo quando la lista non è vuota.
+// { nome: 'Negozio Sport', vantaggio: '−15% su scarpe e abbigliamento', dove: 'Massa', url: 'https://...' }
+// Per gli sconti alle gare usa invece `scontoSoci` in gare.js.
+export const convenzioni = []
+
 // Finché `inVendita` è false la pagina presenta gli articoli come proposte.
 // `prezzo` in euro, oppure null se non è deciso.
 export const inVendita = false
