@@ -1625,6 +1625,11 @@ figcaption {
   text-transform: uppercase;
 }
 
+/* email e indirizzi web restano come sono scritti */
+.dati dd:has(> a:first-child)::first-letter {
+  text-transform: none;
+}
+
 .evento__profilo {
   background: var(--turchese);
   padding-top: clamp(40px, 4.5vw, 68px);

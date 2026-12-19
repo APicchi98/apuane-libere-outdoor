@@ -78,9 +78,13 @@ export default function Gara({ e }) {
           <div>
             <h2>Vuoi correre con noi?</h2>
             <p>
-              {site.email || site.gruppoWhatsapp
+              {site.email && site.gruppoWhatsapp
                 ? 'Scrivici alla nostra mail oppure sul gruppo WhatsApp.'
-                : 'Iscriviti all’associazione: ti diremo come partecipare insieme alla squadra.'}
+                : site.email
+                  ? 'Scrivici alla nostra mail.'
+                  : site.gruppoWhatsapp
+                    ? 'Scrivici sul gruppo WhatsApp.'
+                    : 'Iscriviti all’associazione: ti diremo come partecipare insieme alla squadra.'}
             </p>
           </div>
           {!site.email && !site.gruppoWhatsapp && (

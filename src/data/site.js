@@ -8,8 +8,8 @@ export const site = {
   legalName: 'Apuane Libere Outdoor ASD',
   affiliazione: 'Affiliata UISP',
 
-  // ⚠️ DA COMPILARE. Finché `email` è vuota il modulo di iscrizione non si può inviare.
-  email: '',
+  // Senza `email` il modulo di iscrizione non si può inviare.
+  email: 'apuanelibereoutdoor@gmail.com',
   whatsapp: '', // es. '393331234567' (prefisso internazionale, senza + e spazi)
   gruppoWhatsapp: '', // link di invito, es. 'https://chat.whatsapp.com/...'
   instagram: '', // es. 'https://www.instagram.com/...'

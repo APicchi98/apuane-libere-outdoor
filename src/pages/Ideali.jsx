@@ -23,11 +23,10 @@ const cave = [
 ]
 
 const mobilitazioni = [
+  // Solo foto dall'alto: chi partecipa a una manifestazione non deve essere riconoscibile.
   { name: 'man-striscione-2', caption: 'Lo striscione steso lungo la via di cava' },
-  { name: 'man-corteo', caption: 'Corteo tra i ravaneti' },
-  { name: 'man-megafono', caption: 'Un intervento al megafono' },
   { name: 'man-cava-dall-alto', caption: 'Il presidio dall’alto' },
-  { name: 'man-raduno', caption: 'Il raduno al termine della marcia' },
+  { name: 'man-striscione', caption: '«Liberiamo le Apuane», visto dall’alto' },
   { name: 'man-fila', caption: 'In fila sulla strada di cava' },
 ]
 
