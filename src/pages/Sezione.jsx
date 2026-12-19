@@ -53,7 +53,7 @@ export default function Sezione({ slug }) {
 
       <section className="didascalia container">
         <h2>{titolo}</h2>
-        <p>{testo}</p>
+        {testo && <p>{testo}</p>}
       </section>
 
       <figure className="fotona">

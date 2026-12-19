@@ -32,18 +32,8 @@ export const sezioni = [
     vecchi: ['trail-running', 'skyrunning'],
     cover: 'sky-sella-cresta',
     photo: { name: 'trail-sella-traverso', caption: 'Il traverso sotto il Passo Sella' },
-    profilo: {
-      rilievo: 'trail-running',
-      titolo: 'Da Resceto a Campocatino e ritorno',
-      testo: 'Si sale per la Via Vandelli fino al Passo della Tambura, si scende a Campocatino e si torna a Resceto per la stessa strada. Circa 22 km e 1.850 metri di salita. Prima di Campocatino c’è un breve tratto attrezzato con cavo.',
-      min: 200, max: 2250, passo: 500,
-      punti: [
-        { nome: 'Resceto', km: 0 },
-        { nome: 'Passo della Tambura', km: 5.75, quota: 1622 },
-        { nome: 'Campocatino', km: 11.08, alto: true },
-        { nome: 'Passo della Tambura', km: 16.41, quota: 1622 },
-        { nome: 'Resceto', km: 22.17 },
-      ],
+    proposta: {
+      titolo: 'Corriamo dall’asfalto alle creste vertiginose delle Apuane.',
     },
     intro: [
       'Sulle Apuane il dislivello arriva subito: dalla costa alle prime vette ci sono circa dieci chilometri in linea d’aria. Si parte dal mare e si arriva in cresta.',

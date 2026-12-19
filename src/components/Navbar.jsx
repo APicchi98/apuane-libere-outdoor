@@ -45,7 +45,6 @@ function Tendina() {
             <li key={d.slug}>
               <NavLink to={`/${d.slug}`} onClick={() => setAperta(false)}>
                 {d.name}
-                <small>{d.elenco.join('\u00a0· ')}</small>
               </NavLink>
             </li>
           ))}
