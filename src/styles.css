@@ -1758,6 +1758,7 @@ figcaption {
 @media (min-width: 801px) {
   .testa--home h1 {
     font-size: min(5vw, 82px);
+    line-height: 1.12;
     white-space: nowrap;
   }
 
@@ -1765,7 +1766,8 @@ figcaption {
 
 .evidenzia {
   padding: 0 0.12em;
-  background: var(--giallo);
+  /* Fascia gialla solo sull'altezza delle lettere: non copre la riga sopra. */
+  background: linear-gradient(transparent 0.2em, var(--giallo) 0.2em);
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
