@@ -56,17 +56,21 @@ export default function Home() {
             {sezioni.map((s) => (
               <li key={s.slug}>
                 <Link to={`/${s.slug}`}>
-                  <Img name={s.cover} alt="" sizes="(max-width: 800px) 100vw, 33vw" />
-                  <span className="porte__famiglia">{s.famiglia}</span>
-                  <strong>{s.name}.</strong>
+                  <span className="porte__foto">
+                    <Img name={s.cover} alt="" sizes="(max-width: 800px) 100vw, 33vw" />
+                    <span className="porte__sopra">
+                      <span className="porte__famiglia">{s.famiglia}</span>
+                      <strong>{s.name}.</strong>
+                    </span>
+                  </span>
                   <span className="porte__elenco">{s.elenco.join('\u00a0· ')}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <div className="gare-uisp">
-            <div>
-              <h3>Pettorale o panino in cima?</h3>
+            <div className="in-linea">
+              <h3>Pettorale o panino in cima?</h3>{' '}
               <p>
                 Siamo affiliati UISP. Con la tessera agonistica corri le gare con i colori dell’associazione; con quella non
                 agonistica vieni alle uscite. Scegli tu.
@@ -141,13 +145,20 @@ export default function Home() {
         </div>
       </section>
 
-      <figure className="fotona fotona--bassa">
+      <figure className="fotona fotona--bassa fotona--titolo">
         <Img name="hero-carchio-tramonto" alt="Cresta delle Apuane al tramonto, con il mare sullo sfondo" />
+        <div className="fotona__sopra">
+          <div className="container">
+            <p className="in-linea fotona__motto">
+              <strong>La vetta è di tutti.</strong> <span>Una quota, {quota.importo} €, per gare e uscite.</span>
+            </p>
+          </div>
+        </div>
       </figure>
 
       <section className="blocco">
         <div className="container">
-          <h2>Associarsi</h2>
+          <h2>Associarsi.</h2>
           <Tabella
             titolo="Modalità di adesione"
             className="tab--stretta"

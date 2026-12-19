@@ -111,8 +111,9 @@ export default function Merchandising() {
     <>
       <section className="testa testa--soci">
         <div className="container testa__testo">
-          <h1>Merchandising</h1>
-          <p>Maglie e accessori disegnati con il profilo e le curve di livello delle Apuane.</p>
+          <h1 className="in-linea">
+            Merchandising. <span>Maglie e accessori disegnati con il profilo e le curve di livello delle Apuane.</span>
+          </h1>
         </div>
       </section>
       {!inVendita && (

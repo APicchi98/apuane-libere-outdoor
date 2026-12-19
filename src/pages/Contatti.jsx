@@ -103,10 +103,9 @@ export default function Contatti() {
 
       <section className="blocco" id="assicurazione">
         <div className="container">
-          <div className="titolo">
-            <h2>Assicurazione</h2>
-            <p>Norme UISP, stagione 2026-2027</p>
-          </div>
+          <h2 className="in-linea titolo">
+            Assicurazione. <span>Norme UISP, stagione 2026-2027.</span>
+          </h2>
           <dl className="dati dati--tab dati--larga">
             {assicurazione.map(([k, v]) => (
               <div key={k}>

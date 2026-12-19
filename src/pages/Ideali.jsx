@@ -114,20 +114,18 @@ export default function Ideali() {
 
       <section className="sezione">
         <div className="container">
-          <div className="titolo">
-            <h2>Quello che si vede dall’alto</h2>
-            <p>Cave, ravaneti e strade di arroccamento fotografati dai soci.</p>
-          </div>
+          <h2 className="in-linea titolo">
+            Quello che si vede dall’alto. <span>Cave, ravaneti e strade di arroccamento fotografati dai soci.</span>
+          </h2>
           <Gallery items={cave} />
         </div>
       </section>
 
       <section className="sezione sezione--attaccata">
         <div className="container">
-          <div className="titolo">
-            <h2>Le mobilitazioni</h2>
-            <p>Momenti delle manifestazioni per la difesa delle Apuane.</p>
-          </div>
+          <h2 className="in-linea titolo">
+            Le mobilitazioni. <span>Momenti delle manifestazioni per la difesa delle Apuane.</span>
+          </h2>
           <Gallery items={mobilitazioni} />
         </div>
       </section>

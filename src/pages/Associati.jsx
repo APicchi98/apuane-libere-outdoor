@@ -216,10 +216,9 @@ export default function Associati() {
       <section className="sezione sezione--ghiaia" id="quota">
         <div className="container due">
           <div className="testo">
-            <h2>Cosa comprende la quota</h2>
-            <p>
-              {quota.importo} € per tutti, agonisti e non. Prima volta o centesima. Stessa partenza.
-            </p>
+            <h2 className="in-linea">
+              Cosa comprende la quota. <span>{quota.importo} € per tutti, agonisti e non. Prima volta o centesima. Stessa partenza.</span>
+            </h2>
           </div>
           <Comprende />
         </div>

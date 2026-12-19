@@ -11,8 +11,9 @@ export default function Calendario() {
     <>
       <section className="testa testa--soci">
         <div className="container testa__testo">
-          <h1>Calendario</h1>
-          <p>Le gare a cui partecipiamo e le nostre uscite sociali, in ordine di data.</p>
+          <h1 className="in-linea">
+            Calendario. <span>Le gare a cui partecipiamo e le nostre uscite sociali, in ordine di data.</span>
+          </h1>
         </div>
       </section>
       <Avviso />

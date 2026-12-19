@@ -38,16 +38,16 @@ export default function Sezione({ slug }) {
 
   return (
     <>
-      <section className="testa testa--soci">
-        <div className="container testa__testo">
-          <h1>{d.name}.</h1>
-          <p>{d.claim}</p>
-        </div>
-      </section>
-
-      <figure className="fotona">
+      <figure className="fotona fotona--titolo">
         <Img name={d.photo.name} alt={d.photo.caption} priority />
-        <figcaption className="container">{d.photo.caption}</figcaption>
+        <div className="fotona__sopra">
+          <div className="container">
+            <h1 className="in-linea">
+              {d.name}. <span>{d.claim}</span>
+            </h1>
+            <figcaption>{d.photo.caption}</figcaption>
+          </div>
+        </div>
       </figure>
 
       <section className="sezione">
