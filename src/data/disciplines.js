@@ -17,7 +17,6 @@ export const discipline = {
 
 // `discipline`: gli slug sopra che appartengono alla sezione (servono per il calendario).
 // `attivita`: i riquadri "Cosa facciamo" della pagina.
-// `profilo`: percorso tipo con il profilo altimetrico (`rilievo` = chiave in rilievi.js). `proposta`: solo titolo e testo.
 // `profilo.punti`: toponimi sul profilo (km lungo il tracciato, quota ufficiale; alto = etichetta più in alto).
 // `vecchi`: indirizzi delle vecchie pagine che portano qui.
 export const sezioni = [
@@ -32,9 +31,6 @@ export const sezioni = [
     vecchi: ['trail-running', 'skyrunning'],
     cover: 'sky-sella-cresta',
     photo: { name: 'trek-sella-panorama', caption: 'Le Apuane dal Monte Sella' },
-    proposta: {
-      titolo: 'Corriamo dall’asfalto alle creste vertiginose delle Apuane.',
-    },
     intro: [
       'Le Apuane offrono molte opportunità: da sentieri dolci e corribili a salite ripide e tratti vertiginosi.',
       'Organizziamo uscite per ritmi e necessità diverse, così chi comincia non resta indietro e chi è allenato può spingere. Studiamo i percorsi prima di partire in modo da fornire il massimo supporto prima, durante e dopo la corsa.',
@@ -70,9 +66,6 @@ export const sezioni = [
     vecchi: ['trekking'],
     cover: 'trek-bivacco-aronte',
     photo: { name: 'trail-sella-traverso', caption: 'Il traverso sotto il Passo Sella' },
-    proposta: {
-      titolo: 'Camminiamo dai castagneti ai bivacchi in quota delle Apuane.',
-    },
     intro: [
       'Camminare è il modo migliore per conoscere queste montagne: i boschi bassi, gli alpeggi, poi la roccia. Dai sentieri facili del versante sud alle traversate con notte in rifugio.',
       'In ogni uscita ci prendiamo il tempo di guardare com’è messo il territorio e di raccontarlo a chi viene per la prima volta.',
@@ -104,9 +97,6 @@ export const sezioni = [
     vecchi: ['arrampicata'],
     cover: 'climb-altissimo-vette',
     photo: { name: 'climb-tizzano', caption: 'Pareti e guglie delle Apuane meridionali' },
-    proposta: {
-      titolo: 'Saliamo dalla falesia alle pareti e ai canali innevati delle Apuane.',
-    },
     intro: [
       'Placche, spigoli e guglie su calcare e marmo, spesso a pochi chilometri dal mare. D’inverno le stesse montagne cambiano: canali e creste con neve e ghiaccio, con il mare sullo sfondo.',
       'Proponiamo giornate in falesia, vie lunghe e salite invernali con soci esperti per chi è già autonomo, e con professionisti abilitati per la formazione. In inverno si parte solo con l’attrezzatura giusta e con condizioni buone.',

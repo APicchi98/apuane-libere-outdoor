@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import Gallery from '../components/Gallery.jsx'
 import Invito from '../components/Invito.jsx'
-import { Profilo } from '../components/Graphics.jsx'
 import { Avviso, ListaEventi } from '../components/Calendario.jsx'
 import { prossimi } from '../data/eventi.js'
 import { getSezione, sezioni } from '../data/disciplines.js'
@@ -34,26 +33,16 @@ const captions = {
 
 export default function Sezione({ slug }) {
   const d = getSezione(slug)
-  const { titolo, testo, rilievo, ...disegno } = d.profilo || d.proposta
   const lista = prossimi().filter((e) => d.discipline.includes(e.disciplina))
   usePageTitle(`${d.name}: ${d.elenco.join(', ').toLowerCase()}`, `${d.famiglia} sulle Alpi Apuane con Apuane Libere Outdoor ASD. ${d.short}`)
 
   return (
     <>
-      <section className={`testa ${d.profilo ? '' : 'testa--soci'}`}>
+      <section className="testa testa--soci">
         <div className="container testa__testo">
-          <div>
-            <p className="testa__famiglia">{d.famiglia}</p>
-            <h1>{d.name}.</h1>
-          </div>
+          <h1>{d.name}.</h1>
           <p>{d.claim}</p>
         </div>
-        {d.profilo && <Profilo slug={rilievo} titolo={titolo} {...disegno} />}
-      </section>
-
-      <section className="didascalia container">
-        <h2>{titolo}</h2>
-        {testo && <p>{testo}</p>}
       </section>
 
       <figure className="fotona">
