@@ -6,22 +6,67 @@ import { Avviso, km, lunghezze, metri, nomeDisciplina, presenze } from '../compo
 import { anno, giorno, mese, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { adesioni, quota } from '../data/site.js'
+import { sezioni } from '../data/disciplines.js'
 import usePageTitle from '../usePageTitle.js'
 
 export default function Home() {
-  usePageTitle('', 'Apuane Libere Outdoor ASD: skyrunning, trail running, arrampicata e trekking sulle Alpi Apuane. Affiliata UISP.')
+  usePageTitle('', 'Apuane Libere Outdoor ASD: corsa in montagna, trekking, arrampicata e alpinismo sulle Alpi Apuane. Affiliata UISP, partecipiamo alle gare.')
   const lista = prossimi()
 
   return (
     <>
       <section className="testa testa--home">
         <div className="container testa__testo">
-          <h1>Sport di montagna sulle Alpi Apuane</h1>
+          <p className="testa__famiglia">Apuane Libere Outdoor · ASD affiliata UISP</p>
+          <h1>
+            Corsa, trekking e alpinismo
+            <br /> sulle Alpi Apuane.
+          </h1>
           <p>
-            Associazione sportiva dilettantistica affiliata UISP. Corriamo, arrampichiamo e camminiamo sulle Apuane.
+            Un gruppo che va in montagna tutto l’anno: sentieri, creste, vie lunghe, anche d’inverno.
+            <br /> Con la tessera UISP corriamo le gare.
+          </p>
+          <p className="testa__azioni">
+            <a href="#appuntamenti" className="btn">
+              Prossimi appuntamenti
+            </a>
+            <Link to="/associati" className="btn btn--chiaro">
+              Diventa socio
+            </Link>
+            <span className="firma">Da quota zero.</span>
           </p>
         </div>
         <Catena />
+      </section>
+
+      <section className="blocco">
+        <div className="container">
+          <h2 className="visually-hidden">Le attività</h2>
+          <ul className="porte">
+            {sezioni.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/${s.slug}`}>
+                  <Img name={s.cover} alt="" sizes="(max-width: 800px) 100vw, 33vw" />
+                  <span className="porte__famiglia">{s.famiglia}</span>
+                  <strong>{s.name}.</strong>
+                  <span className="porte__elenco">{s.elenco.join('\u00a0· ')}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="gare-uisp">
+            <div>
+              <h3>Pettorale o panino in cima?</h3>
+              <p>
+                Siamo affiliati UISP. Con la tessera agonistica corri le gare con i colori dell’associazione; con quella non
+                agonistica vieni alle uscite. Scegli tu.
+              </p>
+            </div>
+            <Link to="/corriamo" className="btn">
+              Corsa e gare
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section className="blocco">
@@ -29,8 +74,8 @@ export default function Home() {
           <h2>L’associazione</h2>
           <div>
             <p>
-              Siamo nati a dicembre 2026 per portare più gente possibile in montagna, con gare, uscite sociali e giornate in
-              falesia. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
+              Siamo nati a dicembre 2026 per portare più gente possibile in montagna: gare, uscite sociali, giornate in
+              falesia, vie lunghe e salite invernali. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
               difenderle.
             </p>
             <p className="presenta__link">
@@ -46,7 +91,7 @@ export default function Home() {
       </section>
 
       <Avviso />
-      <section className="blocco">
+      <section className="blocco" id="appuntamenti">
         <div className="container">
           <div className="titolo">
             <h2>Gare e uscite in programma</h2>

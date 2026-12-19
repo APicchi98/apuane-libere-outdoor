@@ -7,7 +7,7 @@
 //
 //  L'ordine nel file non conta: il sito mette tutto in ordine di data
 //  e nasconde da solo gli appuntamenti già passati.
-//  disciplina: lo slug usato in disciplines.js
+//  disciplina: uno slug di `discipline` in disciplines.js
 //  percorso: un nome presente in percorsi.js
 // ─────────────────────────────────────────────────────────────
 

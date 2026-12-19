@@ -2,8 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import { Profilo } from '../components/Graphics.jsx'
-import { Avviso, CartaPercorso, ListaEventi, km, metri } from '../components/Calendario.jsx'
-import { disciplines } from '../data/disciplines.js'
+import { Avviso, CartaPercorso, ListaEventi, km, metri, nomeDisciplina } from '../components/Calendario.jsx'
 import { dataEstesa, esempio, prossimi } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { site } from '../data/site.js'
@@ -21,7 +20,7 @@ export function scala(pts) {
 export default function Uscita({ e }) {
   const p = percorsi[e.percorso]
   const parete = e.disciplina === 'arrampicata'
-  const d = disciplines.find((x) => x.slug === e.disciplina)
+  const nome = nomeDisciplina(e.disciplina)
   usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
 
   // Finché le uscite sono inventate, queste pagine restano fuori dai motori di ricerca.
@@ -54,7 +53,7 @@ export default function Uscita({ e }) {
         <div className="container evento__testa">
           <div>
             <p className="evento__tipo">
-              Uscita sociale, {d.name.toLowerCase()}
+              Uscita sociale, {nome.toLowerCase()}
             </p>
             <h1>{e.titolo}</h1>
             <p className="evento__data">{dataEstesa(e)}</p>
@@ -96,7 +95,7 @@ export default function Uscita({ e }) {
       </section>
 
       <figure className="fotona">
-        <Img name={e.foto} alt={`${d.name} sulle Alpi Apuane`} />
+        <Img name={e.foto} alt={`${nome} sulle Alpi Apuane`} />
       </figure>
 
       <section className="sezione">

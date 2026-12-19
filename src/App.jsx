@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-import Discipline from './pages/Discipline.jsx'
+import Sezione from './pages/Sezione.jsx'
 import Ideali from './pages/Ideali.jsx'
 import Associati from './pages/Associati.jsx'
 import Calendario from './pages/Calendario.jsx'
@@ -14,7 +14,7 @@ import Contatti from './pages/Contatti.jsx'
 import { Privacy, Cookie, NoteLegali } from './pages/Legale.jsx'
 import Statistiche from './components/Statistiche.jsx'
 import NotFound from './pages/NotFound.jsx'
-import { disciplines } from './data/disciplines.js'
+import { sezioni } from './data/disciplines.js'
 import { eventi } from './data/eventi.js'
 
 function ScrollToTop() {
@@ -44,9 +44,10 @@ export default function App() {
       <main id="contenuto" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
-          {disciplines.map((d) => (
-            <Route key={d.slug} path={`/${d.slug}`} element={<Discipline key={d.slug} slug={d.slug} />} />
+          {sezioni.map((s) => (
+            <Route key={s.slug} path={`/${s.slug}`} element={<Sezione key={s.slug} slug={s.slug} />} />
           ))}
+          {sezioni.flatMap((s) => s.vecchi.map((v) => <Route key={v} path={`/${v}`} element={<Navigate to={`/${s.slug}`} replace />} />))}
           <Route path="/calendario" element={<Calendario />} />
           {eventi.map((e) => (
             <Route key={e.slug} path={`/calendario/${e.slug}`} element={e.tipo === 'gara' ? <Gara key={e.slug} e={e} /> : <Uscita key={e.slug} e={e} />} />

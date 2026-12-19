@@ -2223,3 +2223,168 @@ figcaption {
   color: #fff;
   text-decoration: underline;
 }
+
+/* ─── Tre sezioni: Corriamo, Camminiamo, Saliamo ─── */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.testa__famiglia {
+  margin-bottom: 10px;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: normal !important;
+}
+
+.testa__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  white-space: normal !important;
+}
+
+.testa__testo .testa__azioni .btn {
+  margin-top: 0;
+}
+
+.btn--chiaro {
+  background: var(--marmo);
+  color: var(--marrone);
+}
+
+.btn--chiaro:hover {
+  background: #fff;
+}
+
+.firma {
+  margin-left: 8px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.porte {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.porte a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.porte .img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background-size: cover;
+}
+
+.porte__famiglia {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+.porte strong {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.porte__elenco {
+  color: var(--marrone-2);
+}
+
+.porte a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--turchese);
+  text-decoration-thickness: 4px;
+}
+
+@media (max-width: 800px) {
+  .porte {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.gare-uisp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin-top: clamp(36px, 4vw, 56px);
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--ghiaia);
+  border-left: 6px solid var(--turchese);
+}
+
+.gare-uisp > div {
+  flex: 1 1 420px;
+}
+
+.gare-uisp p {
+  margin-top: 8px;
+  max-width: 64ch;
+}
+
+.attivita__titolo {
+  margin-bottom: 26px;
+}
+
+.attivita {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+}
+
+.attivita li {
+  padding-top: 16px;
+  border-top: 3px solid var(--marrone);
+}
+
+.attivita p {
+  margin-top: 10px;
+}
+
+@media (max-width: 800px) {
+  .attivita {
+    grid-template-columns: 1fr;
+  }
+}
+
+.altre--due {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.altre a small,
+.nav .tendina__elenco a small {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--marrone-2);
+}
+
+.nav .tendina__elenco a,
+.nav .tendina__elenco a.active {
+  flex-direction: column;
+  gap: 2px;
+}

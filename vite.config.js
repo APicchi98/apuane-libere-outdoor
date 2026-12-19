@@ -56,6 +56,11 @@ function pagineStatiche() {
         'cookie',
         'note-legali',
         ...slug('src/data/disciplines.js'),
+        // vecchi indirizzi delle discipline: l'app li porta alla sezione giusta
+        'trail-running',
+        'skyrunning',
+        'trekking',
+        'arrampicata',
         ...[...slug('src/data/gare.js'), ...slug('src/data/eventi.js')].map((s) => `calendario/${s}`),
       ]
       for (const file of [...pagine.map((p) => `${p}/index.html`), '404.html']) {

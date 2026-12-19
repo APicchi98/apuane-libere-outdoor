@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Img from '../components/Img.jsx'
 import { socialLinks } from '../components/Footer.jsx'
 import { adesioni, quota, site } from '../data/site.js'
-import { disciplines } from '../data/disciplines.js'
+import { discipline } from '../data/disciplines.js'
 import usePageTitle from '../usePageTitle.js'
 
 const passi = [
@@ -97,10 +97,10 @@ function Modulo() {
       <fieldset>
         <legend>Discipline che ti interessano</legend>
         <div className="modulo__coppia modulo__coppia--fitta">
-          {disciplines.map((d) => (
-            <label key={d.slug} className="scelta">
-              <input type="checkbox" checked={scelte.includes(d.name)} onChange={() => cambia(d.name)} />
-              <span>{d.name}</span>
+          {Object.values(discipline).map((nome) => (
+            <label key={nome} className="scelta">
+              <input type="checkbox" checked={scelte.includes(nome)} onChange={() => cambia(nome)} />
+              <span>{nome}</span>
             </label>
           ))}
         </div>

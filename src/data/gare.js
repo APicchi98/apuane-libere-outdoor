@@ -10,7 +10,7 @@
 //  Il totale delle presenze si calcola da solo.
 //
 //  daConfermare: true se l'organizzatore non ha ancora confermato la data.
-//  disciplina: uno slug di disciplines.js, oppure 'strada'
+//  disciplina: uno slug di `discipline` in disciplines.js (strada, trail-running, skyrunning…)
 //  logo: file in public/grafica/gare/. `logoScuro: true` se è chiaro e va su fondo scuro.
 // ─────────────────────────────────────────────────────────────
 

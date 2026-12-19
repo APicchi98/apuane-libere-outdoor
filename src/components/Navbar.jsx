@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Logo } from './Graphics.jsx'
-import { disciplines } from '../data/disciplines.js'
+import { sezioni } from '../data/disciplines.js'
 
-// Voce "Attività" con l'elenco delle discipline.
+// Voce "Attività" con le tre sezioni.
 function Tendina() {
   const [aperta, setAperta] = useState(false)
   const ref = useRef(null)
   const { pathname } = useLocation()
-  const qui = disciplines.some((d) => pathname === `/${d.slug}`)
+  const qui = sezioni.some((d) => pathname === `/${d.slug}`)
 
   useEffect(() => setAperta(false), [pathname])
   useEffect(() => {
@@ -41,10 +41,11 @@ function Tendina() {
       </button>
       <div className="tendina__elenco" id="attivita">
         <ul>
-          {disciplines.map((d) => (
+          {sezioni.map((d) => (
             <li key={d.slug}>
               <NavLink to={`/${d.slug}`} onClick={() => setAperta(false)}>
                 {d.name}
+                <small>{d.elenco.join('\u00a0· ')}</small>
               </NavLink>
             </li>
           ))}

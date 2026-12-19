@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { disciplines } from '../data/disciplines.js'
+import { discipline } from '../data/disciplines.js'
 import { esempio, giorno, mese, anno, settimana } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { controllo } from '../data/gare.js'
@@ -9,7 +9,7 @@ import { url } from '../url.js'
 
 export const km = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
 export const metri = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' })
-export const nomeDisciplina = (slug) => (slug === 'strada' ? 'Corsa su strada' : disciplines.find((d) => d.slug === slug).name)
+export const nomeDisciplina = (slug) => discipline[slug]
 const iscritti = (n) => `${n} ${n === 1 ? 'iscritto' : 'iscritti'}`
 // Partecipazione della squadra a una distanza: numero, true, false o null.
 export const squadra = ({ squadra: s }) => (s == null ? 'Da comunicare' : s === true ? 'Sì' : s ? `Sì, ${iscritti(s)}` : 'No')

@@ -173,7 +173,7 @@ export function NoteLegali() {
 
       <h2>Attività in montagna</h2>
       <p>
-        Trail running, skyrunning, arrampicata e trekking sono attività con rischi propri. Le informazioni su percorsi,
+        Corsa in montagna, trekking, arrampicata e alpinismo, anche invernale, sono attività con rischi propri. Le informazioni su percorsi,
         distanze, dislivelli, profili e difficoltà sono indicative e non sostituiscono carta, guida, valutazione di
         condizioni meteo e del terreno, preparazione e attrezzatura adeguate. I profili e le mappe non vanno usati come
         tracce di navigazione. Ognuno è responsabile delle proprie scelte; per gli iscritti valgono le condizioni di
