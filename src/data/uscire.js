@@ -40,13 +40,11 @@ export const nomeFatica = (n) => livelliFatica[n - 1].nome
 // Regole di partecipazione: [titolo, testo].
 export const regole = [
   ['Solo soci', 'Le uscite sono riservate ai soci con la tessera UISP valida: è la tessera che porta l’assicurazione.'],
-  ['Iscrizione entro il giorno prima', 'Scrivi entro le 20 del giorno prima. Serve per l’assicurazione e per i posti, che vanno in ordine di richiesta.'],
+  ['Iscrizione entro il giorno prima', 'Le iscrizioni si chiudono alle 12 del giorno prima. Serve per l’assicurazione e per i posti, che vanno in ordine di richiesta.'],
   ['Referente e scopa', 'Ogni uscita ha un referente davanti e una scopa dietro. Nessuno supera il primo, nessuno resta dietro all’ultimo.'],
   ['Se ti fermi, lo dici', 'Se rallenti, stai male o cambi percorso, avvisa il referente. Si parte insieme e si torna insieme.'],
-  ['Materiale', 'Il referente controlla lo zaino alla partenza e può non far partire chi non ha il materiale obbligatorio.'],
   ['Meteo', 'Il referente può accorciare, cambiare o annullare l’uscita, anche all’ultimo. Se annulliamo lo scriviamo entro la sera prima.'],
   ['Il tuo livello', 'Difficoltà e tempi sono indicativi. Scegli uscite adatte alla tua preparazione; se hai dubbi chiedici prima.'],
-  ['Minori', 'Possono partecipare solo con un genitore o con chi ne fa le veci.'],
   ['Foto', 'Durante le uscite facciamo foto per il sito e per i social. Se non vuoi comparire, dillo al referente.'],
   ['Montagna pulita', 'I rifiuti tornano a valle con noi. Niente cuffie sui tratti esposti: bisogna sentire chi chiama.'],
 ]

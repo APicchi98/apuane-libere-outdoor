@@ -60,25 +60,25 @@ export const sezioni = [
     slug: 'camminiamo',
     name: 'Camminiamo',
     famiglia: 'Trekking',
-    claim: 'Escursioni, traversate e notti in rifugio.',
+    claim: 'Escursioni, ferrate e notti in rifugio.',
     short: 'Dalla gita di un giorno alla traversata in quota con notte in bivacco.',
-    elenco: ['Escursioni', 'Traversate', 'Rifugi e bivacchi'],
+    elenco: ['Escursioni', 'Ferrate', 'Rifugi e bivacchi'],
     discipline: ['trekking'],
     vecchi: ['trekking'],
     cover: 'trek-bivacco-aronte',
     photo: { name: 'trail-sella-traverso', caption: 'Il traverso sotto il Passo Sella' },
     intro: [
-      'Camminare è il modo migliore per conoscere queste montagne: i boschi bassi, gli alpeggi, poi la roccia. Dai sentieri facili del versante sud alle traversate con notte in rifugio.',
-      'In ogni uscita ci prendiamo il tempo di guardare com’è messo il territorio e di raccontarlo a chi viene per la prima volta.',
+      'Camminare è il modo migliore per conoscere queste montagne: i paesi, gli alpeggi e le creste. Dai sentieri facili del versante sud alle traversate con notte in rifugio.',
+      'In ogni uscita ci prendiamo il tempo per conoscere meglio il territorio e per raccontarlo a chi viene per la prima volta.',
     ],
     attivita: [
       {
         nome: 'Escursioni',
-        testo: 'Uscite in giornata, su sentieri adatti anche a chi comincia. Si parte insieme e si torna insieme.',
+        testo: 'Uscite in giornata, su sentieri adatti anche a chi comincia.',
       },
       {
-        nome: 'Traversate',
-        testo: 'Da una valle all’altra lungo i crinali, con il mare da una parte e la Garfagnana dall’altra.',
+        nome: 'Ferrate',
+        testo: 'Le Apuane hanno diverse ferrate, fra cui la ferrata più antica d’Italia.',
       },
       {
         nome: 'Rifugi e bivacchi',
@@ -100,7 +100,7 @@ export const sezioni = [
     photo: { name: 'climb-tizzano', caption: 'Pareti e guglie delle Apuane meridionali' },
     intro: [
       'Placche, spigoli e guglie su calcare e marmo, spesso a pochi chilometri dal mare. D’inverno le stesse montagne cambiano: canali e creste con neve e ghiaccio, con il mare sullo sfondo.',
-      'Proponiamo giornate in falesia, vie lunghe e salite invernali con soci esperti per chi è già autonomo, e con professionisti abilitati per la formazione. In inverno si parte solo con l’attrezzatura giusta e con condizioni buone.',
+      'Partiremo con giornate di arrampicata di gruppo in falesia per chi già arrampica. Valuteremo insieme se eseguire vie lunghe e salite invernali con soci esperti per chi è già autonomo, e con professionisti abilitati per la formazione. In inverno si parte solo con l’attrezzatura giusta e con condizioni buone.',
     ],
     attivita: [
       {
@@ -109,10 +109,12 @@ export const sezioni = [
       },
       {
         nome: 'Vie lunghe',
+        presto: true,
         testo: 'Vie di più tiri su pareti e torri, come il Procinto e le pareti del Monte Altissimo.',
       },
       {
         nome: 'Alpinismo invernale',
+        presto: true,
         testo: 'Canali e creste con neve e ghiaccio, con piccozza e ramponi. Se le condizioni non vanno, si torna indietro.',
       },
     ],

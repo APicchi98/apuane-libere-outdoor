@@ -64,7 +64,10 @@ export default function Sezione({ slug }) {
           <ul className="attivita">
             {d.attivita.map((a) => (
               <li key={a.nome}>
-                <h3>{a.nome}</h3>
+                <h3>
+                  {a.nome}
+                  {a.presto && <span className="presto">Coming soon</span>}
+                </h3>
                 <p>{a.testo}</p>
               </li>
             ))}

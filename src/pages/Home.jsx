@@ -208,8 +208,7 @@ export default function Home() {
             <div className="in-linea">
               <h3>Pettorale o panino in cima?</h3>{' '}
               <p>
-                Siamo affiliati UISP. Con la tessera agonistica corri le gare con i colori dell’associazione; con quella non
-                agonistica vieni alle uscite. Scegli tu.
+                Siamo affiliati UISP. Con la tessera puoi sia gareggiare sia partecipare alle uscite!
               </p>
             </div>
             <Link to="/corriamo" className="btn">

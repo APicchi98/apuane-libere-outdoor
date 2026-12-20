@@ -102,6 +102,13 @@ export function PrimaDiPartire({ e }) {
                 </div>
               ))}
             </dl>
+            <a className="georesq" href="https://www.georesq.it/" target="_blank" rel="noreferrer">
+              <img src={url('/grafica/qr-georesq.svg')} alt="" width="96" height="96" loading="lazy" />
+              <span>
+                <strong>Scarica GeoResQ</strong>
+                Inquadra il codice con il telefono o tocca qui.
+              </span>
+            </a>
             <h3 className="domande__sotto">{fam.titolo}</h3>
             <ul className="zaino">
               {fam.voci.map((v) => (
