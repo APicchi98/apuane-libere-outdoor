@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import Tabella from '../components/Tabella.jsx'
 import { socialLinks } from '../components/Footer.jsx'
-import { adesioni, quota, site } from '../data/site.js'
-import { assicurazione, linkUisp, tessereUisp } from '../data/info.js'
+import { useState } from 'react'
+import { quota, site } from '../data/site.js'
+import { assicurazione, linkUisp } from '../data/info.js'
 import { url } from '../url.js'
 import usePageTitle from '../usePageTitle.js'
 
@@ -12,152 +12,175 @@ const Esterno = ({ href, children }) => (
   </a>
 )
 
-export default function Contatti() {
-  usePageTitle('Contatti', 'Contatti, dati dell’associazione, tessere e assicurazione di Apuane Libere Outdoor ASD.')
+function CopiaMail({ mail }) {
+  const [fatto, setFatto] = useState(false)
+  const copia = async () => {
+    try {
+      await navigator.clipboard.writeText(mail)
+      setFatto(true)
+      setTimeout(() => setFatto(false), 2000)
+    } catch {
+      // Browser senza appunti: l'indirizzo resta selezionabile.
+    }
+  }
+  return (
+    <button type="button" className="btn btn--bordo" onClick={copia}>
+      {fatto ? 'Copiato' : 'Copia l’indirizzo'}
+      <span className="visually-hidden" role="status">
+        {fatto ? 'Indirizzo email copiato' : ''}
+      </span>
+    </button>
+  )
+}
 
-  const recapiti = [
-    ...(site.email ? [['Email', <a key="e" href={`mailto:${site.email}`}>{site.email}</a>]] : []),
+// Elenco etichetta / valore: due colonne su schermo largo, una sotto l'altra su telefono.
+function Voci({ voci }) {
+  return (
+    <dl className="voci">
+      {voci.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export default function Contatti() {
+  usePageTitle('Contatti', 'Contatti, dati dell’associazione, tessera e assicurazione di Apuane Libere Outdoor ASD.')
+
+  const canali = [
     ...socialLinks().map((s) => [s.label, <Esterno key={s.label} href={s.href}>Apri {s.label}</Esterno>]),
     ...(site.gruppoWhatsapp ? [['Gruppo', <Esterno key="g" href={site.gruppoWhatsapp}>Entra nel gruppo WhatsApp</Esterno>]] : []),
-    ...(site.newsletter ? [['Newsletter', <Esterno key="n" href={site.newsletter}>Iscriviti: uscite, gare e iscrizioni via email</Esterno>]] : []),
+    ...(site.newsletter ? [['Newsletter', <Esterno key="n" href={site.newsletter}>Uscite, gare e iscrizioni via email</Esterno>]] : []),
   ]
   const dati = [
     ['Nome', site.legalName],
     ['Forma', 'Associazione sportiva dilettantistica'],
-    ['Fondazione', '13 dicembre 2026, nove soci fondatori'],
+    ['Fondata', '13 dicembre 2026, da nove soci'],
     ['Affiliazione', 'UISP, Unione Italiana Sport Per tutti'],
     ...(site.sede ? [['Sede', site.sede]] : []),
     ...(site.codiceFiscale ? [['Codice fiscale', site.codiceFiscale]] : []),
     ...(site.statuto ? [['Statuto', <a key="st" href={url(`/documenti/${site.statuto}`)} target="_blank" rel="noreferrer">Scarica lo statuto (PDF)</a>]] : []),
-    [
-      'Apuane Libere ODV',
-      <span key="p">
-        Associazione separata, con cui condividiamo finalità e scopi. <Esterno href={site.partner.url}>Vai al sito</Esterno>
-      </span>,
-    ],
   ]
 
   return (
     <>
       <section className="testa testa--soci">
         <div className="container testa__testo">
-          <h1>Contatti</h1>
+          <div>
+            <h1>Contatti.</h1>
+            <p>Per uscite, gare e tesseramento scrivici: risponde un socio.</p>
+          </div>
           <nav className="indice" aria-label="In questa pagina">
-            <Link to="#associazione">Associazione</Link>
-            <Link to="#tessere">Tessere</Link>
-            <Link to="#assicurazione">Assicurazione</Link>
+            <a href="#associazione">Associazione</a>
+            <a href="#tessera">Tessera</a>
+            <a href="#assicurazione">Assicurazione</a>
           </nav>
         </div>
       </section>
 
-      <section className="blocco" id="associazione">
-        <div className="container blocco__due">
-          <div>
+      <section className="blocco contatti">
+        <div className="container contatti__riga">
+          <div className="riquadro riquadro--scrivi">
             <h2>Scrivici</h2>
-            {recapiti.length ? (
-              <dl className="dati dati--tab">
-                {recapiti.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
+            {site.email ? (
+              <>
+                <a className="contatti__mail" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+                <p className="contatti__azioni">
+                  <a className="btn" href={`mailto:${site.email}`}>
+                    Scrivi una mail
+                  </a>
+                  <CopiaMail mail={site.email} />
+                </p>
+              </>
             ) : (
-              <p className="postilla">L’associazione è appena nata: email e canali social saranno pubblicati qui.</p>
+              <p>L’indirizzo email sarà pubblicato qui.</p>
             )}
+            {canali.length > 0 && <Voci voci={canali} />}
           </div>
-          <div>
+
+          <div className="riquadro" id="associazione">
             <h2>L’associazione</h2>
-            <dl className="dati dati--tab">
-              {dati.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <Voci voci={dati} />
+            <p className="riquadro__nota">
+              Siamo un ente separato da <Esterno href={site.partner.url}>Apuane Libere ODV</Esterno>, con cui condividiamo
+              finalità e scopi.
+            </p>
           </div>
         </div>
       </section>
 
-      {site.direttivo.length > 0 && (
-        <section className="blocco" id="direttivo">
-          <div className="container">
-            <h2>Consiglio direttivo</h2>
-            <Tabella
-              titolo="Consiglio direttivo"
-              colonne={['Ruolo', 'Nome', 'Di cosa si occupa']}
-              righe={site.direttivo.map((d) => ({ id: d.ruolo + d.nome, celle: [d.ruolo, d.nome, d.cura || ''] }))}
-            />
-            <p className="postilla">Il Consiglio direttivo approva le richieste di adesione. Se una richiesta è respinta, la quota viene restituita.</p>
+      <section className="blocco blocco--ghiaia" id="tessera">
+        <div className="container tessera">
+          <div className="tessera__prezzo">
+            <h2>Tessera socio</h2>
+            <p className="tessera__cifra">
+              <b>{quota.importo}&nbsp;€</b>
+              <span>stagione {quota.stagione}</span>
+            </p>
+            <p>Una sola tessera per tutti, per le uscite e per le gare. Vale fino al {quota.fino}.</p>
+            <Link to="/associati" className="btn btn--giallo">
+              Diventa socio <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        </section>
-      )}
-
-      <section className="blocco blocco--ghiaia" id="tessere">
-        <div className="container">
-          <div className="titolo">
-            <h2>Tessere</h2>
-            <Link to="/associati">Come iscriversi</Link>
+          <div className="tessera__dettagli">
+            <h3>Cosa comprende</h3>
+            <ul className="spunte">
+              {quota.comprende.map(([t, d]) => (
+                <li key={t}>
+                  <strong>{t}.</strong> {d}
+                </li>
+              ))}
+            </ul>
+            <h3>Certificato medico</h3>
+            <p>Per le gare serve il certificato agonistico. Per le uscite ti diciamo noi quale serve.</p>
           </div>
-          <h3>Adesione all’associazione</h3>
-          <Tabella
-            titolo="Modalità di adesione all’associazione"
-            colonne={['Adesione', 'Per chi', 'Certificato medico', 'Quota']}
-            righe={adesioni.map((a) => ({ id: a.id, celle: [a.nome, a.testo, a.certificato, `${quota.importo} €`] }))}
-          />
-          <h3>Tessere UISP</h3>
-          <Tabella
-            titolo="Tipi di tessera UISP"
-            colonne={['Tessera', 'Nome', 'A chi spetta']}
-            righe={tessereUisp.map((t) => ({ id: t.sigla, celle: [t.sigla, t.nome, t.chi] }))}
-          />
-          <p className="postilla">Il tipo di tessera UISP dipende dall’età e dal ruolo. Te lo indichiamo noi al momento dell’iscrizione.</p>
         </div>
       </section>
 
       <section className="blocco" id="assicurazione">
         <div className="container">
           <h2 className="in-linea titolo">
-            Assicurazione. <span>Norme UISP, stagione 2026-2027.</span>
+            Assicurazione. <span>Norme UISP, stagione {quota.stagione}.</span>
           </h2>
-          <dl className="dati dati--tab dati--larga">
+          <ul className="coperture">
             {assicurazione.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
+              <li key={k}>
+                <h3>{k}</h3>
+                <p>{v}</p>
+              </li>
             ))}
-            <div>
-              <dt>Documenti</dt>
-              <dd>
-                {linkUisp.map((l, i) => (
-                  <span key={l.url}>
-                    {i > 0 && ', '}
-                    <Esterno href={l.url}>{l.nome}</Esterno>
-                  </span>
-                ))}
-              </dd>
-            </div>
-          </dl>
-          <p className="postilla">Questa è una sintesi. Valgono sempre le condizioni di polizza pubblicate dalla UISP.</p>
+          </ul>
+          <p className="postilla">
+            Questa è una sintesi: valgono sempre le condizioni di polizza della UISP.{' '}
+            {linkUisp.map((l, i) => (
+              <span key={l.url}>
+                {i > 0 && ' · '}
+                <Esterno href={l.url}>{l.nome}</Esterno>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
       <section className="blocco blocco--crediti" id="crediti">
-        <div className="container">
+        <div className="container crediti">
           <h2>Crediti</h2>
           <p>
-            Foto: {site.fotografo ? `© ${site.fotografo}, tutti i diritti riservati` : 'archivio dei soci di Apuane Libere Outdoor'}.
-            Non si possono riprodurre senza autorizzazione.
+            <strong>Foto.</strong>{' '}
+            {site.fotografo ? `© ${site.fotografo}, tutti i diritti riservati` : 'Archivio dei soci di Apuane Libere Outdoor'}. Non
+            si possono riprodurre senza autorizzazione.
           </p>
           <p>
-            Panorama, carte e profili sono elaborati dal modello altimetrico{' '}
-            <Esterno href="https://tinitaly.pi.ingv.it/">TINITALY 1.1</Esterno> (INGV, CC BY 4.0) e da Copernicus GLO-30 (©
-            DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, forniti nell’ambito di Copernicus da Unione
-            Europea ed ESA). Vette e sentieri: ©{' '}
-            <Esterno href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Esterno>, licenza ODbL.
+            <strong>Mappe e profili.</strong> Elaborati dal modello altimetrico{' '}
+            <Esterno href="https://tinitaly.pi.ingv.it/">TINITALY 1.1</Esterno> (INGV, CC BY 4.0) e da Copernicus GLO-30 (© DLR
+            e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, forniti nell’ambito di Copernicus da Unione Europea ed
+            ESA). Vette e sentieri: © <Esterno href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Esterno>,
+            licenza ODbL.
           </p>
         </div>
       </section>

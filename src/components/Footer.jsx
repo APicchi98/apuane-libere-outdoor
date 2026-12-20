@@ -85,9 +85,11 @@ export default function Footer() {
           <Link to="/note-legali">Note legali</Link>
         </nav>
         <p className="container footer__fonti">
-          © {new Date().getFullYear()} {site.legalName}
-          {site.codiceFiscale && <>, C.F. {site.codiceFiscale}</>}. Foto: {site.fotografo ? `© ${site.fotografo}` : 'archivio dei soci'}. Mappe e
-          profili: INGV, Copernicus, © OpenStreetMap contributors. <Link to="/contatti#crediti">Crediti</Link>
+          <span>
+            © {new Date().getFullYear()} {site.legalName}
+            {site.codiceFiscale && <> · C.F. {site.codiceFiscale}</>}
+          </span>
+          <Link to="/contatti#crediti">Crediti foto e mappe</Link>
         </p>
       </div>
     </footer>

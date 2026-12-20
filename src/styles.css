@@ -1,3 +1,10 @@
+/* Nel font Overpass il punto centrale (·) è largo zero e si attacca alle parole: lo prendiamo da un font di sistema. */
+@font-face {
+  font-family: 'Punto';
+  src: local('Segoe UI'), local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto');
+  unicode-range: U+00B7;
+}
+
 /* Apuane Libere Outdoor
    I colori sono quelli della guida logo (dicembre 2026): turchese, marrone, giallo, bianco.
    Il rosso è quello dei segnavia e si usa solo per i percorsi sulle carte. */
@@ -32,7 +39,7 @@ body {
   margin: 0;
   background: var(--marmo);
   color: var(--marrone);
-  font: 400 18px/1.6 'Overpass Variable', 'Segoe UI', sans-serif;
+  font: 400 18px/1.6 'Punto', 'Overpass Variable', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -2466,7 +2473,7 @@ figcaption {
 }
 
 .copia code {
-  font: 700 16px/1.4 'Overpass Variable', 'Segoe UI', sans-serif;
+  font: 700 16px/1.4 'Punto', 'Overpass Variable', 'Segoe UI', sans-serif;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
 }
@@ -2477,7 +2484,7 @@ figcaption {
   border-radius: 999px;
   background: none;
   color: var(--link);
-  font: 700 13px/1.4 'Overpass Variable', 'Segoe UI', sans-serif;
+  font: 700 13px/1.4 'Punto', 'Overpass Variable', 'Segoe UI', sans-serif;
   cursor: pointer;
 }
 
@@ -3748,4 +3755,297 @@ figcaption {
 .georesq strong {
   display: block;
   font-size: 18px;
+}
+
+/* ─── Contatti ─── */
+.footer__fonti {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.contatti__riga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+.riquadro {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--filo), 0 10px 26px rgb(55 41 12 / 6%);
+  scroll-margin-top: 90px;
+}
+
+.riquadro h2 {
+  margin-bottom: 18px;
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+
+.riquadro--scrivi {
+  background: var(--marrone);
+  color: var(--marmo);
+}
+
+.riquadro--scrivi a:not(.btn) {
+  color: var(--turchese);
+}
+
+.contatti__mail {
+  display: block;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contatti__mail:hover {
+  text-decoration: underline;
+}
+
+.contatti__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.riquadro--scrivi .btn {
+  background: var(--giallo);
+  color: var(--marrone);
+}
+
+.riquadro--scrivi .btn--bordo {
+  background: transparent;
+  color: var(--marmo);
+  box-shadow: inset 0 0 0 2px var(--marmo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.riquadro--scrivi .voci {
+  margin-top: 24px;
+  border-color: rgb(247 248 245 / 20%);
+}
+
+.voci {
+  border-top: 1px solid var(--ghiaia);
+}
+
+.voci > div {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ghiaia);
+}
+
+.riquadro--scrivi .voci > div {
+  border-color: rgb(247 248 245 / 20%);
+}
+
+.voci dt {
+  color: var(--marrone-2);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.voci dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.riquadro__nota {
+  margin-top: 18px;
+  color: var(--marrone-2);
+  font-size: 15px;
+}
+
+/* Tessera */
+.tessera {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  scroll-margin-top: 90px;
+}
+
+.tessera__prezzo {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 14px;
+  background: var(--turchese);
+}
+
+.tessera__prezzo h2 {
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+
+.tessera__cifra {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 14px;
+}
+
+.tessera__cifra b {
+  font-size: clamp(64px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.tessera__cifra span {
+  font-weight: 700;
+}
+
+.tessera__prezzo .btn {
+  margin-top: 20px;
+}
+
+.tessera__dettagli h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.tessera__dettagli h3 + p {
+  color: var(--marrone-2);
+}
+
+.tessera__dettagli ul + h3 {
+  margin-top: 28px;
+}
+
+.spunte li {
+  position: relative;
+  padding: 10px 0 10px 32px;
+  border-bottom: 1px solid var(--filo);
+}
+
+.spunte li::before {
+  content: '✓';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  color: var(--link);
+  font-weight: 800;
+}
+
+/* Assicurazione */
+.coperture {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.coperture li {
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--ghiaia);
+}
+
+.coperture li:nth-child(5):last-child {
+  grid-column: span 2;
+}
+
+.coperture h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.coperture p {
+  color: var(--marrone-2);
+  font-size: 16px;
+}
+
+#assicurazione .postilla {
+  margin-top: 20px;
+}
+
+/* Crediti */
+.crediti > * {
+  max-width: 900px;
+}
+
+.crediti h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.crediti p {
+  margin-top: 8px;
+  color: var(--marrone-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .contatti__riga,
+  .tessera {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .voci > div {
+    grid-template-columns: 1fr;
+  }
+
+  .voci dt {
+    font-size: 12px;
+  }
+
+  .contatti__azioni .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+#assicurazione .postilla {
+  color: var(--marrone-2);
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .coperture {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .coperture li:nth-child(5):last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .coperture {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--ghiaia);
+  }
+
+  .coperture li {
+    padding: 14px 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--ghiaia);
+  }
+
+  .contatti__mail {
+    font-size: 18px;
+  }
+
+  .testa--soci .indice {
+    gap: 4px 18px;
+  }
 }

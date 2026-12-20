@@ -52,10 +52,10 @@ export const quota = {
   fino: '31 agosto 2027',
   // ⚠️ DA CONFERMARE con il direttivo: cosa copre esattamente la quota.
   comprende: [
-    ['Tessera UISP', 'Agonistica o non agonistica, a tua scelta, valida fino a fine stagione.'],
+    ['Tessera UISP', 'Una sola tessera per uscite e gare, valida fino a fine stagione.'],
     ['Assicurazione infortuni', 'Abbinata alla tessera UISP, per le attività dell’associazione.'],
     ['Uscite sociali', 'Corsa, trekking e roccia, tutto l’anno.'],
-    ['Gare con i nostri colori', 'Con la tessera agonistica e il certificato medico.'],
+    ['Gare con i nostri colori', 'Con il certificato medico agonistico.'],
   ],
 }
 
