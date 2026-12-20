@@ -2897,7 +2897,7 @@ figcaption {
   gap: 10px;
 }
 
-/* ─── Home rinnovata (dicembre 2026): prima schermata, schede, numeri, chiusura ─── */
+/* ─── Home rinnovata (dicembre 2026): prima schermata, schede, chiusura ─── */
 
 .btn--bordo {
   background: transparent;
@@ -3334,65 +3334,6 @@ figcaption {
   }
 }
 
-/* Numeri */
-.numeri {
-  padding: clamp(56px, 7vw, 96px) 0;
-  background: var(--marrone);
-  color: var(--marmo);
-}
-
-.numeri__riga {
-  display: grid;
-  grid-template-columns: 1.7fr repeat(3, 1fr);
-  gap: 32px;
-  align-items: end;
-}
-
-.numeri p b {
-  display: inline-block;
-  color: var(--giallo);
-  font-size: clamp(54px, 5.4vw, 80px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  font-variant-numeric: tabular-nums;
-}
-
-.numeri p > span {
-  display: block;
-  margin-top: 12px;
-  opacity: 0.85;
-}
-
-.numeri .numeri__quota b {
-  color: var(--turchese);
-  font-size: clamp(48px, 5.6vw, 84px);
-}
-
-.numeri__salto {
-  white-space: nowrap;
-}
-
-.contatore--fine {
-  animation: rimbalzo 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
-}
-
-@keyframes rimbalzo {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@media (max-width: 900px) {
-  .numeri__riga {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .numeri__quota {
-    grid-column: 1 / -1;
-  }
-}
-
 /* Prima volta */
 .prima-volta h2 span {
   color: var(--marrone-2);
@@ -3770,8 +3711,4 @@ figcaption {
     margin-top: 3px;
     line-height: 1.3;
   }
-}
-
-.numeri__salto > b:first-child {
-  margin-right: 0.22em;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import Altimetro from '../components/Altimetro.jsx'
@@ -8,12 +8,10 @@ import { Avviso, LogoGara, ProfiloPiccolo, Vuoto, km, metri, presenze } from '..
 import { Difficolta } from '../components/Uscire.jsx'
 import { giorno, mese, prossimi, settimana } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
-import { vette } from '../data/rilievi.js'
 import { quota, site } from '../data/site.js'
 import { sezioni } from '../data/disciplines.js'
 import usePageTitle from '../usePageTitle.js'
 
-const cima = vette.reduce((a, v) => (v.quota > a.quota ? v : a))
 const sezioneDi = (e) => sezioni.find((s) => s.discipline.includes(e.disciplina))
 const parete = (e) => e.disciplina === 'arrampicata'
 
@@ -23,44 +21,6 @@ function mancano(data) {
   oggi.setHours(0, 0, 0, 0)
   const n = Math.round((new Date(`${data}T00:00:00`) - oggi) / 864e5)
   return n <= 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} giorni`
-}
-
-// Numero che conta da zero quando entra nello schermo.
-function Contatore({ a, dopo = '' }) {
-  const ref = useRef(null)
-  const [n, setN] = useState(a)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    setN(0)
-    let giro = 0
-    const oss = new IntersectionObserver(
-      ([v]) => {
-        if (!v.isIntersecting) return
-        oss.disconnect()
-        const t0 = performance.now()
-        const passo = (t) => {
-          const k = Math.min(1, (t - t0) / 1200)
-          setN(Math.round(a * (1 - Math.pow(1 - k, 3))))
-          if (k < 1) giro = requestAnimationFrame(passo)
-          else el.classList.add('contatore--fine')
-        }
-        giro = requestAnimationFrame(passo)
-      },
-      { threshold: 0.6 },
-    )
-    oss.observe(el)
-    return () => {
-      oss.disconnect()
-      cancelAnimationFrame(giro)
-    }
-  }, [a])
-  return (
-    <b ref={ref} className="contatore">
-      {metri(n)}
-      {dopo}
-    </b>
-  )
 }
 
 function Dati({ e }) {
@@ -288,29 +248,6 @@ export default function Home() {
           ) : (
             <p className="sale__niente">Niente in programma per ora. Guarda il resto del calendario.</p>
           )}
-        </div>
-      </section>
-
-      <section className="numeri">
-        <div className="container numeri__riga">
-          <p className="numeri__quota">
-            <span className="numeri__salto">
-              <b>0 →</b> <Contatore a={cima.quota} dopo={'\u00a0m'} />
-            </span>
-            <span>Dal mare al {cima.nome}. La salita di casa.</span>
-          </p>
-          <p>
-            <Contatore a={9} />
-            <span>soci fondatori, 13 dicembre 2026</span>
-          </p>
-          <p>
-            <Contatore a={sezioni.length} />
-            <span>famiglie: corsa, trekking, roccia</span>
-          </p>
-          <p>
-            <Contatore a={lista.length} />
-            <span>appuntamenti in calendario</span>
-          </p>
         </div>
       </section>
 
