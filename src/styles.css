@@ -4070,101 +4070,6 @@ main .in-linea > p {
   font-size: var(--t-lead);
 }
 
-/* ─────────────────────────────────────────────────────────────
-   Curve di livello (public/grafica/curve*.svg, script scripts/curve-di-livello.py)
-   .curve      sul blocco: linee marroni sul fondo chiaro
-   .curve-foto sulla cornice di una foto: le stesse linee, bianche, sopra la foto
-   Lo sfondo è fisso rispetto alla finestra, così le linee passano dal fondo
-   alla foto senza interrompersi.
-   ───────────────────────────────────────────────────────────── */
-.curve {
-  position: relative;
-  isolation: isolate;
-}
-
-.curve::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('/grafica/curve-scure.svg') center / cover fixed;
-  opacity: 0.11;
-  pointer-events: none;
-}
-
-.curve-foto {
-  position: relative;
-}
-
-.curve-foto::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: url('/grafica/curve.svg') center / cover fixed;
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-/* Telefoni: lo sfondo fisso non è supportato ovunque, le linee restano agganciate al blocco */
-@media (max-width: 800px), (hover: none) {
-  .curve::before,
-  .curve-foto::after {
-    background-attachment: scroll;
-    background-size: 900px auto;
-  }
-}
-
-@media print {
-  .curve::before,
-  .curve-foto::after {
-    display: none;
-  }
-}
-
-/* Le scritte sopra le foto restano sopra le curve */
-.curve-foto > :not(img) {
-  z-index: 2;
-}
-
-.fotona.curve-foto > .fotona__sopra {
-  z-index: 2;
-}
-
-/* Chiusura della home: le curve sulla foto, sotto le scritte */
-.chiusura::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: url('/grafica/curve.svg') center / cover fixed;
-  opacity: 0.22;
-  pointer-events: none;
-}
-
-@media (max-width: 800px), (hover: none) {
-  .chiusura::before {
-    background-attachment: scroll;
-    background-size: 900px auto;
-  }
-}
-
-.chiusura__riga {
-  z-index: 2;
-}
-
-/* Altimetro: l'etichetta della quota compare solo dove c'è margine libero, così non copre i testi */
-@media (max-width: 1440px) {
-  .altimetro:not(.altimetro--vetta) .altimetro__segno {
-    display: none;
-  }
-
-  .altimetro {
-    right: 6px;
-    width: 8px;
-  }
-}
-
 /* WhatsApp: pulsante con il logo, QR in Contatti e nel piè di pagina */
 .btn--wa {
   display: inline-flex;
@@ -4259,7 +4164,15 @@ main .fotona__sopra .in-linea {
   line-height: 1.06;
 }
 
-.cave--testa.curve-foto > .cave__testo {
-  position: relative;
-  z-index: 2;
+
+/* Altimetro: l'etichetta della quota compare solo dove c'è margine libero, così non copre i testi */
+@media (max-width: 1440px) {
+  .altimetro:not(.altimetro--vetta) .altimetro__segno {
+    display: none;
+  }
+
+  .altimetro {
+    right: 6px;
+    width: 8px;
+  }
 }

@@ -53,7 +53,7 @@ function Scheda({ e }) {
   return (
     <li>
       <Link to={`/calendario/${e.slug}`} className={`scheda scheda--${gara ? 'gara' : 'uscita'}`}>
-        <span className="scheda__foto curve-foto">
+        <span className="scheda__foto">
           {gara ? <LogoGara e={e} className="scheda__logo" /> : <Img name={e.foto} alt="" sizes="(max-width: 800px) 100vw, 33vw" />}
           <span className="scheda__tag">{gara ? 'Gara' : s ? s.famiglia : 'Uscita'}</span>
           <span className="giorno">
@@ -140,14 +140,14 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="blocco curve">
+      <section className="blocco">
         <div className="container">
           <h2 className="visually-hidden">Le attività</h2>
           <ul className="porte">
             {sezioni.map((s) => (
               <li key={s.slug}>
                 <Link to={`/${s.slug}`}>
-                  <span className="porte__foto curve-foto">
+                  <span className="porte__foto">
                     <Img name={s.cover} alt="" sizes="(max-width: 800px) 100vw, 33vw" />
                     <span className="porte__sopra">
                       <span className="porte__famiglia">{s.famiglia}</span>
@@ -174,7 +174,7 @@ export default function Home() {
       </section>
 
       <Avviso />
-      <section className="blocco curve" id="appuntamenti">
+      <section className="blocco" id="appuntamenti">
         <div className="container">
           <div className="sale">
             <div>
