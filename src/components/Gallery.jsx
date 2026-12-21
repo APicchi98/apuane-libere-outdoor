@@ -22,7 +22,7 @@ export default function Gallery({ items }) {
           const r = images[it.name].w / images[it.name].h
           return (
             <figure key={it.name} style={{ '--r': r }}>
-              <button onClick={() => setIndex(i)} aria-label={`Ingrandisci: ${it.caption}`}>
+              <button className="curve-foto" onClick={() => setIndex(i)} aria-label={`Ingrandisci: ${it.caption}`}>
                 <Img name={it.name} alt={it.caption} sizes="(max-width: 700px) 100vw, 45vw" />
               </button>
               <figcaption>{it.caption}</figcaption>

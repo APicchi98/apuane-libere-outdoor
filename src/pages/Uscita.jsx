@@ -98,7 +98,7 @@ export default function Uscita({ e }) {
         <Profilo percorso={p} titolo={`Profilo di ${e.titolo}`} punti={punti} {...scala(p.pts)} />
       </section>
 
-      <figure className="fotona">
+      <figure className="fotona curve-foto">
         <Img name={e.foto} alt={`${nome} sulle Alpi Apuane`} />
       </figure>
 

@@ -38,7 +38,7 @@ export default function Sezione({ slug }) {
 
   return (
     <>
-      <figure className="fotona fotona--titolo">
+      <figure className="fotona fotona--titolo curve-foto">
         <Img name={d.photo.name} alt={d.photo.caption} priority />
         <div className="fotona__sopra">
           <div className="container">
@@ -58,7 +58,7 @@ export default function Sezione({ slug }) {
         </div>
       </section>
 
-      <section className="sezione sezione--attaccata">
+      <section className="sezione sezione--attaccata curve">
         <div className="container">
           <h2 className="attivita__titolo">Cosa facciamo</h2>
           <ul className="attivita">
@@ -103,7 +103,7 @@ export default function Sezione({ slug }) {
         </section>
       )}
 
-      <section className="sezione sezione--attaccata">
+      <section className="sezione sezione--attaccata curve">
         <div className="container">
           <Gallery items={d.gallery.map((name) => ({ name, caption: captions[name] }))} />
         </div>

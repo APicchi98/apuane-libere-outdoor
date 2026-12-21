@@ -188,7 +188,7 @@ export default function Associati() {
         </div>
       </section>
 
-      <section className="sezione">
+      <section className="sezione curve">
         <div className="container due">
           <div>
             <h2>Come funziona</h2>
@@ -202,7 +202,7 @@ export default function Associati() {
               ))}
             </ol>
           </div>
-          <figure>
+          <figure className="curve-foto">
             <Img name="trail-sella-traverso" alt="Sentiero in quota sotto il Passo Sella" sizes="(max-width: 900px) 100vw, 45vw" />
             <figcaption>Il traverso sotto il Passo Sella</figcaption>
           </figure>

@@ -42,7 +42,7 @@ export default function Ideali() {
 
   return (
     <>
-      <section className="cave cave--testa">
+      <section className="cave cave--testa curve-foto">
         <div className="container cave__testo">
           <h1>Facciamo sport su montagne che vengono scavate</h1>
           <div className="testo">
@@ -112,7 +112,7 @@ export default function Ideali() {
         </div>
       </section>
 
-      <section className="sezione">
+      <section className="sezione curve">
         <div className="container">
           <h2 className="in-linea titolo">
             Quello che si vede dall’alto. <span>Cave, ravaneti e strade di arroccamento fotografati dai soci.</span>
@@ -121,7 +121,7 @@ export default function Ideali() {
         </div>
       </section>
 
-      <section className="sezione sezione--attaccata">
+      <section className="sezione sezione--attaccata curve">
         <div className="container">
           <h2 className="in-linea titolo">
             Le mobilitazioni. <span>Momenti delle manifestazioni per la difesa delle Apuane.</span>

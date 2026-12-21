@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { socialLinks } from '../components/Footer.jsx'
+import { IconaWhatsApp, socialLinks } from '../components/Footer.jsx'
 import { useState } from 'react'
 import { quota, site } from '../data/site.js'
 import { assicurazione, linkUisp } from '../data/info.js'
@@ -52,7 +52,6 @@ export default function Contatti() {
 
   const canali = [
     ...socialLinks().map((s) => [s.label, <Esterno key={s.label} href={s.href}>Apri {s.label}</Esterno>]),
-    ...(site.gruppoWhatsapp ? [['Gruppo', <Esterno key="g" href={site.gruppoWhatsapp}>Entra nel gruppo WhatsApp</Esterno>]] : []),
     ...(site.newsletter ? [['Newsletter', <Esterno key="n" href={site.newsletter}>Uscite, gare e iscrizioni via email</Esterno>]] : []),
   ]
   const dati = [
@@ -99,6 +98,20 @@ export default function Contatti() {
               </>
             ) : (
               <p>L’indirizzo email sarà pubblicato qui.</p>
+            )}
+            {site.gruppoWhatsapp && (
+              <div className="gruppo-wa">
+                <img src={url('/grafica/qr-whatsapp.svg')} alt="Codice QR per entrare nel gruppo WhatsApp" width="132" height="132" />
+                <div>
+                  <h3>
+                    <IconaWhatsApp size={24} /> Gruppo WhatsApp
+                  </h3>
+                  <p>Uscite, gare e avvisi. Inquadra il codice o tocca il pulsante.</p>
+                  <a className="btn btn--wa" href={site.gruppoWhatsapp} target="_blank" rel="noreferrer">
+                    <IconaWhatsApp size={20} /> Entra nel gruppo
+                  </a>
+                </div>
+              </div>
             )}
             {canali.length > 0 && <Voci voci={canali} />}
           </div>

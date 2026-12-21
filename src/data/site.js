@@ -11,7 +11,7 @@ export const site = {
   // Senza `email` il modulo di iscrizione non si può inviare.
   email: 'apuanelibereoutdoor@gmail.com',
   whatsapp: '', // es. '393331234567' (prefisso internazionale, senza + e spazi)
-  gruppoWhatsapp: '', // link di invito, es. 'https://chat.whatsapp.com/...'
+  gruppoWhatsapp: 'https://chat.whatsapp.com/IIwCQyfmM7S3Hw8gvURuzb', // link di invito al gruppo (QR in public/grafica/qr-whatsapp.svg)
   instagram: '', // es. 'https://www.instagram.com/apuanelibereoutdoor/'
   facebook: '', // es. 'https://www.facebook.com/apuanelibereoutdoor'
   youtube: '',

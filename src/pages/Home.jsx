@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
+import { IconaWhatsApp } from '../components/Footer.jsx'
 import Altimetro from '../components/Altimetro.jsx'
 import { Catena, quotaM } from '../components/Graphics.jsx'
 import { Striscia } from '../components/Tesseramento.jsx'
@@ -15,14 +16,6 @@ import { url } from '../url.js'
 
 const sezioneDi = (e) => sezioni.find((s) => s.discipline.includes(e.disciplina))
 const parete = (e) => e.disciplina === 'arrampicata'
-
-// Giorni che mancano a una data (AAAA-MM-GG), a mezzanotte.
-function mancano(data) {
-  const oggi = new Date()
-  oggi.setHours(0, 0, 0, 0)
-  const n = Math.round((new Date(`${data}T00:00:00`) - oggi) / 864e5)
-  return n <= 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} giorni`
-}
 
 function Dati({ e }) {
   const p = percorsi[e.percorso]
@@ -53,39 +46,6 @@ function Dati({ e }) {
   )
 }
 
-// Riquadro della prossima uscita sociale, nella prima schermata.
-function Prossima({ e }) {
-  const s = sezioneDi(e)
-  return (
-    <Link to={`/calendario/${e.slug}`} className="prossima scheda">
-      <span className="scheda__foto">
-        <Img name={e.foto} alt="" sizes="420px" />
-        <span className="scheda__tag">Prossima uscita</span>
-        <span className="scheda__conto">{mancano(e.data)}</span>
-      </span>
-      <span className="scheda__corpo">
-        <span className="prossima__occhiello">
-          Prossima uscita{s ? `, ${s.famiglia.toLowerCase()}` : ''} · {mancano(e.data)}
-        </span>
-        <span className="scheda__testa">
-          <span className="giorno">
-            <b>{giorno(e)}</b>
-            {mese(e).slice(0, 3)}
-          </span>
-          <span>
-            <strong className="scheda__titolo">{e.titolo}</strong>
-            <span className="scheda__dove">
-              {e.luogo}, {settimana(e)}
-            </span>
-          </span>
-        </span>
-        <ProfiloPiccolo nome={e.percorso} />
-        <Dati e={e} />
-      </span>
-    </Link>
-  )
-}
-
 // Scheda di un appuntamento: uscita sociale o gara.
 function Scheda({ e }) {
   const s = sezioneDi(e)
@@ -93,7 +53,7 @@ function Scheda({ e }) {
   return (
     <li>
       <Link to={`/calendario/${e.slug}`} className={`scheda scheda--${gara ? 'gara' : 'uscita'}`}>
-        <span className="scheda__foto">
+        <span className="scheda__foto curve-foto">
           {gara ? <LogoGara e={e} className="scheda__logo" /> : <Img name={e.foto} alt="" sizes="(max-width: 800px) 100vw, 33vw" />}
           <span className="scheda__tag">{gara ? 'Gara' : s ? s.famiglia : 'Uscita'}</span>
           <span className="giorno">
@@ -143,10 +103,8 @@ const filtri = [
 export default function Home() {
   usePageTitle('', 'Apuane Libere Outdoor ASD: corsa in montagna, trekking, arrampicata e alpinismo sulle Alpi Apuane. Affiliata UISP, partecipiamo alle gare.')
   const lista = prossimi()
-  const prossima = lista.find((e) => e.tipo !== 'gara')
   const [filtro, setFiltro] = useState('tutto')
   const visibili = lista.filter(filtri.find(([id]) => id === filtro)[2])
-  const scrivici = site.whatsapp ? `https://wa.me/${site.whatsapp}` : site.email ? `mailto:${site.email}` : ''
 
   return (
     <>
@@ -180,23 +138,16 @@ export default function Home() {
             <span>Da quota zero.</span>
           </span>
         </p>
-        {prossima && (
-          <div className="casa__prossima">
-            <div className="container">
-              <Prossima e={prossima} />
-            </div>
-          </div>
-        )}
       </section>
 
-      <section className="blocco">
+      <section className="blocco curve">
         <div className="container">
           <h2 className="visually-hidden">Le attività</h2>
           <ul className="porte">
             {sezioni.map((s) => (
               <li key={s.slug}>
                 <Link to={`/${s.slug}`}>
-                  <span className="porte__foto">
+                  <span className="porte__foto curve-foto">
                     <Img name={s.cover} alt="" sizes="(max-width: 800px) 100vw, 33vw" />
                     <span className="porte__sopra">
                       <span className="porte__famiglia">{s.famiglia}</span>
@@ -223,7 +174,7 @@ export default function Home() {
       </section>
 
       <Avviso />
-      <section className="blocco" id="appuntamenti">
+      <section className="blocco curve" id="appuntamenti">
         <div className="container">
           <div className="sale">
             <div>
@@ -315,10 +266,16 @@ export default function Home() {
               <Link to="/associati" className="btn btn--giallo">
                 Diventa socio <span aria-hidden="true">→</span>
               </Link>
-              {scrivici && (
-                <a href={scrivici} className="btn btn--bordo btn--bianco" {...(site.whatsapp ? { target: '_blank', rel: 'noreferrer' } : {})}>
-                  {site.whatsapp ? 'Scrivici su WhatsApp' : 'Scrivici'}
+              {site.gruppoWhatsapp ? (
+                <a href={site.gruppoWhatsapp} className="btn btn--bordo btn--bianco btn--wa" target="_blank" rel="noreferrer">
+                  <IconaWhatsApp size={20} /> Gruppo WhatsApp
                 </a>
+              ) : (
+                site.email && (
+                  <a href={`mailto:${site.email}`} className="btn btn--bordo btn--bianco">
+                    Scrivici
+                  </a>
+                )
               )}
             </p>
           </div>
