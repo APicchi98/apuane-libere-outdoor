@@ -11,6 +11,7 @@ import { percorsi } from '../data/percorsi.js'
 import { quota, site } from '../data/site.js'
 import { sezioni } from '../data/disciplines.js'
 import usePageTitle from '../usePageTitle.js'
+import { url } from '../url.js'
 
 const sezioneDi = (e) => sezioni.find((s) => s.discipline.includes(e.disciplina))
 const parete = (e) => e.disciplina === 'arrampicata'
@@ -153,6 +154,8 @@ export default function Home() {
       <Striscia />
       <section className="testa testa--home casa">
         <div className="container casa__testo">
+          <img className="casa__stemma" src={url('/grafica/stemma.webp')} alt="Apuane Libere Outdoor" width="586" height="640" />
+          <div className="casa__corpo">
           <p className="casa__occhiello">
             <span>UISP</span> Associazione sportiva dilettantistica
           </p>
@@ -168,6 +171,7 @@ export default function Home() {
               Come associarsi
             </Link>
           </p>
+          </div>
         </div>
         <Catena />
         <p className="mare">
@@ -255,7 +259,7 @@ export default function Home() {
           <h2>L’associazione</h2>
           <div>
             <p>
-              Siamo nati il 13 dicembre 2026, in nove. C’è chi le Apuane le corre tutte in gare di ultra endurance, chi
+              Siamo nati il 13 dicembre 2026, in otto. C’è chi le Apuane le corre tutte in gare di ultra endurance, chi
               ci cammina da una vita, chi le sale in parete. Vogliamo portare più gente possibile in montagna: gare,
               uscite sociali, giornate in falesia, vie lunghe e salite invernali. Condividiamo le finalità di Apuane Libere: chi frequenta queste cime vede come cambiano, e vuole
               difenderle.
@@ -288,7 +292,7 @@ export default function Home() {
             <li>
               <h3>Fai la tessera</h3>
               <p>
-                {quota.importo} € per tutta la stagione, assicurazione compresa.
+                Per tutta la stagione, assicurazione compresa.
               </p>
             </li>
             <li>
@@ -305,7 +309,7 @@ export default function Home() {
           <div>
             <h2>La vetta è di tutti.</h2>
             <p>
-              Una quota, {quota.importo} €, per uscite e gare. Tessera UISP e assicurazione comprese.
+              Una sola quota per uscite e gare. Tessera UISP e assicurazione comprese.
             </p>
             <p className="testa__azioni">
               <Link to="/associati" className="btn btn--giallo">

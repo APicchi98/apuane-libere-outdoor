@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { quota } from '../data/site.js'
 
 // Striscia in cima alla home quando il tesseramento è aperto.
@@ -7,8 +6,7 @@ export function Striscia() {
   if (!quota.aperto) return null
   return (
     <p className="striscia">
-      <strong>Tesseramento {quota.stagione} aperto.</strong> {quota.importo} €, tessera UISP fino al {quota.fino}.{' '}
-      <Link to="/associati">Iscriviti</Link>
+      <strong>Tesseramento 2027 aperto.</strong>
     </p>
   )
 }

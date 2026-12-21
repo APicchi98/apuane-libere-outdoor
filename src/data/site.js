@@ -53,7 +53,7 @@ export const quota = {
   // ⚠️ DA CONFERMARE con il direttivo: cosa copre esattamente la quota.
   comprende: [
     ['Tessera UISP', 'Una sola tessera per uscite e gare, valida fino a fine stagione.'],
-    ['Assicurazione infortuni', 'Abbinata alla tessera UISP, per le attività dell’associazione.'],
+    ['Assicurazione', 'Infortuni e responsabilità civile con la tessera UISP, convenzione UISP-Unipol.'],
     ['Uscite sociali', 'Corsa, trekking e roccia, tutto l’anno.'],
     ['Gare con i nostri colori', 'Con il certificato medico agonistico.'],
   ],
@@ -74,8 +74,8 @@ export const adesioni = [
   {
     id: 'agonistica',
     nome: 'Agonistica',
-    breve: 'Gare di trail e skyrunning',
+    breve: 'Gare di corsa e trail',
     certificato: 'Agonistico, in corso di validità',
-    testo: 'Per chi vuole gareggiare nel trail running e nello skyrunning con i colori dell’associazione.',
+    testo: 'Per chi vuole gareggiare nel trail running e nelle gare di corsa con i colori dell’associazione.',
   },
 ]

@@ -2939,8 +2939,37 @@ figcaption {
   padding-top: clamp(32px, 4.5vw, 64px);
 }
 
-.casa__testo > * {
+.casa__testo {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.casa__stemma {
+  flex: none;
+  width: 180px;
+  height: auto;
+}
+
+.casa__corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.casa__corpo > * {
   max-width: 820px;
+}
+
+@media (max-width: 1100px) {
+  .casa__testo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .casa__stemma {
+    width: 84px;
+  }
 }
 
 .casa__occhiello {
@@ -3238,8 +3267,8 @@ figcaption {
 }
 
 @media (min-width: 1101px) {
-  .casa__testo > * {
-    max-width: calc(100% - 460px);
+  .casa__corpo > * {
+    max-width: calc(100% - 240px);
   }
 
   .casa__prossima {

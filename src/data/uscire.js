@@ -5,7 +5,7 @@
 //  ⚠️ DA CONFERMARE con il direttivo: regole e materiale obbligatorio.
 // ─────────────────────────────────────────────────────────────
 
-// Grado tecnico del terreno: scala CAI, vale per trekking, trail e skyrunning.
+// Grado tecnico del terreno: scala CAI, vale per trekking e trail.
 // In eventi.js: `tecnica: 'E'`. Per l'arrampicata si usa invece `grado`, testo libero (es. '4a–6a' o 'IV–V+').
 export const scalaCai = {
   T: { nome: 'Turistico', testo: 'Strade e sentieri larghi ed evidenti, dislivelli contenuti, nessun problema di orientamento.' },

@@ -65,7 +65,7 @@ const domande = [
   },
   {
     q: 'Che assicurazione ho?',
-    a: 'Il tesseramento passa dalla UISP. Prima del versamento ti mandiamo le condizioni di copertura per il tipo di tessera che scegli.',
+    a: 'Con la tessera UISP (A o G) sei coperto da infortuni e responsabilità civile: morte fino a 80.000 €, invalidità permanente fino a 80.000 € (con franchigia, 8% per la montagna), indennità di ricovero 26 € al giorno, RC verso terzi 400.000 €. È un estratto: valgono le condizioni complete UISP-Unipol.',
   },
   {
     q: 'Iscrivendomi divento socio anche di Apuane Libere?',
@@ -140,7 +140,9 @@ function Modulo() {
       <fieldset>
         <legend>Discipline che ti interessano</legend>
         <div className="modulo__coppia modulo__coppia--fitta">
-          {Object.values(discipline).map((nome) => (
+          {Object.entries(discipline)
+            .filter(([slug]) => !['vie-lunghe', 'alpinismo'].includes(slug))
+            .map(([, nome]) => (
             <label key={nome} className="scelta">
               <input type="checkbox" checked={scelte.includes(nome)} onChange={() => cambia(nome)} />
               <span>{nome}</span>
@@ -174,7 +176,7 @@ function Modulo() {
 }
 
 export default function Associati() {
-  usePageTitle('Diventa socio', `Come iscriversi ad Apuane Libere Outdoor ASD. Quota associativa ${quota.importo} euro.`)
+  usePageTitle('Diventa socio', `Come iscriversi ad Apuane Libere Outdoor ASD.`)
   const contatti = [...(site.email ? [{ label: site.email, href: `mailto:${site.email}` }] : []), ...socialLinks()]
 
   return (
@@ -182,14 +184,7 @@ export default function Associati() {
       <section className="testa testa--soci">
         <div className="container testa__testo">
           <h1>Diventa socio</h1>
-          <p className="prezzo">
-            <strong>{quota.importo} €</strong> quota associativa {quota.stagione}
-          </p>
-          {quota.aperto && (
-            <p className="testa__nota">
-              Tesseramento aperto. La tessera UISP vale fino al {quota.fino}.
-            </p>
-          )}
+          {quota.aperto && <p className="testa__nota">Tesseramento 2027 aperto.</p>}
         </div>
       </section>
 
@@ -218,7 +213,7 @@ export default function Associati() {
         <div className="container due">
           <div className="testo">
             <h2 className="in-linea">
-              Cosa comprende la quota. <span>{quota.importo} € per tutti, agonisti e non. Prima volta o centesima. Stessa partenza.</span>
+              Cosa comprende la quota. <span>Per tutti, agonisti e non. Prima volta o centesima. Stessa partenza.</span>
             </h2>
           </div>
           <Comprende />

@@ -58,7 +58,7 @@ export default function Contatti() {
   const dati = [
     ['Nome', site.legalName],
     ['Forma', 'Associazione sportiva dilettantistica'],
-    ['Fondata', '13 dicembre 2026, da nove soci'],
+    ['Fondata', '13 dicembre 2026, da otto soci'],
     ['Affiliazione', 'UISP, Unione Italiana Sport Per tutti'],
     ...(site.sede ? [['Sede', site.sede]] : []),
     ...(site.codiceFiscale ? [['Codice fiscale', site.codiceFiscale]] : []),
@@ -119,8 +119,7 @@ export default function Contatti() {
           <div className="tessera__prezzo">
             <h2>Tessera socio</h2>
             <p className="tessera__cifra">
-              <b>{quota.importo}&nbsp;€</b>
-              <span>stagione {quota.stagione}</span>
+              <b>Stagione {quota.stagione}</b>
             </p>
             <p>Una sola tessera per tutti, per le uscite e per le gare. Vale fino al {quota.fino}.</p>
             <Link to="/associati" className="btn btn--giallo">

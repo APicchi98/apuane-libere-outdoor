@@ -8,7 +8,6 @@
 export const discipline = {
   strada: 'Corsa su strada',
   'trail-running': 'Trail running',
-  skyrunning: 'Skyrunning',
   trekking: 'Trekking',
   arrampicata: 'Arrampicata',
   'vie-lunghe': 'Vie lunghe',
@@ -24,10 +23,10 @@ export const sezioni = [
     slug: 'corriamo',
     name: 'Corriamo',
     famiglia: 'Corsa in montagna',
-    claim: 'Strada, trail e skyrunning. Con la tessera UISP, anche in gara.',
+    claim: 'Strada e trail. Con la tessera UISP, anche in gara.',
     short: 'Dall’asfalto alle creste. Uscite per ritmi diversi e gare con i colori dell’associazione.',
-    elenco: ['Strada', 'Trail running', 'Skyrunning', 'Gare'],
-    discipline: ['strada', 'trail-running', 'skyrunning'],
+    elenco: ['Strada', 'Trail running', 'Gare'],
+    discipline: ['strada', 'trail-running'],
     record: true, // pulsante verso la pagina /record (FKT e record dei soci)
     vecchi: ['trail-running', 'skyrunning'],
     cover: 'sky-sella-cresta',
@@ -44,10 +43,6 @@ export const sezioni = [
       {
         nome: 'Trail running',
         testo: 'Castagneti, mulattiere, crinali erbosi. Il modo più semplice per cominciare a correre fuori dall’asfalto.',
-      },
-      {
-        nome: 'Skyrunning',
-        testo: 'Salite ripide, creste strette e tratti in cui servono anche le mani. Per chi corre già in montagna ed è abituato all’esposizione.',
       },
     ],
     gare: {
@@ -123,5 +118,5 @@ export const sezioni = [
 ]
 
 export const getSezione = (slug) => sezioni.find((s) => s.slug === slug)
-// Sezione a cui appartiene una disciplina (es. 'skyrunning' → Corriamo).
+// Sezione a cui appartiene una disciplina (es. 'trail-running' → Corriamo).
 export const sezioneDi = (disciplina) => sezioni.find((s) => s.discipline.includes(disciplina))
