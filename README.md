@@ -1,16 +1,18 @@
 # Apuane Libere Outdoor ASD – sito vetrina
 
-Sito in **React + Vite**, pronto per **Vercel**.
-Pagine: Home · Skyrunning · Trail Running · Arrampicata · Trekking · Ideali · Associati (+ pagina 404).
+Sito in **React + Vite**, online su GitHub Pages: https://apicchi98.github.io/apuane-libere-outdoor/
+Pagine: Home · Corriamo · Camminiamo · Saliamo · Calendario (con una pagina per ogni gara e uscita) · Record · Ideali · Associati · Contatti · pagine legali · 404. Merchandising esiste ma è nascosta.
 
-## ⚠️ Prima di andare online
-Apri `src/data/site.js` e compila:
-- `email`: finché è vuota il modulo di iscrizione resta disattivato e la pagina lo dice
-- `whatsapp`, `instagram`, `facebook`, `youtube`, `strava`, `codiceFiscale`, `sede` (i campi vuoti restano nascosti)
-- `quota` e `adesioni`: ora 35 euro, con adesione agonistica o non agonistica
+## Dati ancora da compilare
+In `src/data/site.js` (i campi vuoti restano nascosti):
+- `iban`: finché manca, il sito dice che è in arrivo e rimanda all'email
+- `sede`, `statuto`, `direttivo`, `instagram`, `facebook`, `newsletter`
+- `quota.comprende`: da confermare con il direttivo
 
-Pagine legali già presenti: `/privacy`, `/cookie`, `/note-legali` (testi in `src/pages/Legale.jsx`). Compila `email` e `sede` in `site.js`: compaiono da soli.
-**Statistiche Umami**: crea il sito su umami.is, copia il Website ID in `umami.websiteId` di `site.js`. Finché è vuoto lo script non viene caricato e l'avviso non appare. Se usi un altro server Umami cambia anche `scriptUrl` (la politica di sicurezza si aggiorna da sola al build; su Vercel aggiorna anche `vercel.json`).
+Già compilati: email, gruppo WhatsApp, codice fiscale, Umami. A settembre aggiorna `quota.stagione` e `quota.fino`.
+
+Pagine legali già presenti: `/privacy`, `/cookie`, `/note-legali` (testi in `src/pages/Legale.jsx`). Quando compili `sede` in `site.js` compare da sola.
+**Statistiche Umami**: attive, con l'ID in `umami.websiteId` di `site.js`. Se lo svuoti lo script non viene caricato e l'avviso non appare. Se usi un altro server Umami cambia anche `scriptUrl` (la politica di sicurezza si aggiorna da sola al build; su Vercel aggiorna anche `vercel.json`).
 Non mettere mai password, token o chiavi nel codice o nel repository: il sito è pubblico e tutto ciò che c'è nei file è leggibile da chiunque.
 In `index.html` conviene scrivere l'indirizzo completo in `og:image` quando il dominio è definito.
 
@@ -18,12 +20,8 @@ In `index.html` conviene scrivere l'indirizzo completo in `og:image` quando il d
 Il sito è su GitHub Pages. A ogni push sul ramo `main` il workflow `.github/workflows/pubblica.yml` lo ricostruisce e lo mette online in un paio di minuti.
 Se aggiungi una pagina nuova, scrivi il suo indirizzo anche nell'elenco in `vite.config.js`.
 
-## In alternativa: pubblicare su Vercel
-1. Carica la cartella `sito` su un repository GitHub (o usa `npx vercel` dalla cartella).
-2. Su vercel.com → **Add New → Project** → importa il repository.
-3. Se la cartella `sito` non è la radice del repository, imposta **Root Directory = sito**.
-4. Framework: **Vite** (rilevato in automatico). Build: `npm run build`, output: `dist`.
-5. Deploy. Il file `vercel.json` gestisce già i link diretti alle pagine (es. `/arrampicata`) e la cache delle immagini.
+## In alternativa: Vercel (non in uso)
+Su vercel.com importa il repository: framework Vite, build `npm run build`, output `dist`. Il file `vercel.json` gestisce già i link diretti alle pagine (es. `/arrampicata`) e la cache delle immagini.
 
 ## Lavorare in locale
 Su Windows basta un doppio clic su `Apri il sito.bat`. Dal terminale:
@@ -39,7 +37,7 @@ Poi apri http://localhost:5173
 src/
   data/site.js          dati dell'associazione, contatti, quota  ← da modificare
   data/info.js          tessere UISP, assicurazione e merchandising  ← da modificare
-  data/disciplines.js   testi, percorso o proposta e foto delle 4 discipline
+  data/disciplines.js   testi, percorso o proposta e foto delle tre sezioni
   data/gare.js          gare a cui partecipiamo, con le presenze  ← da modificare
   data/eventi.js        uscite sociali del calendario  ← da modificare
   data/percorsi.js      tracce e profili usati dalle uscite
@@ -47,8 +45,8 @@ src/
   data/record.js        FKT delle Apuane e record dei soci (pagina /record)
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
-  pages/                Home, Discipline, Calendario, Gara, Uscita, Merchandising, Contatti, Ideali, Associati, NotFound
-  components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, profili)
+  pages/                Home, Sezione, Calendario, Gara, Uscita, Record, Ideali, Associati, Contatti, Legale, Merchandising, NotFound
+  components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, profili), Altimetro, Uscire, Tesseramento…
   styles.css            tutta la grafica (colori in cima al file)
 public/grafica/         stemma, panorama della catena, loghi e carte dei percorsi
 public/img/             foto ottimizzate WebP (800/1600/2400 px)
@@ -67,7 +65,7 @@ Quando una data viene confermata togli `daConfermare`. I loghi sono in `public/g
 Quando ci sono quelle vere, sostituiscile e metti `esempio = false`: spariscono gli avvisi e, se `email` è compilata, compare il pulsante per iscriversi.
 `percorso` indica uno dei tracciati in `percorsi.js`.
 
-Ogni gara e ogni uscita ha la sua pagina in `/calendario/<slug>`. Il sito ordina tutto per data e toglie da solo dagli elenchi gli appuntamenti passati.
+Ogni gara e ogni uscita ha la sua pagina in `/calendario/<slug>`. Il sito ordina tutto per data; le uscite passate vanno da sole in "Già fatte".
 
 ## Grafiche altimetriche
 - **Panorama** (`catena.svg`): le Apuane viste dal mare, in proiezione parallela verso nord-est. Altezze raddoppiate rispetto alle distanze.

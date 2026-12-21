@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Sito vetrina di Apuane Libere Outdoor ASD - Skyrunning, Trail Running, Arrampicata e Trekking sulle Alpi Apuane",
+  "description": "Sito vetrina di Apuane Libere Outdoor ASD - Corsa in montagna, trekking, roccia e alpinismo sulle Alpi Apuane",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
