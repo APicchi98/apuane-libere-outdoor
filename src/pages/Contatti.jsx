@@ -168,7 +168,7 @@ export default function Contatti() {
             ))}
           </ul>
           <p className="postilla">
-            Questa è una sintesi: valgono sempre le condizioni di polizza della UISP.{' '}
+            Importi, franchigie ed esclusioni sono nelle condizioni di polizza della UISP.{' '}
             {linkUisp.map((l, i) => (
               <span key={l.url}>
                 {i > 0 && ' · '}

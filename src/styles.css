@@ -3980,7 +3980,7 @@ figcaption {
 
 @media (max-width: 860px) {
   .coperture {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .coperture li:nth-child(5):last-child {

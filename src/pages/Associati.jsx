@@ -65,7 +65,7 @@ const domande = [
   },
   {
     q: 'Che assicurazione ho?',
-    a: 'Con la tessera UISP (A o G) sei coperto da infortuni e responsabilità civile: morte fino a 80.000 €, invalidità permanente fino a 80.000 € (con franchigia, 8% per la montagna), indennità di ricovero 26 € al giorno, RC verso terzi 400.000 €. È un estratto: valgono le condizioni complete UISP-Unipol.',
+    a: 'La tessera UISP comprende l’assicurazione infortuni e la responsabilità civile, per uscite e gare. I dettagli sono nelle condizioni di polizza della UISP, che trovi nella pagina Contatti.',
   },
   {
     q: 'Iscrivendomi divento socio anche di Apuane Libere?',
