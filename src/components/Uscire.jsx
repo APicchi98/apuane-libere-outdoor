@@ -12,6 +12,7 @@ import {
   sicurezza,
 } from '../data/uscire.js'
 import { url } from '../url.js'
+import { SalvaCalendario } from './Calendario.jsx'
 
 // Difficoltà di un'uscita: grado tecnico e fatica 1-5. Restituisce null se mancano entrambi.
 export function Difficolta({ e, p, breve = false }) {
@@ -52,6 +53,7 @@ export function Azioni({ e }) {
       <a className="btn btn--piccolo" href={`https://wa.me/?text=${encodeURIComponent(testo)}`} target="_blank" rel="noopener noreferrer">
         Invita su WhatsApp
       </a>
+      <SalvaCalendario e={e} />
       {e.gpx && (
         <a className="btn btn--piccolo btn--chiaro" href={url(`/gpx/${e.gpx}`)} download>
           Scarica il GPX

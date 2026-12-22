@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { discipline } from '../data/disciplines.js'
-import { esempio, giorno, mese, anno, settimana } from '../data/eventi.js'
+import { esempio, giorno, mese, anno, settimana, svolta } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
 import { controllo } from '../data/gare.js'
+import { linkGoogle, salvabile } from '../data/ics.js'
 import Tabella from './Tabella.jsx'
 import { Difficolta } from './Uscire.jsx'
 import { site } from '../data/site.js'
@@ -65,6 +66,21 @@ export function ProfiloPiccolo({ nome, max = 1950 }) {
       <path d={`${d}V80H0Z`} />
       <path d={d} className="profilino__linea" />
     </svg>
+  )
+}
+
+// Pulsanti "Salva in calendario". Senza `download`: così l'iPhone apre subito il Calendario.
+export function SalvaCalendario({ e }) {
+  if (!salvabile(e) || svolta(e)) return null
+  return (
+    <>
+      <a className="btn btn--piccolo" href={url(`/calendario/${e.slug}.ics`)}>
+        Salva in calendario
+      </a>
+      <a className="btn btn--piccolo btn--chiaro" href={linkGoogle(e, window.location.origin + window.location.pathname)} target="_blank" rel="noopener noreferrer">
+        Google Calendar
+      </a>
+    </>
   )
 }
 

@@ -48,6 +48,7 @@ src/
   data/record.js        FKT delle Apuane e record dei soci (pagina /record)
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
+  data/ics.js           "Salva in calendario": file .ics e link per Google Calendar
   data/pagine.js        indirizzo, titolo e descrizione di ogni pagina
   pages/                Home, Sezione, Calendario, Gara, Uscita, Record, Ideali, Associati, Contatti, Legale, Merchandising, NotFound
   components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, profili), Altimetro, Uscire, Tesseramento…

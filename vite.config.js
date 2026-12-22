@@ -32,6 +32,8 @@ const csp = [
   "form-action 'self'",
 ].join('; ')
 
+const carica = (file) => import(pathToFileURL(resolve(file)).href)
+
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 // Scheda dell'associazione per i motori di ricerca: solo dati già pubblici sul sito.
@@ -68,7 +70,6 @@ function pagineStatiche() {
     },
     async closeBundle() {
       if (!sito) return
-      const carica = (file) => import(pathToFileURL(resolve(file)).href)
       const { pagine, vecchi, nonTrovata, titoloPagina, trovaPagina } = await carica('src/data/pagine.js')
       const { site } = await carica('src/data/site.js')
       const modello = readFileSync(resolve(uscita, 'index.html'), 'utf8')
@@ -109,9 +110,32 @@ function pagineStatiche() {
   }
 }
 
+// Un file .ics per ogni appuntamento, per "Salva in calendario" (vedi src/data/ics.js).
+function fileCalendari() {
+  const crea = async () => {
+    const { daSalvare, fileCalendario } = await carica('src/data/ics.js')
+    return daSalvare().map((e) => [`calendario/${e.slug}.ics`, fileCalendario(e, sito && `${sito}calendario/${e.slug}/`)])
+  }
+  return {
+    name: 'file-calendari',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const nome = req.url.split('?')[0].slice(1)
+        const trovato = nome.endsWith('.ics') && (await crea()).find(([file]) => file === nome)
+        if (!trovato) return next()
+        res.setHeader('Content-Type', 'text/calendar; charset=utf-8')
+        res.end(trovato[1])
+      })
+    },
+    async generateBundle() {
+      for (const [fileName, source] of await crea()) this.emitFile({ type: 'asset', fileName, source })
+    },
+  }
+}
+
 export default defineConfig({
   base,
-  plugins: [react(), pagineStatiche()],
+  plugins: [react(), fileCalendari(), pagineStatiche()],
   build: {
     target: 'es2019',
     assetsInlineLimit: 0,

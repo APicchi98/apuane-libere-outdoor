@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ListaEventi, LogoGara, km, nomeDisciplina, presenze, quanti, squadra } from '../components/Calendario.jsx'
+import { ListaEventi, LogoGara, SalvaCalendario, km, nomeDisciplina, presenze, quanti, squadra } from '../components/Calendario.jsx'
 import { dataEstesa, prossimi } from '../data/eventi.js'
 import { site } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
@@ -31,6 +31,9 @@ export default function Gara({ e }) {
             </p>
             {e.daConfermare && <p>Data da confermare.</p>}
             <p>{e.sommario}</p>
+            <p className="azioni">
+              <SalvaCalendario e={e} />
+            </p>
           </div>
           <LogoGara e={e} className="logogara--grande" />
         </div>

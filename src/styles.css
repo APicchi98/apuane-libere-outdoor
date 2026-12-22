@@ -2187,6 +2187,12 @@ fieldset > .modulo__avviso {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 900px) {
+  .evento--gara .azioni {
+    margin-bottom: 14px;
+  }
+}
+
 /* Pagina di una gara: prima i soci al via, i dettagli sul sito dell'organizzatore */
 .partenti__frase {
   margin-top: 10px;
