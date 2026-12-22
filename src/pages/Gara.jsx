@@ -9,7 +9,7 @@ const fuori = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Gara({ e }) {
   const altre = prossimi().filter((x) => x.tipo === 'gara' && x.slug !== e.slug)
-  usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
+  usePageTitle()
 
   const dati = [
     ['Quando', `${dataEstesa(e)}${e.daConfermare ? ', da confermare' : ''}`],

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import { Profilo } from '../components/Graphics.jsx'
@@ -16,7 +15,8 @@ export function scala(pts) {
   const alto = Math.max(...q)
   const basso = Math.min(...q)
   const salto = alto - basso
-  return { min: Math.max(0, Math.round(basso - salto * 0.22)), max: Math.round(alto + salto * 0.42), passo: salto > 900 ? 500 : 250 }
+  // la base può scendere sotto lo zero: serve lo spazio per il nome della partenza
+  return { min: Math.round(basso - salto * 0.3), max: Math.round(alto + salto * 0.42), passo: salto > 900 ? 500 : 250 }
 }
 
 export default function Uscita({ e }) {
@@ -24,17 +24,7 @@ export default function Uscita({ e }) {
   const parete = e.disciplina === 'arrampicata'
   const fatta = svolta(e)
   const nome = nomeDisciplina(e.disciplina)
-  usePageTitle(e.titolo, `${e.titolo}, ${dataEstesa(e)}, ${e.luogo}. ${e.sommario}`)
-
-  // Finché le uscite sono inventate, queste pagine restano fuori dai motori di ricerca.
-  useEffect(() => {
-    if (!esempio) return
-    const meta = document.createElement('meta')
-    meta.name = 'robots'
-    meta.content = 'noindex'
-    document.head.append(meta)
-    return () => meta.remove()
-  }, [])
+  usePageTitle()
 
   const cima = p.pts.reduce((a, b) => (b[1] > a[1] ? b : a))
   const punti = e.punti.map((x) => ({ ...x, km: x.meta ? cima[0] : x.fine ? p.km : Math.min(x.km, p.km) }))
@@ -61,7 +51,8 @@ export default function Uscita({ e }) {
             <h1>{e.titolo}</h1>
             <p className="evento__data">{dataEstesa(e)}</p>
             <p>{e.sommario}</p>
-            {!fatta && <Azioni e={e} />}
+            {/* niente inviti da mandare in giro per un'uscita inventata */}
+            {!fatta && !esempio && <Azioni e={e} />}
           </div>
           <CartaPercorso nome={e.percorso} cima={parete ? e.punti[0].km / p.km : undefined} />
         </div>

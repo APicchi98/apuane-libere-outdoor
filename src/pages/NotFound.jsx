@@ -3,7 +3,7 @@ import { Catena } from '../components/Graphics.jsx'
 import usePageTitle from '../usePageTitle.js'
 
 export default function NotFound() {
-  usePageTitle('Pagina non trovata')
+  usePageTitle()
   return (
     <section className="testa testa--home">
       <div className="container testa__testo">

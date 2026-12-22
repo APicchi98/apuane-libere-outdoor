@@ -14,11 +14,11 @@ Già compilati: email, gruppo WhatsApp, codice fiscale, Umami. A settembre aggio
 Pagine legali già presenti: `/privacy`, `/cookie`, `/note-legali` (testi in `src/pages/Legale.jsx`). Quando compili `sede` in `site.js` compare da sola.
 **Statistiche Umami**: attive, con l'ID in `umami.websiteId` di `site.js`. Se lo svuoti lo script non viene caricato e l'avviso non appare. Se usi un altro server Umami cambia anche `scriptUrl` (la politica di sicurezza si aggiorna da sola al build; su Vercel aggiorna anche `vercel.json`).
 Non mettere mai password, token o chiavi nel codice o nel repository: il sito è pubblico e tutto ciò che c'è nei file è leggibile da chiunque.
-In `index.html` conviene scrivere l'indirizzo completo in `og:image` quando il dominio è definito.
+L'immagine che compare quando si condivide il sito è `public/grafica/condivisione.jpg`: se cambiano titolo, stemma o quote si rifà con `node scripts/anteprima.mjs`.
 
 ## Pubblicazione automatica
 Il sito è su GitHub Pages. A ogni push sul ramo `main` il workflow `.github/workflows/pubblica.yml` lo ricostruisce e lo mette online in un paio di minuti.
-Se aggiungi una pagina nuova, scrivi il suo indirizzo anche nell'elenco in `vite.config.js`.
+Se aggiungi una pagina nuova, scrivi indirizzo, titolo e descrizione in `src/data/pagine.js`: da lì nascono le copie statiche, le anteprime dei link e la sitemap.
 
 ## In alternativa: Vercel (non in uso)
 Su vercel.com importa il repository: framework Vite, build `npm run build`, output `dist`. Il file `vercel.json` gestisce già i link diretti alle pagine (es. `/arrampicata`) e la cache delle immagini.
@@ -31,6 +31,9 @@ npm install
 npm run dev
 ```
 Poi apri http://localhost:5173
+
+## Animazioni
+Poche e brevi, spente per chi ha chiesto meno movimento nel sistema. Stili in fondo a `src/styles.css`, attivazione allo scorrimento in `src/useRivela.js` (l'elenco `blocchi` dice cosa si muove).
 
 ## Struttura
 ```
@@ -45,6 +48,7 @@ src/
   data/record.js        FKT delle Apuane e record dei soci (pagina /record)
   data/rilievi.js       profili e vette calcolati dal modello del terreno
   data/images.js        elenco immagini (generato dallo script)
+  data/pagine.js        indirizzo, titolo e descrizione di ogni pagina
   pages/                Home, Sezione, Calendario, Gara, Uscita, Record, Ideali, Associati, Contatti, Legale, Merchandising, NotFound
   components/           Navbar, Footer, Gallery, Invito, Img, Graphics (panorama, profili), Altimetro, Uscire, Tesseramento…
   styles.css            tutta la grafica (colori in cima al file)

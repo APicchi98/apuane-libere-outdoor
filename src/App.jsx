@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -10,7 +10,7 @@ import Calendario from './pages/Calendario.jsx'
 import Gara from './pages/Gara.jsx'
 import Uscita from './pages/Uscita.jsx'
 // Merchandising: pagina pronta ma nascosta. Per mostrarla, rimetti l'import, la Route qui sotto,
-// la voce nel menu (components/Navbar.jsx) e 'merchandising' in vite.config.js.
+// la voce nel menu (components/Navbar.jsx) e quella in data/pagine.js.
 // import Merchandising from './pages/Merchandising.jsx'
 import Contatti from './pages/Contatti.jsx'
 import Record from './pages/Record.jsx'
@@ -19,6 +19,7 @@ import Statistiche from './components/Statistiche.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { sezioni } from './data/disciplines.js'
 import { eventi } from './data/eventi.js'
+import useRivela from './useRivela.js'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -33,6 +34,21 @@ function ScrollToTop() {
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])
+  return null
+}
+
+// Cambio di pagina: una dissolvenza breve, e chi usa tastiera o lettore di schermo riparte dal contenuto nuovo.
+function CambioPagina() {
+  const { pathname } = useLocation()
+  const prima = useRef(pathname)
+  useRivela(pathname)
+  useEffect(() => {
+    if (prima.current === pathname) return
+    prima.current = pathname
+    const main = document.getElementById('contenuto')
+    main.focus({ preventScroll: true })
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) main.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' })
+  }, [pathname])
   return null
 }
 
@@ -66,6 +82,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <CambioPagina />
       <Footer />
       <Statistiche />
     </>

@@ -8,7 +8,7 @@ const data = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-IT', { 
 const fuori = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Record() {
-  usePageTitle('Record', 'Gli FKT delle Alpi Apuane, i tempi più veloci conosciuti sulle grandi traversate, e i record dei nostri soci.')
+  usePageTitle()
   return (
     <>
       <section className="testa testa--soci">

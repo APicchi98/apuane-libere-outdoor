@@ -23,7 +23,7 @@ const captions = {
   'climb-grondilice-enrosadira': 'Il Grondilice al tramonto',
   'climb-altissimo-vette': 'Le pareti del Monte Altissimo',
   'climb-cervaiole-blocchi': 'Blocchi di marmo sul Carchio',
-  'trek-bivacco-aronte': 'Bivacco Aronte, 1642 m',
+  'trek-bivacco-aronte': 'Bivacco Aronte, 1.642 m',
   'trek-porta-aronte': 'La porta del Bivacco Aronte',
   'trek-rifugio-sella': 'Ricovero in pietra sotto la vetta',
   'trek-cancello': 'Creste oltre il cancello',
@@ -34,7 +34,7 @@ const captions = {
 export default function Sezione({ slug }) {
   const d = getSezione(slug)
   const lista = prossimi().filter((e) => d.discipline.includes(e.disciplina))
-  usePageTitle(`${d.name}: ${d.elenco.join(', ').toLowerCase()}`, `${d.famiglia} sulle Alpi Apuane con Apuane Libere Outdoor ASD. ${d.short}`)
+  usePageTitle()
 
   return (
     <>
@@ -51,10 +51,12 @@ export default function Sezione({ slug }) {
       </figure>
 
       <section className="sezione">
-        <div className="container testo testo--grande">
-          {d.intro.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+        <div className="container">
+          <div className="testo testo--grande">
+            {d.intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -66,7 +68,7 @@ export default function Sezione({ slug }) {
               <li key={a.nome}>
                 <h3>
                   {a.nome}
-                  {a.presto && <span className="presto">Coming soon</span>}
+                  {a.presto && <span className="presto">In arrivo</span>}
                 </h3>
                 <p>{a.testo}</p>
               </li>

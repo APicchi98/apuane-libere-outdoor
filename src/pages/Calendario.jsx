@@ -3,7 +3,7 @@ import { passate, prossimi } from '../data/eventi.js'
 import usePageTitle from '../usePageTitle.js'
 
 export default function Calendario() {
-  usePageTitle('Calendario', 'Le gare a cui partecipiamo e le uscite sociali sulle Alpi Apuane, in ordine di data.')
+  usePageTitle()
   const lista = prossimi()
   const gare = lista.filter((e) => e.tipo === 'gara')
   const uscite = lista.filter((e) => e.tipo === 'evento')
@@ -20,6 +20,7 @@ export default function Calendario() {
       <Avviso />
       <section className="sezione sezione--stretta">
         <div className="container">
+          <h2 className="visually-hidden">Tutti gli appuntamenti</h2>
           <ListaEventi lista={lista} />
         </div>
       </section>

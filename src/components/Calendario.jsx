@@ -46,8 +46,8 @@ export function CartaPercorso({ nome, cima }) {
       <image href={url(`/grafica/percorsi/${nome}.svg`)} width="600" height="600" />
       {cima === undefined ? (
         <>
-          <path d={p.traccia} className="cartina__bordo" />
-          <path d={p.traccia} className="cartina__traccia" />
+          <path d={p.traccia} pathLength="1" className="cartina__bordo" />
+          <path d={p.traccia} pathLength="1" className="cartina__traccia" />
           <circle cx={inizio[1]} cy={inizio[2]} r="9" className="cartina__inizio" />
         </>
       ) : (
@@ -175,7 +175,7 @@ export function ListaEventi({ lista, filtro = true }) {
           const gara = e.tipo === 'gara'
           const p = percorsi[e.percorso]
           return (
-            <li key={e.slug} className={`voce voce--${e.tipo}`}>
+            <li key={e.slug} className={`voce voce--${e.tipo} ${e.fine ? 'voce--due' : ''}`}>
               <time dateTime={e.data}>
                 <b>{giorno(e)}</b>
                 {mese(e).slice(0, 3)} {anno(e)}

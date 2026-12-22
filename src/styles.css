@@ -1774,7 +1774,7 @@ figcaption {
 .evidenzia {
   padding: 0 0.12em;
   /* Fascia gialla solo sull'altezza delle lettere: non copre la riga sopra. */
-  background: linear-gradient(transparent 0.2em, var(--giallo) 0.2em);
+  background: linear-gradient(var(--giallo), var(--giallo)) 0 0.1em / 100% 1em no-repeat;
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -3046,13 +3046,13 @@ figcaption {
   color: var(--marrone);
   text-decoration: none;
   box-shadow: 0 1px 0 var(--filo), 0 10px 26px rgb(55 41 12 / 8%);
-  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
 }
 
 .scheda:hover,
 .scheda:focus-visible {
-  transform: translateY(-6px) rotate(-0.6deg);
-  box-shadow: 0 22px 44px rgb(55 41 12 / 20%);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgb(55 41 12 / 16%);
 }
 
 .scheda__foto {
@@ -3785,9 +3785,6 @@ figcaption {
   background: transparent;
   color: var(--marmo);
   box-shadow: inset 0 0 0 2px var(--marmo);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 .riquadro--scrivi .voci {
@@ -4174,5 +4171,217 @@ main .fotona__sopra .in-linea {
   .altimetro {
     right: 6px;
     width: 8px;
+  }
+}
+
+/* ─── Correzioni del 22/12/2026 ─── */
+
+/* Uscite su due giorni: le date restano su una riga */
+.voce time b {
+  white-space: nowrap;
+}
+
+.voce--due time b {
+  font-size: 30px;
+}
+
+/* Difficoltà nella scheda dei dati: le parole non si spezzano */
+.dati .difficolta {
+  overflow-wrap: normal;
+}
+
+.dati .fatica {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .voce--due time b {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dati > div {
+    grid-template-columns: 7.2em minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Due sole attività (Corriamo): occupano tutta la riga */
+@media (min-width: 801px) {
+  .attivita:has(> li:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.modulo__avviso .btn {
+  margin-top: 12px;
+}
+
+/* Finché c'è l'avviso delle statistiche, il piè di pagina gli lascia posto */
+body:has(.avviso-stat) .footer__corpo {
+  padding-bottom: 76px;
+}
+
+/* ─── Animazioni ───
+   Poche e brevi. Valgono solo per chi non ha chiesto meno movimento.
+   Gli attributi data-anima li mette src/useRivela.js: senza, tutto è già visibile. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. I blocchi salgono appena quando entrano nello schermo */
+  [data-anima='sale'] {
+    opacity: 0;
+  }
+
+  [data-anima='sale-via'] {
+    animation: sale 0.65s var(--ritardo, 0ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* 2. I profili si disegnano dalla partenza all'arrivo, i nomi compaiono al passaggio */
+  .profilo[data-anima='disegna'] svg,
+  .profilino[data-anima='disegna'] {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .profilo[data-anima='disegna'] .punto {
+    opacity: 0;
+  }
+
+  .profilo[data-anima='disegna-via'] svg {
+    animation: disegna 1.6s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+
+  .profilo[data-anima='disegna-via'] .punto {
+    animation: appari 0.4s calc(0.25s + var(--k) * 1.1s) both;
+  }
+
+  .profilino[data-anima='disegna-via'] {
+    animation: disegna 1s calc(0.15s + var(--ritardo, 0ms)) cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+
+  /* 3. In testa all'uscita la traccia percorre la carta */
+  .evento__testa .cartina__bordo,
+  .evento__testa .cartina__traccia {
+    stroke-dasharray: 1;
+    animation: percorri 2s 0.3s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+
+  /* 4. Home: l'evidenziatore passa su "Alpi Apuane" */
+  .casa .evidenzia {
+    animation: evidenzia 0.7s 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* 5. Comandi: menu, frecce, foto, avviso */
+  .nav--open nav,
+  .tendina--aperta .tendina__elenco {
+    animation: scendi 0.2s ease-out;
+  }
+
+  .btn {
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .btn > span[aria-hidden],
+  .sale__tutto > span[aria-hidden] {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .btn:hover > span[aria-hidden],
+  .sale__tutto:hover > span[aria-hidden] {
+    transform: translateX(4px);
+  }
+
+  .porte__foto {
+    overflow: hidden;
+    border-radius: 3px;
+  }
+
+  .porte .img,
+  .galleria .img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .porte a:hover .img,
+  .galleria button:hover .img {
+    transform: scale(1.03);
+  }
+
+  .galleria button {
+    overflow: hidden;
+  }
+
+  .avviso-stat {
+    animation: sale 0.5s 1.4s both;
+  }
+
+  /* 6. Domande e "Prima di partire" si aprono con continuità (dove il browser lo permette) */
+  @supports (interpolate-size: allow-keywords) {
+    .domande {
+      interpolate-size: allow-keywords;
+    }
+
+    .domande details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+
+    .domande details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* 7. Il menu prende un'ombra leggera quando la pagina ci scorre sotto */
+  @supports (animation-timeline: scroll()) {
+    .nav {
+      animation: stacca linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90px;
+    }
+  }
+}
+
+@keyframes sale {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes percorri {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes evidenzia {
+  from {
+    background-size: 0 1em;
+  }
+}
+
+@keyframes scendi {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes stacca {
+  to {
+    box-shadow: 0 1px 0 var(--filo), 0 8px 22px rgb(55 41 12 / 9%);
+  }
+}
+
+@media print {
+  [data-anima],
+  [data-anima] * {
+    opacity: 1 !important;
+    clip-path: none !important;
+    animation: none !important;
   }
 }

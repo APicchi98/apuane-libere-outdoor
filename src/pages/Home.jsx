@@ -101,7 +101,7 @@ const filtri = [
 ]
 
 export default function Home() {
-  usePageTitle('', 'Apuane Libere Outdoor ASD: corsa in montagna, trekking, arrampicata e alpinismo sulle Alpi Apuane. Affiliata UISP, partecipiamo alle gare.')
+  usePageTitle()
   const lista = prossimi()
   const [filtro, setFiltro] = useState('tutto')
   const visibili = lista.filter(filtri.find(([id]) => id === filtro)[2])

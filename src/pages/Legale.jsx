@@ -33,7 +33,7 @@ const Titolare = () => (
 )
 
 export function Privacy() {
-  usePageTitle('Informativa privacy', 'Come Apuane Libere Outdoor ASD tratta i dati personali (Reg. UE 2016/679).')
+  usePageTitle()
   const [escluso, cambia] = useEsclusione()
   return (
     <Pagina titolo="Informativa privacy">
@@ -133,7 +133,7 @@ export function Privacy() {
 }
 
 export function Cookie() {
-  usePageTitle('Cookie', 'Questo sito non usa cookie di profilazione né di terze parti.')
+  usePageTitle()
   return (
     <Pagina titolo="Cookie">
       <p>
@@ -167,7 +167,7 @@ export function Cookie() {
 }
 
 export function NoteLegali() {
-  usePageTitle('Note legali', 'Titolare del sito, condizioni d’uso, responsabilità, diritti d’autore e crediti.')
+  usePageTitle()
   return (
     <Pagina titolo="Note legali">
       <h2>Titolare del sito</h2>

@@ -87,7 +87,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
   const base = (p) =>
     bordo(p) ? Math.min(quotaA(pts, p.km), ...pts.filter(([k]) => Math.abs(k - p.km) < km * 0.17).map(([, q]) => q)) : quotaA(pts, p.km)
   const livelli = []
-  for (let q = Math.ceil((min + (max - min) * 0.08) / passo) * passo; q < max; q += passo) {
+  for (let q = Math.max(passo, Math.ceil((min + (max - min) * 0.08) / passo) * passo); q < max; q += passo) {
     // salta le quote che coprirebbero il nome del punto di partenza
     const salto = q - pts[0][1]
     if (salto < (min - max) * 0.2 || salto > (max - min) * 0.16) livelli.push(q)
@@ -104,7 +104,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
         </svg>
         {livelli.map((q) => (
           <span key={q} className="profilo__quota" style={{ top: `${(y(q) / 300) * 100}%` }}>
-            {q} m
+            {quotaM(q)}
           </span>
         ))}
         <ul>
@@ -112,7 +112,7 @@ export function Profilo({ slug, percorso, punti, min, max, passo, titolo }) {
             <li
               key={p.nome + p.km}
               className={`punto ${p.destra ? 'punto--destra' : ''} ${p.km < km * 0.06 ? 'punto--inizio' : ''} ${p.km > km * 0.94 ? 'punto--fine' : ''}`}
-              style={{ left: `${(p.km / km) * 100}%`, top: `${(y(base(p)) / 300) * 100}%`, '--alto': p.alto ? 1 : 0 }}
+              style={{ left: `${(p.km / km) * 100}%`, top: `${(y(base(p)) / 300) * 100}%`, '--alto': p.alto ? 1 : 0, '--k': p.km / km }}
             >
               <span>
                 {p.nome}

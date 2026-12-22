@@ -106,7 +106,7 @@ const disegni = {
 }
 
 export default function Merchandising() {
-  usePageTitle('Merchandising', 'Maglie, accessori da arrampicata, borraccia e adesivi di Apuane Libere Outdoor ASD.')
+  usePageTitle()
   return (
     <>
       <section className="testa testa--soci">

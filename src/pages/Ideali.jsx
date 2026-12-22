@@ -38,7 +38,7 @@ const mobilitazioni = [
 ]
 
 export default function Ideali() {
-  usePageTitle('Ideali', 'Sport in montagna e tutela delle Alpi Apuane: in cosa crede Apuane Libere Outdoor.')
+  usePageTitle()
 
   return (
     <>

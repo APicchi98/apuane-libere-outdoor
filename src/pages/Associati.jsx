@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import { socialLinks } from '../components/Footer.jsx'
 import { adesioni, causale, quota, site } from '../data/site.js'
@@ -77,7 +78,8 @@ function Modulo() {
   const [data, setData] = useState({ nome: '', cognome: '', email: '', telefono: '', messaggio: '' })
   const [adesione, setAdesione] = useState(adesioni[0].id)
   const [scelte, setScelte] = useState([])
-  const [inviato, setInviato] = useState(false)
+  const [inviato, setInviato] = useState('') // testo della richiesta già preparata
+  const [copiato, setCopiato] = useState(false)
 
   const campo = (k) => ({ name: k, value: data[k], onChange: (e) => setData((d) => ({ ...d, [k]: e.target.value })) })
   const cambia = (n) => setScelte((a) => (a.includes(n) ? a.filter((x) => x !== n) : [...a, n]))
@@ -100,7 +102,18 @@ function Modulo() {
     ].join('\n')
     const oggetto = `Richiesta di adesione: ${data.nome} ${data.cognome}`
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo)}`
-    setInviato(true)
+    setInviato(`${oggetto}\n\n${corpo}`)
+    setCopiato(false)
+  }
+
+  // Per chi non ha un programma di posta: il testo si incolla nella webmail.
+  const copia = async () => {
+    try {
+      await navigator.clipboard.writeText(inviato)
+      setCopiato(true)
+    } catch {
+      // Browser senza appunti: resta l'indirizzo email.
+    }
   }
 
   return (
@@ -158,7 +171,13 @@ function Modulo() {
 
       <label className="scelta">
         <input type="checkbox" required />
-        <span>Acconsento al trattamento dei miei dati per gestire la richiesta di adesione (Reg. UE 2016/679).</span>
+        <span>
+          Acconsento al trattamento dei miei dati per gestire la richiesta di adesione (Reg. UE 2016/679). Leggi l’
+          <Link to="/privacy" target="_blank">
+            informativa privacy
+          </Link>
+          .
+        </span>
       </label>
 
       <button type="submit" className="btn" disabled={!site.email}>
@@ -166,17 +185,22 @@ function Modulo() {
       </button>
       {!site.email && <p className="modulo__avviso">Le iscrizioni dal sito non sono ancora aperte.</p>}
       {inviato && (
-        <p className="modulo__avviso" role="status">
-          Si è aperto il tuo programma di posta con la richiesta già scritta: controllala e inviala. Se non si è aperto,
-          scrivici a <a href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
+        <div className="modulo__avviso" role="status">
+          <p>
+            Si è aperto il tuo programma di posta con la richiesta già scritta: controllala e inviala. Se non si è aperto,
+            copia il testo e mandacelo a <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+          <button type="button" className="btn btn--piccolo" onClick={copia}>
+            {copiato ? 'Copiato' : 'Copia il testo'}
+          </button>
+        </div>
       )}
     </form>
   )
 }
 
 export default function Associati() {
-  usePageTitle('Diventa socio', `Come iscriversi ad Apuane Libere Outdoor ASD.`)
+  usePageTitle()
   const contatti = [...(site.email ? [{ label: site.email, href: `mailto:${site.email}` }] : []), ...socialLinks()]
 
   return (

@@ -126,7 +126,7 @@ const uscite = [
     foto: 'trek-bivacco-aronte',
     sommario: 'Due giorni con notte in quota, al bivacco della Focolaccia.',
     testo: [
-      'Si sale nel pomeriggio da Vagli Sopra al Passo della Focolaccia e si dorme al Bivacco Aronte, a 1642 metri. La domenica sveglia prima dell’alba e discesa con calma.',
+      'Si sale nel pomeriggio da Vagli Sopra al Passo della Focolaccia e si dorme al Bivacco Aronte, a 1.642 metri. La domenica sveglia prima dell’alba e discesa con calma.',
       'I posti sono pochi perché il bivacco è piccolo e resta aperto a tutti: se è già occupato si dorme fuori, quindi serve l’attrezzatura completa.',
     ],
     programma: [['Sab 14:00', 'Ritrovo e divisione del materiale comune'], ['Sab 14:30', 'Partenza'], ['Sab 18:30', 'Arrivo al bivacco e cena'], ['Dom 5:00', 'Alba dal passo'], ['Dom 12:00', 'Rientro a Vagli Sopra']],

@@ -48,7 +48,7 @@ function Voci({ voci }) {
 }
 
 export default function Contatti() {
-  usePageTitle('Contatti', 'Contatti, dati dell’associazione, tessera e assicurazione di Apuane Libere Outdoor ASD.')
+  usePageTitle()
 
   const canali = [
     ...socialLinks().map((s) => [s.label, <Esterno key={s.label} href={s.href}>Apri {s.label}</Esterno>]),
