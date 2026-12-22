@@ -23,6 +23,8 @@ export const site = {
   codiceFiscale: '91068080463',
   // Autore delle foto del sito, mostrato nel piè di pagina e nei crediti. Vuoto = "archivio dei soci".
   fotografo: 'Andrea Picchi',
+  // Foto di altri: nome del file e autore, es. { 'climb-tizzano': 'Nome Cognome' }. Le altre sono di `fotografo`.
+  autoriFoto: {},
   // ⚠️ DA AGGIUNGERE: IBAN dell'associazione per quote e donazioni. Finché è vuoto il sito scrive "IBAN da aggiungere".
   iban: '',
   sede: '', // es. 'Via ..., 54100 Massa (MS)'

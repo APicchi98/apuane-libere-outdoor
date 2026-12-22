@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ListaEventi, LogoGara, km, metri, nomeDisciplina, presenze, squadra } from '../components/Calendario.jsx'
-import Tabella from '../components/Tabella.jsx'
+import { ListaEventi, LogoGara, km, nomeDisciplina, presenze, quanti, squadra } from '../components/Calendario.jsx'
 import { dataEstesa, prossimi } from '../data/eventi.js'
 import { site } from '../data/site.js'
 import usePageTitle from '../usePageTitle.js'
@@ -11,20 +10,14 @@ export default function Gara({ e }) {
   const altre = prossimi().filter((x) => x.tipo === 'gara' && x.slug !== e.slug)
   usePageTitle()
 
-  const dati = [
-    ['Quando', `${dataEstesa(e)}${e.daConfermare ? ', da confermare' : ''}`],
-    ['Dove', e.luogo],
-    ['Tipo di gara', nomeDisciplina(e.disciplina)],
-    ['Organizza', e.organizza],
-    ['Nostre presenze', presenze(e)],
-    ...(e.scontoSoci ? [['Sconto soci', e.scontoSoci]] : []),
-    [
-      'Per maggiori info',
-      <a key="s" className="sito" href={e.sito} {...fuori}>
-        {new URL(e.sito).hostname.replace('www.', '')}
-      </a>,
-    ],
-  ]
+  const totale = e.distanze.reduce((n, d) => n + quanti(d), 0)
+  const frase = totale
+    ? `${presenze(e)} in gara con i nostri colori.`
+    : e.distanze.some((d) => d.squadra === true)
+      ? 'Ci siamo anche noi.'
+      : e.distanze.some((d) => d.squadra == null)
+        ? 'Ancora da comunicare. Se corri questa gara, faccelo sapere.'
+        : 'Per ora nessuno dei nostri.'
 
   return (
     <article className="evento evento--gara">
@@ -33,7 +26,9 @@ export default function Gara({ e }) {
           <div>
             <p className="evento__tipo">Gara, {nomeDisciplina(e.disciplina).toLowerCase()}</p>
             <h1>{e.titolo}</h1>
-            <p className="evento__data">{dataEstesa(e)}</p>
+            <p className="evento__data">
+              {dataEstesa(e)}, {e.luogo}
+            </p>
             {e.daConfermare && <p>Data da confermare.</p>}
             <p>{e.sommario}</p>
           </div>
@@ -42,35 +37,33 @@ export default function Gara({ e }) {
       </section>
 
       <section className="sezione sezione--stretta">
-        <div className="container due">
-          <div className="testo testo--grande">
-            {e.testo.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-          </div>
-          <dl className="dati">
-            {dati.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="gara__distanze">
         <div className="container">
-          <h2>{e.distanze.length > 1 ? 'Le distanze' : 'La distanza'}</h2>
-          <Tabella
-            titolo={`Distanze di ${e.titolo}`}
-            className="tab--distanze"
-            colonne={['Percorso', 'Lunghezza', 'Salita', 'Squadra Apuane Libere Outdoor']}
-            righe={e.distanze.map((x) => ({
-              id: x.nome,
-              celle: [x.nome, `${x.km === 21.097 ? '21,097' : km(x.km)} km`, x.salita || `${metri(x.su)} m`, squadra(x)],
-            }))}
-          />
+          <h2>Soci al via</h2>
+          <p className="partenti__frase">{frase}</p>
+          <ul className="partenti">
+            {e.distanze.map((d) => (
+              <li key={d.nome} className={quanti(d) || d.squadra === true ? 'partenti--noi' : ''}>
+                <b>{d.km === 21.097 ? '21,097' : km(d.km)} km</b>
+                <span>{d.nome}</span>
+                <strong>{squadra(d)}</strong>
+                {Array.isArray(d.squadra) && d.squadra.length > 0 && <small>{d.squadra.join(', ')}</small>}
+              </li>
+            ))}
+          </ul>
+          <div className="partenti__sito">
+            <p>
+              Percorso, orari, regolamento e iscrizioni sono sul sito della gara. Organizza {e.organizza}.
+              {e.scontoSoci && (
+                <>
+                  {' '}
+                  <b>Sconto soci:</b> {e.scontoSoci}.
+                </>
+              )}
+            </p>
+            <a className="btn" href={e.sito} {...fuori}>
+              Vai al sito della gara <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </section>
 

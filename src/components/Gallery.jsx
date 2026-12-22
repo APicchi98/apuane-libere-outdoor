@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import Img from './Img.jsx'
 import { Icon } from './Graphics.jsx'
 import { images } from '../data/images.js'
+import { site } from '../data/site.js'
+import { url } from '../url.js'
+
+const autore = (name) => site.autoriFoto[name] || site.fotografo
+const rapporto = (name) => images[name].w / images[name].h
 
 // Galleria a righe: le foto non vengono mai tagliate. Un clic le apre a tutto schermo.
 export default function Gallery({ items }) {
@@ -19,9 +24,8 @@ export default function Gallery({ items }) {
     <>
       <div className="galleria">
         {items.map((it, i) => {
-          const r = images[it.name].w / images[it.name].h
           return (
-            <figure key={it.name} style={{ '--r': r }}>
+            <figure key={it.name} style={{ '--r': rapporto(it.name) }}>
               <button onClick={() => setIndex(i)} aria-label={`Ingrandisci: ${it.caption}`}>
                 <Img name={it.name} alt={it.caption} sizes="(max-width: 700px) 100vw, 45vw" />
               </button>
@@ -48,7 +52,16 @@ export default function Gallery({ items }) {
       >
         {open && (
           <>
-            <Img key={items[index].name} name={items[index].name} alt={items[index].caption} priority />
+            <div className="visore__spazio">
+              {/* il riquadro è grande quanto la foto, così la firma resta sempre sull'immagine */}
+              <div key={items[index].name} className="visore__foto" style={{ '--r': rapporto(items[index].name) }}>
+                <Img name={items[index].name} alt={items[index].caption} priority />
+                <p className="visore__firma">
+                  <img src={url('/grafica/stemma.webp')} alt="Apuane Libere Outdoor" width="586" height="640" />
+                  {autore(items[index].name) && <span>Foto di {autore(items[index].name)}</span>}
+                </p>
+              </div>
+            </div>
             <div className="visore__barra">
               <p>{items[index].caption}</p>
               <button onClick={() => go(-1)} aria-label="Foto precedente">

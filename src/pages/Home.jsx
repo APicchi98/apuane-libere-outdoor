@@ -5,7 +5,7 @@ import { IconaWhatsApp } from '../components/Footer.jsx'
 import Altimetro from '../components/Altimetro.jsx'
 import { Catena, quotaM } from '../components/Graphics.jsx'
 import { Striscia } from '../components/Tesseramento.jsx'
-import { Avviso, LogoGara, ProfiloPiccolo, Vuoto, km, metri, presenze } from '../components/Calendario.jsx'
+import { Avviso, LogoGara, ProfiloPiccolo, Vuoto, km, metri, presenze, quanti, squadra } from '../components/Calendario.jsx'
 import { Difficolta } from '../components/Uscire.jsx'
 import { giorno, mese, prossimi, settimana } from '../data/eventi.js'
 import { percorsi } from '../data/percorsi.js'
@@ -71,9 +71,9 @@ function Scheda({ e }) {
             <>
               <span className="distanze">
                 {e.distanze.map((d) => (
-                  <span key={d.nome} className={typeof d.squadra === 'number' && d.squadra ? 'distanze--noi' : ''}>
+                  <span key={d.nome} className={quanti(d) ? 'distanze--noi' : ''}>
                     {km(d.km)} km
-                    <small>{typeof d.squadra === 'number' ? `${d.squadra} ${d.squadra === 1 ? 'socio' : 'soci'}` : d.nome}</small>
+                    <small>{quanti(d) ? squadra(d) : d.nome}</small>
                   </span>
                 ))}
               </span>

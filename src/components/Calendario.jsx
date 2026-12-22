@@ -12,18 +12,18 @@ import { url } from '../url.js'
 export const km = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
 export const metri = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' })
 export const nomeDisciplina = (slug) => discipline[slug]
-const iscritti = (n) => `${n} ${n === 1 ? 'iscritto' : 'iscritti'}`
-// Partecipazione della squadra a una distanza: numero, true, false o null.
-export const squadra = ({ squadra: s }) => (s == null ? 'Da comunicare' : s === true ? 'Sì' : s ? `Sì, ${iscritti(s)}` : 'No')
+const soci = (n) => `${n} ${n === 1 ? 'socio' : 'soci'}`
+// Quanti soci corrono una distanza. `squadra` è un numero, un elenco di nomi, true, false o null.
+export const quanti = ({ squadra: s }) => (Array.isArray(s) ? s.length : typeof s === 'number' ? s : 0)
+export const squadra = (d) => (d.squadra == null ? 'Da comunicare' : d.squadra === true ? 'Ci siamo' : quanti(d) ? soci(quanti(d)) : 'Nessuno')
 // Totale della gara, sommando le distanze.
 export const presenze = (e) => {
   const valori = e.distanze.map((x) => x.squadra)
-  const totale = valori.reduce((n, s) => n + (typeof s === 'number' ? s : 0), 0)
-  if (totale) return iscritti(totale)
-  if (valori.includes(true)) return 'Sì'
+  const totale = e.distanze.reduce((n, d) => n + quanti(d), 0)
+  if (totale) return soci(totale)
+  if (valori.includes(true)) return 'Ci siamo'
   return valori.some((s) => s == null) ? 'Da comunicare' : 'Nessuno'
 }
-export const lunghezze = (e) => `${e.distanze.map((x) => km(x.km)).join(', ')} km`
 
 export function Avviso() {
   if (!esempio) return null
@@ -76,14 +76,14 @@ export function LogoGara({ e, className = '' }) {
   )
 }
 
-// Tabella delle gare con logo, distanze, presenze e sito ufficiale.
+// Tabella delle gare con logo, data, soci al via e sito ufficiale.
 export function TabellaGare({ lista }) {
   return (
     <>
       <Tabella
         titolo="Gare a cui partecipiamo"
         className="tab--gare"
-        colonne={['Gara', 'Data', 'Distanze', 'Nostre presenze', 'Sito ufficiale']}
+        colonne={['Gara', 'Data', 'Soci al via', 'Dettagli']}
         righe={lista.map((e) => ({
           id: e.slug,
           celle: [
@@ -95,8 +95,7 @@ export function TabellaGare({ lista }) {
               {giorno(e)} {mese(e)} {anno(e)}
               {e.daConfermare && <small>da confermare</small>}
             </span>,
-            lunghezze(e),
-            presenze(e),
+            <strong key="p">{presenze(e)}</strong>,
             <a key="s" href={e.sito} target="_blank" rel="noopener noreferrer">
               {new URL(e.sito).hostname.replace('www.', '')}
             </a>,
@@ -196,7 +195,7 @@ export function ListaEventi({ lista, filtro = true }) {
               </p>
               <div className="voce__profilo">
                 {gara ? <LogoGara e={e} /> : <ProfiloPiccolo nome={e.percorso} />}
-                <span>{gara ? lunghezze(e) : e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`}</span>
+                <span>{gara ? `Soci al via: ${presenze(e).toLowerCase()}` : e.disciplina === 'arrampicata' ? `fino a ${metri(p.max)} m` : `${km(p.km)} km, +${metri(p.su)} m`}</span>
                 {!gara && <Difficolta e={e} p={p} breve />}
               </div>
             </li>

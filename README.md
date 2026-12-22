@@ -61,7 +61,8 @@ scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
 Come pubblicare un'uscita (difficoltà, GPX, ritrovo, racconto dopo l'uscita): `0_Contesto/09_pubblicare_uscite.md`.
 
 **Gare** (`src/data/gare.js`): sono vere, con i dati presi dai siti ufficiali alla data scritta in `controllo`.
-Per ogni distanza `squadra` dice se partecipiamo: un numero (`squadra: 7`), `true`, `false` oppure `null` ("Da comunicare"). Il totale si calcola da solo.
+La pagina mostra solo l'essenziale: soci al via per ogni distanza e link al sito della gara per tutto il resto.
+Per ogni distanza `squadra` dice chi corre: un numero (`squadra: 7`), un elenco di nomi (`squadra: ['Nome C.']`, solo con il consenso di ognuno), `true`, `false` oppure `null` ("Da comunicare"). Il totale si calcola da solo.
 I pulsanti per scriverci compaiono quando `email` e `gruppoWhatsapp` sono compilati in `site.js`.
 Quando una data viene confermata togli `daConfermare`. I loghi sono in `public/grafica/gare/` e appartengono agli organizzatori.
 

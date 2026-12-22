@@ -1015,11 +1015,48 @@ figcaption {
   background: #191305;
 }
 
-.visore .img {
+.visore__spazio {
   flex: 1;
+  display: grid;
+  place-items: center;
   min-height: 0;
+  container-type: size;
+}
+
+.visore__foto {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--r));
+  aspect-ratio: var(--r);
+  overflow: hidden;
+}
+
+.visore .img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   background: none !important;
+}
+
+/* Firma sulla foto ingrandita: stemma e autore */
+.visore__firma {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 56px 18px 14px;
+  background: linear-gradient(transparent, rgb(25 19 5 / 62%));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.visore__firma img {
+  width: auto;
+  height: clamp(44px, 7vw, 68px);
 }
 
 .visore__barra {
@@ -2113,12 +2150,65 @@ figcaption {
   overflow-wrap: anywhere;
 }
 
-.gara__distanze {
-  padding-bottom: clamp(56px, 6vw, 92px);
+/* Pagina di una gara: prima i soci al via, i dettagli sul sito dell'organizzatore */
+.partenti__frase {
+  margin-top: 10px;
+  max-width: 40ch;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.35;
 }
 
-.gara__distanze .tab {
-  margin-top: 24px;
+.partenti {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.partenti li {
+  display: grid;
+  align-content: start;
+  max-width: 420px;
+  padding: 20px 20px 18px;
+  border-radius: 8px;
+  background: var(--ghiaia);
+}
+
+.partenti b {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.partenti strong {
+  margin-top: 16px;
+  font-size: 19px;
+}
+
+.partenti small {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.partenti .partenti--noi {
+  background: var(--giallo);
+}
+
+.partenti__sito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--filo);
+}
+
+.partenti__sito p {
+  max-width: 56ch;
 }
 
 .invito__contatti {
@@ -2130,10 +2220,6 @@ figcaption {
 @media (max-width: 700px) {
   .tab--date td:last-child::before {
     content: 'Soci: ';
-  }
-
-  .tab--distanze:not(.tab--link) td {
-    grid-template-columns: 9.5em 1fr;
   }
 }
 
