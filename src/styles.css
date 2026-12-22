@@ -1039,6 +1039,7 @@ figcaption {
 
 /* Firma sulla foto ingrandita: stemma e autore */
 .visore__firma {
+  --stemma: clamp(44px, 7vw, 68px);
   position: absolute;
   inset: auto 0 0;
   display: flex;
@@ -1056,7 +1057,12 @@ figcaption {
 
 .visore__firma img {
   width: auto;
-  height: clamp(44px, 7vw, 68px);
+  height: var(--stemma);
+}
+
+/* Centrata sul cerchio dello stemma, che sta un po' sotto la metà per via delle montagne in cima */
+.visore__firma span {
+  transform: translateY(calc(0.17em + var(--stemma) * 0.04));
 }
 
 .visore__barra {
