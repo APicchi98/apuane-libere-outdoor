@@ -4071,6 +4071,7 @@ main .in-linea > p {
 .btn--wa {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 

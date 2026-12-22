@@ -122,7 +122,12 @@ export default function Home() {
           </h1>
           <p className="casa__frase">Dal mare alla vetta in dieci chilometri. Usciamo insieme tutto l’anno e corriamo le gare con i nostri colori.</p>
           <p className="testa__azioni">
-            <a href="#appuntamenti" className="btn">
+            {site.gruppoWhatsapp && (
+              <a href={site.gruppoWhatsapp} className="btn btn--wa" target="_blank" rel="noreferrer">
+                <IconaWhatsApp size={20} /> Entra nel gruppo WhatsApp
+              </a>
+            )}
+            <a href="#appuntamenti" className={`btn${site.gruppoWhatsapp ? ' btn--bordo' : ''}`}>
               Prossime uscite <span aria-hidden="true">→</span>
             </a>
             <Link to="/associati" className="btn btn--bordo">
