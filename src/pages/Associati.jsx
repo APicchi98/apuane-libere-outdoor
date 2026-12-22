@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Img from '../components/Img.jsx'
 import { socialLinks } from '../components/Footer.jsx'
@@ -6,6 +6,7 @@ import { adesioni, causale, quota, site } from '../data/site.js'
 import { Comprende, Copia } from '../components/Tesseramento.jsx'
 import { discipline } from '../data/disciplines.js'
 import { convenzioni } from '../data/info.js'
+import { anni, codiceFiscaleValido, compilaModulo, moduloVuoto } from '../modulo.js'
 import usePageTitle from '../usePageTitle.js'
 
 // Coordinate per il bonifico. Senza IBAN rimanda all'email.
@@ -39,7 +40,7 @@ function Bonifico({ causaleTesto, etichettaCausale = 'causale' }) {
 }
 
 const passi = [
-  { title: 'Manda la richiesta', text: 'Compila il modulo qui sotto. Ti rispondiamo per confermare il tipo di tessera.' },
+  { title: 'Manda la richiesta', text: 'Compila il modulo qui sotto, scaricalo, firmalo e mandacelo via email. Ti rispondiamo per confermare il tipo di tessera.' },
   {
     title: 'Versa la quota',
     text: `${quota.importo} euro con bonifico. Nella causale scrivi “${causale}” seguito da nome e cognome.`,
@@ -74,42 +75,103 @@ const domande = [
   },
 ]
 
+const vuoto = {
+  nome: '',
+  cognome: '',
+  nascita: '',
+  nascitaLuogo: '',
+  nascitaProvincia: '',
+  cf: '',
+  via: '',
+  civico: '',
+  localita: '',
+  cap: '',
+  comune: '',
+  provincia: '',
+  telefono: '',
+  email: '',
+  messaggio: '',
+}
+const oggi = () => new Date().toLocaleDateString('sv-SE') // aaaa-mm-gg
+
+// Compila il modulo ufficiale in PDF con i dati della persona e lo fa scaricare. Tutto avviene nel browser.
 function Modulo() {
-  const [data, setData] = useState({ nome: '', cognome: '', email: '', telefono: '', messaggio: '' })
+  const [data, setData] = useState(vuoto)
   const [adesione, setAdesione] = useState(adesioni[0].id)
   const [scelte, setScelte] = useState([])
-  const [inviato, setInviato] = useState('') // testo della richiesta già preparata
+  const [stato, setStato] = useState('') // '', 'creo', 'pronto', 'errore'
+  const [pdf, setPdf] = useState(null) // { indirizzo, nome, cambiati, oggetto, corpo }
   const [copiato, setCopiato] = useState(false)
+  const esito = useRef(null)
 
-  const campo = (k) => ({ name: k, value: data[k], onChange: (e) => setData((d) => ({ ...d, [k]: e.target.value })) })
+  useEffect(() => () => pdf && URL.revokeObjectURL(pdf.indirizzo), [pdf])
+  useEffect(() => {
+    if (stato === 'pronto' || stato === 'errore') esito.current?.focus()
+  }, [stato])
+
+  // Se si corregge un dato, il PDF già pronto non vale più.
+  const cambiaDato = (k, v) => {
+    setData((d) => ({ ...d, [k]: v }))
+    if (stato !== 'creo') setStato('')
+  }
+  const campo = (k) => ({ name: k, value: data[k], onChange: (e) => cambiaDato(k, e.target.value) })
+  const sigla = (k) => ({
+    ...campo(k),
+    maxLength: 2,
+    pattern: '[A-Za-z]{2}',
+    title: 'Due lettere, per esempio LU. Per l’estero scrivi EE.',
+    autoCapitalize: 'characters',
+    className: 'modulo__maiuscolo',
+  })
   const cambia = (n) => setScelte((a) => (a.includes(n) ? a.filter((x) => x !== n) : [...a, n]))
+  const minorenne = data.nascita && anni(data.nascita) >= 0 && anni(data.nascita) < 18
 
-  const onSubmit = (e) => {
+  const cf = (e) => {
+    const v = e.target.value.toUpperCase().replace(/\s/g, '')
+    e.target.setCustomValidity(!v || codiceFiscaleValido(v) ? '' : 'Il codice fiscale non torna: ricontrolla lettere e numeri.')
+    cambiaDato('cf', v)
+  }
+
+  const onSubmit = async (e) => {
     e.preventDefault()
-    if (!site.email) return
-    const corpo = [
-      'Richiesta di adesione ad Apuane Libere Outdoor ASD',
-      '',
-      `Nome: ${data.nome} ${data.cognome}`,
-      `Email: ${data.email}`,
-      `Telefono: ${data.telefono || '-'}`,
-      `Adesione: ${adesioni.find((a) => a.id === adesione).nome}`,
-      `Discipline: ${scelte.join(', ') || '-'}`,
-      '',
-      `Messaggio: ${data.messaggio || '-'}`,
-      '',
-      'Acconsento al trattamento dei miei dati per gestire la richiesta di adesione (Reg. UE 2016/679).',
-    ].join('\n')
-    const oggetto = `Richiesta di adesione: ${data.nome} ${data.cognome}`
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo)}`
-    setInviato(`${oggetto}\n\n${corpo}`)
+    setStato('creo')
     setCopiato(false)
+    try {
+      const { file, cambiati } = await compilaModulo(data)
+      const persona = `${data.nome.trim()} ${data.cognome.trim()}`
+      const nuovo = {
+        indirizzo: URL.createObjectURL(file),
+        nome: `Richiesta ammissione ${persona}.pdf`.replace(/[\\/:*?"<>|]/g, ''),
+        cambiati,
+        oggetto: `Richiesta di adesione: ${persona}`,
+        // Nell'email solo il necessario: gli altri dati sono nel modulo allegato.
+        corpo: [
+          'Ciao, vi mando in allegato la richiesta di ammissione firmata.',
+          '',
+          `Nome: ${persona}`,
+          `Telefono: ${data.telefono}`,
+          `Adesione: ${adesioni.find((a) => a.id === adesione).nome}`,
+          `Discipline: ${scelte.join(', ') || '-'}`,
+          ...(data.messaggio.trim() ? ['', data.messaggio.trim()] : []),
+        ].join('\n'),
+      }
+      setPdf(nuovo)
+      setStato('pronto')
+      const a = document.createElement('a')
+      a.href = nuovo.indirizzo
+      a.download = nuovo.nome
+      document.body.append(a)
+      a.click()
+      a.remove()
+    } catch {
+      setStato('errore')
+    }
   }
 
   // Per chi non ha un programma di posta: il testo si incolla nella webmail.
   const copia = async () => {
     try {
-      await navigator.clipboard.writeText(inviato)
+      await navigator.clipboard.writeText(`${pdf.oggetto}\n\n${pdf.corpo}`)
       setCopiato(true)
     } catch {
       // Browser senza appunti: resta l'indirizzo email.
@@ -122,7 +184,15 @@ function Modulo() {
         <legend>Tipo di adesione</legend>
         {adesioni.map((a) => (
           <label key={a.id} className="scelta">
-            <input type="radio" name="adesione" checked={adesione === a.id} onChange={() => setAdesione(a.id)} />
+            <input
+              type="radio"
+              name="adesione"
+              checked={adesione === a.id}
+              onChange={() => {
+                setAdesione(a.id)
+                setStato('')
+              }}
+            />
             <span>
               <b>{a.nome}</b>
               {a.testo}
@@ -131,24 +201,95 @@ function Modulo() {
         ))}
       </fieldset>
 
-      <div className="modulo__coppia">
-        <label>
-          Nome
-          <input required autoComplete="given-name" {...campo('nome')} />
-        </label>
-        <label>
-          Cognome
-          <input required autoComplete="family-name" {...campo('cognome')} />
-        </label>
-        <label>
-          Email
-          <input required type="email" autoComplete="email" {...campo('email')} />
-        </label>
-        <label>
-          Telefono (facoltativo)
-          <input type="tel" autoComplete="tel" {...campo('telefono')} />
-        </label>
-      </div>
+      <fieldset>
+        <legend>Chi sei</legend>
+        <div className="modulo__coppia">
+          <label>
+            Nome
+            <input required autoComplete="given-name" {...campo('nome')} />
+          </label>
+          <label>
+            Cognome
+            <input required autoComplete="family-name" {...campo('cognome')} />
+          </label>
+          <label>
+            Data di nascita
+            <input required type="date" min="1900-01-01" max={oggi()} autoComplete="bday" {...campo('nascita')} />
+          </label>
+          <label>
+            Codice fiscale
+            <input
+              required
+              name="cf"
+              value={data.cf}
+              onChange={cf}
+              maxLength="16"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck="false"
+              className="modulo__maiuscolo"
+            />
+          </label>
+          <label>
+            Luogo di nascita
+            <input required autoComplete="off" {...campo('nascitaLuogo')} />
+          </label>
+          <label>
+            Provincia di nascita (sigla)
+            <input required autoComplete="off" {...sigla('nascitaProvincia')} />
+          </label>
+        </div>
+        {minorenne && (
+          <p className="modulo__avviso">
+            Hai meno di 18 anni: serve anche la firma di un genitore o di chi ne fa le veci. Prima di mandare il modulo
+            scrivici a <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        )}
+      </fieldset>
+
+      <fieldset>
+        <legend>Dove abiti</legend>
+        <div className="modulo__coppia">
+          <label>
+            Via o piazza
+            <input required autoComplete="address-line1" {...campo('via')} />
+          </label>
+          <label>
+            Numero civico
+            <input required autoComplete="off" maxLength="8" {...campo('civico')} />
+          </label>
+          <label>
+            Comune
+            <input required autoComplete="address-level2" {...campo('comune')} />
+          </label>
+          <label>
+            Provincia (sigla)
+            <input required autoComplete="address-level1" {...sigla('provincia')} />
+          </label>
+          <label>
+            CAP
+            <input required inputMode="numeric" pattern="[0-9]{5}" maxLength="5" title="Cinque cifre" autoComplete="postal-code" {...campo('cap')} />
+          </label>
+          <label>
+            Località (facoltativa)
+            <input autoComplete="off" {...campo('localita')} />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Come ti troviamo</legend>
+        <div className="modulo__coppia">
+          <label>
+            Telefono
+            <input required type="tel" autoComplete="tel" {...campo('telefono')} />
+          </label>
+          <label>
+            Email
+            <input required type="email" autoComplete="email" {...campo('email')} />
+          </label>
+        </div>
+      </fieldset>
 
       <fieldset>
         <legend>Discipline che ti interessano</legend>
@@ -156,45 +297,82 @@ function Modulo() {
           {Object.entries(discipline)
             .filter(([slug]) => !['vie-lunghe', 'alpinismo'].includes(slug))
             .map(([, nome]) => (
-            <label key={nome} className="scelta">
-              <input type="checkbox" checked={scelte.includes(nome)} onChange={() => cambia(nome)} />
-              <span>{nome}</span>
-            </label>
-          ))}
+              <label key={nome} className="scelta">
+                <input
+                  type="checkbox"
+                  checked={scelte.includes(nome)}
+                  onChange={() => {
+                    cambia(nome)
+                    setStato('')
+                  }}
+                />
+                <span>{nome}</span>
+              </label>
+            ))}
         </div>
       </fieldset>
 
       <label>
         Messaggio (facoltativo)
-        <textarea rows="4" {...campo('messaggio')} />
+        <textarea rows="3" {...campo('messaggio')} />
       </label>
 
-      <label className="scelta">
-        <input type="checkbox" required />
-        <span>
-          Acconsento al trattamento dei miei dati per gestire la richiesta di adesione (Reg. UE 2016/679). Leggi l’
-          <Link to="/privacy" target="_blank">
-            informativa privacy
-          </Link>
-          .
-        </span>
-      </label>
+      <p>
+        I dati restano nel tuo browser: servono solo a compilare il PDF. Ci arrivano quando ci mandi il modulo. Leggi l’
+        <Link to="/privacy" target="_blank">
+          informativa privacy
+        </Link>
+        .
+      </p>
 
-      <button type="submit" className="btn" disabled={!site.email}>
-        Prepara l’email
-      </button>
-      {!site.email && <p className="modulo__avviso">Le iscrizioni dal sito non sono ancora aperte.</p>}
-      {inviato && (
-        <div className="modulo__avviso" role="status">
+      <div className="modulo__azioni">
+        <button type="submit" className="btn" disabled={stato === 'creo'}>
+          {stato === 'creo' ? 'Preparo il modulo…' : 'Scarica il modulo compilato'}
+        </button>
+        <a href={moduloVuoto} download="Richiesta ammissione Apuane Libere Outdoor.pdf">
+          Scarica il modulo vuoto
+        </a>
+      </div>
+
+      <div ref={esito} tabIndex={-1} role="status" className={stato === 'pronto' || stato === 'errore' ? 'modulo__avviso' : 'visually-hidden'}>
+        {stato === 'errore' && (
           <p>
-            Si è aperto il tuo programma di posta con la richiesta già scritta: controllala e inviala. Se non si è aperto,
-            copia il testo e mandacelo a <a href={`mailto:${site.email}`}>{site.email}</a>.
+            Non sono riuscito a creare il PDF. Riprova, oppure{' '}
+            <a href={moduloVuoto} download>
+              scarica il modulo vuoto
+            </a>{' '}
+            e compilalo a mano.
           </p>
-          <button type="button" className="btn btn--piccolo" onClick={copia}>
-            {copiato ? 'Copiato' : 'Copia il testo'}
-          </button>
-        </div>
-      )}
+        )}
+        {stato === 'pronto' && (
+          <>
+            <p>
+              <b>Il modulo è pronto, con la data di oggi.</b> Se non si è scaricato,{' '}
+              <a href={pdf.indirizzo} target="_blank" rel="noreferrer">
+                aprilo da qui
+              </a>
+              .
+            </p>
+            {pdf.cambiati && <p>Alcune lettere speciali sono state semplificate: controlla che i tuoi dati siano giusti.</p>}
+            <ol>
+              <li>Rileggilo e firmalo nella seconda pagina, sotto “Firma per presa visione”.</li>
+              <li>L’altra firma riguarda le tue foto: mettila solo se acconsenti alla pubblicazione.</li>
+              <li>
+                Mandalo a <a href={`mailto:${site.email}`}>{site.email}</a>, allegando il PDF o una foto leggibile delle due
+                pagine.
+              </li>
+            </ol>
+            <div className="modulo__azioni">
+              <a className="btn btn--piccolo" href={`mailto:${site.email}?subject=${encodeURIComponent(pdf.oggetto)}&body=${encodeURIComponent(pdf.corpo)}`}>
+                Prepara l’email
+              </a>
+              <button type="button" className="btn btn--piccolo btn--bordo" onClick={copia}>
+                {copiato ? 'Copiato' : 'Copia il testo'}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </form>
   )
 }
@@ -267,7 +445,7 @@ export default function Associati() {
         <div className="container due">
           <div className="testo">
             <h2>Richiesta di adesione</h2>
-            <p>Il modulo prepara un’email con i tuoi dati. La controlli e la invii tu: il sito non conserva nulla.</p>
+            <p>Scrivi i tuoi dati e scarichi il modulo già compilato. Lo firmi e ce lo mandi tu: il sito non conserva nulla.</p>
             {contatti.length > 0 && (
               <p>
                 Puoi anche contattarci direttamente:{' '}

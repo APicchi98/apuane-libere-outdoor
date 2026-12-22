@@ -62,11 +62,13 @@ export function Privacy() {
       </p>
       <h3>Richiesta di adesione e messaggi</h3>
       <p>
-        Il modulo della pagina <Link to="/associati">Diventa socio</Link> non invia nulla ai nostri server: prepara un’email
-        nel tuo programma di posta, che la invii tu. Se la invii riceviamo nome, cognome, email, eventuale telefono e
+        Il modulo della pagina <Link to="/associati">Diventa socio</Link> non invia nulla ai nostri server: con i dati che
+        scrivi compila un PDF direttamente nel tuo browser, che scarichi, firmi e ci mandi tu. Se ce lo mandi riceviamo i
+        dati del modulo (nome e cognome, data e luogo di nascita, residenza, codice fiscale, telefono, email) e l’eventuale
         messaggio, e li usiamo solo per rispondere e gestire l’iscrizione (art. 6.1.b GDPR, misure precontrattuali). Per
-        completare il tesseramento UISP potremo chiederti altri dati (data e luogo di nascita, codice fiscale, certificato
-        medico): saranno trattati per obbligo di legge e per il tesseramento sportivo. I dati sulla salute (certificato
+        completare il tesseramento UISP ti chiederemo anche il certificato medico: questi dati saranno trattati per obbligo
+        di legge e per il tesseramento sportivo. La pubblicazione di foto in cui compari è facoltativa e vale solo se firmi
+        il consenso apposito nel modulo (art. 6.1.a GDPR); puoi ritirarlo quando vuoi. I dati sulla salute (certificato
         medico) sono visti solo da chi gestisce il tesseramento.
       </p>
       {site.newsletter && (

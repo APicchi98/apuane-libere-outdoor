@@ -1175,6 +1175,37 @@ figcaption {
   color: inherit;
 }
 
+.modulo__avviso a.btn:not(.btn--bordo) {
+  color: #fff;
+}
+
+.modulo__avviso ol {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+
+.modulo__avviso > p + p {
+  margin-top: 8px;
+}
+
+fieldset > .modulo__avviso {
+  margin-top: 20px;
+}
+
+.modulo__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.modulo .modulo__maiuscolo {
+  text-transform: uppercase;
+}
+
 @media (max-width: 560px) {
   .modulo__coppia {
     grid-template-columns: 1fr;

@@ -55,6 +55,7 @@ src/
 public/grafica/         stemma, panorama della catena, loghi e carte dei percorsi
 public/img/             foto ottimizzate WebP (800/1600/2400 px)
 scripts/ottimizza-foto.py   riduce nuove foto HD e aggiorna l'elenco
+scripts/modulo-iscrizione.mjs   crea il PDF del modulo dal Word ufficiale
 ```
 
 ## Calendario
@@ -86,6 +87,7 @@ python scripts/ottimizza-foto.py "C:/percorso/FotoHD.jpg" nome-breve --grande
 ```
 
 ## Note
-- Il modulo "Associati" non ha un server: apre il programma di posta dell'utente con la domanda già compilata.
+- Il modulo "Associati" non ha un server: compila nel browser il modulo ufficiale in PDF (`src/modulo.js`, libreria pdf-lib), che la persona scarica, firma e manda via email.
+  Il PDF (`public/documenti/modulo-iscrizione.pdf`) nasce da `Documenti/modulo-iscrizione.docx`: se il Word cambia, `node scripts/modulo-iscrizione.mjs` (serve Word) e poi controllare che i dati cadano sulle righe.
   Se in futuro volete ricevere le iscrizioni senza email, si può collegare un servizio come Formspree o un form Vercel.
 - Il font (Overpass) è incluso nel sito: nessuna chiamata a Google Fonts (ok GDPR).
